@@ -95,7 +95,7 @@ export function VillageUsagePage({ embedded = false }: { embedded?: boolean } = 
       </div>
 
       <h2 className="text-sm font-semibold text-[#2D2A26] mb-3">Top importers</h2>
-      <div className="bg-white rounded-xl border border-[#E8E4DD] overflow-hidden">
+      <div className="bg-white rounded-xl border border-[#E8E4DD] overflow-hidden overflow-x-auto">
         {ranked.length === 0 ? (
           <p className="text-sm text-[#9CA3AF] px-4 py-6 text-center">No imports yet.</p>
         ) : (
