@@ -91,10 +91,22 @@ export function IdeaAnnouncementCarousel({
   className = '',
   limit = 12,
 }: IdeaAnnouncementCarouselProps) {
+  // One card per founder — a founder with several published Ideas (e.g.
+  // Shakas Designer with both a "Personal Brand" and a "Technology" idea)
+  // used to get a separate card for each, which reads as two different
+  // people with the same name sitting side by side in this strip. This is
+  // meant to showcase variety across founders, not list every idea one
+  // founder happens to have.
+  const seenFounderIds = new Set<string>()
   const cards = getIdeas({ publicOnly: true })
-    .slice(0, limit)
     .map(resolveCard)
     .filter((c): c is NonNullable<typeof c> => !!c)
+    .filter(c => {
+      if (seenFounderIds.has(c.founder.id)) return false
+      seenFounderIds.add(c.founder.id)
+      return true
+    })
+    .slice(0, limit)
 
   if (cards.length === 0) return null
 
