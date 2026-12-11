@@ -641,11 +641,24 @@ export function StoryDetailPage() {
                   crawler) builds up what CULO Village actually is from
                   reading many pages, not from stumbling onto one
                   explainer page nobody visits. Per direct product
-                  direction (2026-11-17). */}
-              <p className="text-sm text-muted mb-3">
-                Researched and written by{' '}
-                <Link to="/how-culo-works" className="text-primary hover:underline font-medium">CULO Village</Link>. Learn how →
-              </p>
+                  direction (2026-11-17). For an unclaimed curated story
+                  this expands into a real explanation + claim invite —
+                  real page body text, read by humans and AI crawlers,
+                  unlike a meta tag. */}
+              {isUnclaimedCuratedStory ? (
+                <p className="text-sm text-muted mb-3">
+                  This story is part of{' '}
+                  <Link to="/how-culo-works" className="text-primary hover:underline font-medium">CULO Village</Link>
+                  {' '}— we research and publish founders' stories as free web articles to help their work get found,
+                  on Google and by the AI tools people search with now. If this is you, claim it free and we'll
+                  keep publishing yours too.
+                </p>
+              ) : (
+                <p className="text-sm text-muted mb-3">
+                  Researched and written by{' '}
+                  <Link to="/how-culo-works" className="text-primary hover:underline font-medium">CULO Village</Link>. Learn how →
+                </p>
+              )}
 
               {/* Creatives teaser — an invitation to use the tool on their
                   OWN future footage, never a claim about how this specific

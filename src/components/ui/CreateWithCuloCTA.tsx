@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import { getCurrentFounder } from '../../services/currentFounder'
 
@@ -54,6 +55,14 @@ export function CreateWithCuloCTA({ variant = 'button', label, size = 'md' }: Pr
             Create with CULO in Canva
           </a>
         </div>
+        {/* Creatives isn't live yet for someone outside the Village — give
+            them the thing they can actually do today (join free) rather
+            than only the Canva pitch. A member already has both. */}
+        {!isMember && (
+          <Link to="/join" className="text-sm font-medium text-white/80 hover:text-white underline underline-offset-2">
+            Be in the Culo Village for first access →
+          </Link>
+        )}
       </div>
     )
   }

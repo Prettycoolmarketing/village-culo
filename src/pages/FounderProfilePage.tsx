@@ -554,11 +554,25 @@ export function FounderProfilePage() {
                   few words every time, so a reader (or an AI crawler)
                   builds up what CULO Village is from reading many pages,
                   not from stumbling onto one explainer page nobody
-                  visits. Per direct product direction (2026-11-17). */}
-              <p className="font-body text-sm text-muted mt-4">
-                Researched and written by{' '}
-                <Link to="/how-culo-works" className="text-primary hover:underline font-medium">CULO Village</Link>. Learn how →
-              </p>
+                  visits. Per direct product direction (2026-11-17).
+                  For an unclaimed profile this expands into a real
+                  explanation + the claim invite — this is read as actual
+                  page body text by a human and by an AI crawler, unlike a
+                  meta tag, so it's the right place to carry that context. */}
+              {isUnclaimedCurated ? (
+                <p className="font-body text-sm text-muted mt-4">
+                  This profile is part of{' '}
+                  <Link to="/how-culo-works" className="text-primary hover:underline font-medium">CULO Village</Link>
+                  {' '}— we research and publish founders' stories as free web articles to help their work get found,
+                  on Google and by the AI tools people search with now. If this is you, claim it free and we'll
+                  keep publishing yours too.
+                </p>
+              ) : (
+                <p className="font-body text-sm text-muted mt-4">
+                  Researched and written by{' '}
+                  <Link to="/how-culo-works" className="text-primary hover:underline font-medium">CULO Village</Link>. Learn how →
+                </p>
+              )}
             </div>
 
             {founder.topics.length > 0 && (
