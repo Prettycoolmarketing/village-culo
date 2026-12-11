@@ -136,6 +136,45 @@ serve(async (req) => {
       }
     }
 
+    // 6. A real, confirmed auth signup with NO founder row at all —
+    // ensureJoinedFounder (joinFlow.ts) only ever runs when someone lands
+    // back on /join/confirm after clicking their confirmation email; if
+    // that redirect doesn't land them there cleanly, they end up with a
+    // working login and genuinely zero profile — not "needs_setup" (that
+    // still has a founder row, just unfinished), not researched-and-no-
+    // bio, nothing at all, research never had anything to run on.
+    // Confirmed real: info@ozillifts.com confirmed their email 2026-12-01
+    // and still had no founder row over a week later. 24h+ grace period
+    // so this doesn't flag someone who confirmed seconds ago and hasn't
+    // had a chance to land on /join/confirm yet.
+    {
+      const founderUserIds = new Set<string>()
+      {
+        const { data } = await admin.from('founders').select('user_id').not('user_id', 'is', null)
+        for (const row of data ?? []) founderUserIds.add(row.user_id as string)
+      }
+      const orphanedSignups: string[] = []
+      const perPage = 200
+      for (let page = 1; page <= 25; page++) {
+        const { data, error } = await admin.auth.admin.listUsers({ page, perPage })
+        if (error || !data?.users?.length) break
+        for (const u of data.users) {
+          if (!u.email_confirmed_at) continue
+          if (founderUserIds.has(u.id)) continue
+          if (Date.now() - new Date(u.created_at).getTime() < 24 * 60 * 60 * 1000) continue
+          orphanedSignups.push(u.email ?? u.id)
+        }
+        if (data.users.length < perPage) break
+      }
+      if (orphanedSignups.length > 0) {
+        findings.push({
+          label: 'confirmed signups with no founder profile at all (ensureJoinedFounder never ran — stuck with a login and nothing else)',
+          count: orphanedSignups.length,
+          examples: orphanedSignups.slice(0, 5),
+        })
+      }
+    }
+
     if (findings.length === 0) {
       return new Response(JSON.stringify({ ok: true, findings: 0 }), { headers: { 'Content-Type': 'application/json' } })
     }
