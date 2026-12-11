@@ -147,11 +147,24 @@ serve(async (req) => {
     // and still had no founder row over a week later. 24h+ grace period
     // so this doesn't flag someone who confirmed seconds ago and hasn't
     // had a chance to land on /join/confirm yet.
+    //
+    // MUST check profiles.founder_id too, not just founders.user_id —
+    // founders.user_id is only the self-serve-signup ownership column;
+    // anyone auto-matched onto an existing CURATED profile instead (see
+    // find-curated-match/link_claimed_founder) gets linked purely via
+    // claimed_by_user_id + profiles.founder_id, founders.user_id is never
+    // touched. Confirmed real, false-flagged here before this fix: Gab
+    // Burke, Sunita Patil and Grace Seah-Tan, all already correctly linked
+    // to real curated profiles, none of them actually missing anything.
     {
       const founderUserIds = new Set<string>()
       {
         const { data } = await admin.from('founders').select('user_id').not('user_id', 'is', null)
         for (const row of data ?? []) founderUserIds.add(row.user_id as string)
+      }
+      {
+        const { data } = await admin.from('profiles').select('id').not('founder_id', 'is', null)
+        for (const row of data ?? []) founderUserIds.add(row.id as string)
       }
       const orphanedSignups: string[] = []
       const perPage = 200
