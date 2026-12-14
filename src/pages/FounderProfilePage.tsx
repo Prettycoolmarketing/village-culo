@@ -26,13 +26,15 @@ import { BusinessCard } from '../components/cards/BusinessCard'
 import { Badge } from '../components/ui/Badge'
 import { Avatar } from '../components/ui/Avatar'
 import { InnerContainer } from '../components/layout/PageContainer'
-import { AreYouThisFounderCTA, ClaimPitchBox, ClaimProfileBanner, PublishPitchBox } from '../components/ui/ClaimProfileBanner'
+import { AreYouThisFounderCTA, ClaimPitchBox, ClaimProfileBanner, PublishPitchBox, JoinCuloPitchBox } from '../components/ui/ClaimProfileBanner'
 import { VillageStatsCard } from '../widgets/VillageStatsCard'
 import { ExitIntentClaimPopup } from '../components/ui/ExitIntentClaimPopup'
 import { TrackedRecommendationLink } from '../components/ui/TrackedRecommendationLink'
 import { FounderSocialLinks } from '../components/ui/FounderSocialLinks'
 import { formatLocationFull } from '../utils/location'
 import { slugify } from '../utils/slugify'
+import { useAuth } from '../contexts/AuthContext'
+import { getCurrentFounderId } from '../services/currentFounder'
 import { CULO_ORGANIZATION } from '../utils/seo'
 import { MIN_TOPIC_STORIES } from './TopicPage'
 
@@ -89,6 +91,17 @@ export function FounderProfilePage() {
   const { slug } = useParams<{ slug: string }>()
   const navigate = useNavigate()
   const founder = getFounders().find(f => f.slug === slug)
+
+  // PublishPitchBox's "Go to your dashboard" only makes sense for the
+  // founder themselves looking at their own page — this page otherwise
+  // has no session check at all (deliberately: it's public, read by cold
+  // strangers and AI crawlers far more than by the founder). Without this,
+  // every stranger reading a claimed founder's page with archive left to
+  // publish saw a dashboard link meant for someone else, in the single
+  // most prominent CTA slot on the page — confirmed real on ssa@krystahl.com's
+  // own profile.
+  const { user } = useAuth()
+  const isOwnProfile = !!founder && getCurrentFounderId(user) === founder.id
 
   // A first-ever visitor (empty local cache, no prior visit to this site)
   // hits this page before App.tsx's own startup sync has had a chance to
@@ -686,7 +699,9 @@ export function FounderProfilePage() {
                   unclaimed case above, there's nothing left to "claim")
                   used to get no box here at all — see PublishPitchBox. */}
               {!isUnclaimedCurated && founder.userId && (
-                <PublishPitchBox totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
+                isOwnProfile
+                  ? <PublishPitchBox totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
+                  : <JoinCuloPitchBox />
               )}
             </div>
           </InnerContainer>
@@ -700,7 +715,9 @@ export function FounderProfilePage() {
       {hasRealStories && founder.userId && (
         <div className="pt-14 md:pt-16">
           <InnerContainer>
-            <PublishPitchBox totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
+            {isOwnProfile
+              ? <PublishPitchBox totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
+              : <JoinCuloPitchBox />}
           </InnerContainer>
         </div>
       )}

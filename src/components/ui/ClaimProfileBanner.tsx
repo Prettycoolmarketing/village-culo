@@ -127,6 +127,37 @@ export function ClaimPitchBox({ founder }: { founder: Founder }) {
   )
 }
 
+// Same slot, same dark box, for a cold visitor reading a claimed
+// founder's page — PublishPitchBox's "Go to your dashboard" CTA only
+// makes sense for the founder themselves, so a stranger landing here
+// instead gets the one thing that's actually relevant to them: a way to
+// publish their own story. Without this, a claimed founder's page had no
+// conversion CTA for a new reader at all in this slot — only the
+// founder-only dashboard nudge, shown to everyone.
+export function JoinCuloPitchBox() {
+  return (
+    <div className="bg-charcoal rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center">
+      <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
+        Have your own story?
+      </p>
+      <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-5 leading-tight max-w-xl mx-auto">
+        Publish it as a free web article
+      </h2>
+      <p className="font-body text-base text-white/70 leading-relaxed mb-8 max-w-xl mx-auto">
+        Join The Culo Village and we'll turn your content into articles that help your work get found.
+      </p>
+      <div className="flex justify-center">
+        <Link
+          to="/onboarding"
+          className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+        >
+          Publish your story free →
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 // The same dark pitch box, for a founder who's already claimed their
 // profile — ClaimPitchBox above explicitly returns null the moment
 // profileStatus leaves 'village-curated', so a founder who'd claimed but

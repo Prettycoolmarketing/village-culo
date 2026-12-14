@@ -200,11 +200,18 @@ export async function publishStoryCore(story: Story, overrides: PublishOverrides
     // different next steps: a self-serve founder just gets told it's
     // live, a curated/unclaimed one (no userId — see FounderProfilePage's
     // isUnclaimedCurated) gets invited to claim it, and only when a real
-    // claimEmail is actually on file to send it to.
+    // email is actually on file to send it to — claimEmail if staff set
+    // one directly, falling back to whatever real contact email research
+    // itself found (evidenceLedger.verified_profiles.email, same fallback
+    // VillageEmailExportPage already uses) — never the other way around,
+    // and never written back onto claimEmail itself: that field is
+    // public once published (see founders_safe), the ledger isn't.
     if (founderNow && story.status === 'published' && isSupabaseConfigured && supabase) {
       const storyUrl = `https://www.culovillage.com/stories/${story.slug}`
       const isUnclaimedCurated = founderNow.profileStatus === 'village-curated' && !founderNow.userId
-      const to = isUnclaimedCurated ? founderNow.claimEmail?.trim() : founderNow.signupEmail?.trim()
+      const to = isUnclaimedCurated
+        ? (founderNow.claimEmail?.trim() || founderNow.evidenceLedger?.verified_profiles?.email?.trim())
+        : founderNow.signupEmail?.trim()
       if (to) {
         void supabase.functions.invoke('send-transactional-email', {
           body: isUnclaimedCurated

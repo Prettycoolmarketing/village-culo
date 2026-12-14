@@ -188,7 +188,7 @@ function render(body: EmailBody, actionLink?: string): { subject: string; html: 
         html: emailLayout(
           `We published your story`,
           `<p>Hey ${body.founderName.split(' ')[0]},</p>
-           <p>We've researched and published a story about your work in The Culo Village: <strong>${body.storyTitle}</strong></p>
+           <p>We've researched and published a story about your work in The Culo Village: <a href="${body.storyUrl}" style="color:#C86A43;font-weight:bold;"><strong>${body.storyTitle}</strong></a></p>
            <p>The Culo Village structures founders' old posts into free web articles to help you be more searchable online. Claim your profile, import your content to be republished. You can edit all content before going live.</p>
            <p>If you do not want to be published, reply and we will remove you asap.</p>
            <p>We published you based on publicly available data, it may be out of date which is why importing into the Culo Village is so important for your digital footprint.</p>
