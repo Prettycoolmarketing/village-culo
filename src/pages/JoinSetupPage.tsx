@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { getCurrentFounder } from '../services/currentFounder'
 import { updateFounder, uniqueFounderSlug } from '../services/founders'
 import { setConnectPrefill } from '../utils/connectPrefill'
-import { ONBOARDING_LINK_FIELDS as LINK_FIELDS, normalizeOnboardingLink as normalizeLink } from '../utils/onboardingLinks'
+import { ONBOARDING_LINK_FIELDS as LINK_FIELDS, normalizeOnboardingLink as normalizeLink, nameFromLinkedinUrl } from '../utils/onboardingLinks'
 import { Navbar } from '../components/layout/Navbar'
 import { JoinProgress } from '../components/ui/JoinProgress'
 
@@ -136,7 +136,16 @@ export function JoinSetupPage() {
                   id={`setup-link-${f.key}`}
                   type="text"
                   value={links[f.key]}
-                  onChange={e => setLinks(prev => ({ ...prev, [f.key]: e.target.value }))}
+                  onChange={e => {
+                    const value = e.target.value
+                    setLinks(prev => ({ ...prev, [f.key]: value }))
+                    // Only ever fills in an empty Name field — never
+                    // overwrites something the founder already typed.
+                    if (f.key === 'linkedin' && !name.trim()) {
+                      const derived = nameFromLinkedinUrl(value)
+                      if (derived) setName(derived)
+                    }
+                  }}
                   placeholder={f.placeholder}
                   className="w-full rounded-xl px-4 py-3 md:px-5 md:py-4 text-sm md:text-base text-charcoal border border-border focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
                 />

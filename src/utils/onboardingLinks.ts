@@ -42,3 +42,30 @@ export function normalizeOnboardingLink(raw: string): string {
     return trimmed
   }
 }
+
+// A real name typed into the Name field and a real LinkedIn link pasted
+// into the LinkedIn field used to be allowed to disagree completely — a
+// founder could submit "ssa" as her name next to a genuine
+// linkedin.com/in/dr-shalini-sharma link, and research then failed to
+// verify "ssa" against that profile and came back with nothing, even
+// though the exact right source was sitting right there (confirmed real:
+// ssa@krystahl.com). LinkedIn's own profile slug is almost always the
+// person's real name (e.g. "dr-shalini-sharma" -> "Dr Shalini Sharma"),
+// so it's used to auto-fill Name whenever that field is still blank/a
+// bare handle — a suggestion the founder can still edit, not a silent
+// override of anything they already typed themselves.
+export function nameFromLinkedinUrl(raw: string): string | null {
+  const trimmed = raw.trim()
+  if (!trimmed) return null
+  const match = trimmed.match(/linkedin\.com\/in\/([^/?#]+)/i)
+  if (!match) return null
+  let slug = decodeURIComponent(match[1])
+  // LinkedIn appends a random id suffix to non-unique slugs (e.g.
+  // "jane-doe-7a3b2c19") — strip a trailing dash + 6-plus alphanumeric
+  // chars only when it actually contains a digit, so a real all-letter
+  // last segment (like "sharma") is never mistaken for one.
+  slug = slug.replace(/-[a-z0-9]{6,}$/i, m => (/\d/.test(m) ? '' : m))
+  const words = slug.split('-').filter(Boolean)
+  if (words.length === 0) return null
+  return words.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+}

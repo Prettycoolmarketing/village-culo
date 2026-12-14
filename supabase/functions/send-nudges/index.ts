@@ -52,6 +52,24 @@
 //    DashboardProfilePage already shows a "Write bio and article from
 //    research" button under exactly this condition.
 //
+// 7. IMPORTED CONTENT, RESEARCH FOUND NOTHING — researchFoundNothing true,
+//    still no bio, but imported_content now has at least one row, for 24h+
+//    since the founder record last changed. Research ran once (often right
+//    at signup, with nothing but a handle to go on — e.g. a signup name
+//    like "ssa" has no real name or link to search), correctly found no
+//    verified match, and set researchFoundNothing — but importing real
+//    content afterwards never re-triggers research on its own, so a
+//    founder can sit with 20 real imported videos and a permanently empty
+//    bio, invisible, unless they happen to notice the small retry prompt
+//    buried on their own dashboard. Confirmed real: ssa@krystahl.com, 20
+//    YouTube videos imported, researchFoundNothing still true, bio still
+//    empty, days later. runOnboardingResearch's retry calls
+//    runFounderResearch underneath, which always pulls every one of a
+//    founder's own imported_content rows in as sources regardless of what
+//    link gets typed into the retry form — so the content they already
+//    imported counts automatically the moment they retry with any real
+//    name + link, they just need to know to go do it.
+//
 // A staff digest to support@prettycoolmarketing.com lists everyone nudged
 // this run, grouped by which condition, for manual follow-up.
 //
@@ -66,7 +84,7 @@ const SUPABASE_SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const STAFF_DIGEST_EMAIL = 'support@prettycoolmarketing.com'
 const HOUR = 60 * 60 * 1000
 
-type NudgeField = 'needsSetupNudgeSentAt' | 'readyNudgeSentAt' | 'importNudgeSentAt' | 'publishNudgeSentAt' | 'reengageNudgeSentAt' | 'bioMissingNudgeSentAt'
+type NudgeField = 'needsSetupNudgeSentAt' | 'readyNudgeSentAt' | 'importNudgeSentAt' | 'publishNudgeSentAt' | 'reengageNudgeSentAt' | 'bioMissingNudgeSentAt' | 'retryResearchNudgeSentAt'
 
 interface FounderData {
   name?: string
@@ -82,6 +100,7 @@ interface FounderData {
   publishNudgeSentAt?: string
   reengageNudgeSentAt?: string
   bioMissingNudgeSentAt?: string
+  retryResearchNudgeSentAt?: string
 }
 interface FounderRow { id: string; updated_at: string; data: FounderData }
 interface NudgeTemplate { title: string; subject: string; bodyHtml: string }
@@ -126,7 +145,7 @@ serve(async (req) => {
       return true
     }
 
-    const notified: Record<string, string[]> = { needsSetup: [], ready: [], importedNothing: [], publishUntouched: [], wentQuiet: [], bioMissing: [] }
+    const notified: Record<string, string[]> = { needsSetup: [], ready: [], importedNothing: [], publishUntouched: [], wentQuiet: [], bioMissing: [], retryResearch: [] }
 
     // 1. Needs setup, 24h+
     for (const f of founders) {
@@ -230,6 +249,20 @@ serve(async (req) => {
       if (await sendNudge(f, 'bioMissingNudgeSentAt', { name })) notified.bioMissing.push(`${name} <${f.data.signupEmail}>`)
     }
 
+    // 7. Research found nothing, but imported_content exists now, no bio, 24h+
+    const retryCandidates = founders.filter(f =>
+      f.data.researchFoundNothing && !f.data.bio?.trim() && !f.data.retryResearchNudgeSentAt && stuckFor(f.updated_at) >= 24 * HOUR,
+    )
+    if (retryCandidates.length > 0) {
+      const { data: importRows } = await admin.from('imported_content').select('founder_id').in('founder_id', retryCandidates.map(f => f.id))
+      const hasImports = new Set((importRows ?? []).map(r => r.founder_id as string))
+      for (const f of retryCandidates) {
+        if (!hasImports.has(f.id)) continue
+        const name = f.data.name || 'there'
+        if (await sendNudge(f, 'retryResearchNudgeSentAt', { name })) notified.retryResearch.push(`${name} <${f.data.signupEmail}>`)
+      }
+    }
+
     const total = Object.values(notified).reduce((n, arr) => n + arr.length, 0)
     if (total > 0 || unrecordedNudges.length > 0) {
       const section = (title: string, list: string[]) => list.length > 0 ? `<p><strong>${title}</strong></p><ul>${list.map(n => `<li>${n}</li>`).join('')}</ul>` : ''
@@ -240,6 +273,7 @@ serve(async (req) => {
         section('Ready to publish, untouched (72h+)', notified.publishUntouched),
         section('Went quiet after publishing (7 days+)', notified.wentQuiet),
         section('Research succeeded, no bio (24h+)', notified.bioMissing),
+        section('Imported content, research found nothing (24h+)', notified.retryResearch),
         section('Sent but not recorded — will likely re-send tomorrow', unrecordedNudges),
       ].join('')
       await sendEmail(STAFF_DIGEST_EMAIL, `${total} founder${total === 1 ? '' : 's'} nudged today`, emailLayout('Staff digest', digestHtml))

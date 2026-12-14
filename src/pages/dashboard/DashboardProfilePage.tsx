@@ -5,7 +5,7 @@ import { canUseRewrite, hasAnyCapoAccess } from '../../utils/permissions'
 import { getCurrentFounder } from '../../services/currentFounder'
 import { runOnboardingResearch, writeOnboardingDraftsFromResearch } from '../../services/onboardingResearch'
 import { setConnectPrefill } from '../../utils/connectPrefill'
-import { ONBOARDING_LINK_FIELDS, normalizeOnboardingLink, type OnboardingLinkKey } from '../../utils/onboardingLinks'
+import { ONBOARDING_LINK_FIELDS, normalizeOnboardingLink, nameFromLinkedinUrl, type OnboardingLinkKey } from '../../utils/onboardingLinks'
 import { runFounderResearch } from '../../services/editorialResearch'
 import { writeProfileBio, runAudit } from '../../services/editorialItems'
 import { updateFounder, deleteFounder, getFounder, uniqueFounderSlug } from '../../services/founders'
@@ -966,7 +966,16 @@ function ResumeResearchBanner({ founder, onDone }: { founder: Founder; onDone: (
                 <input
                   type="text"
                   value={links[f.key]}
-                  onChange={e => setLinks(prev => ({ ...prev, [f.key]: e.target.value }))}
+                  onChange={e => {
+                    const value = e.target.value
+                    setLinks(prev => ({ ...prev, [f.key]: value }))
+                    // Only ever fills in an empty Name field — never
+                    // overwrites something the founder already typed.
+                    if (f.key === 'linkedin' && !name.trim()) {
+                      const derived = nameFromLinkedinUrl(value)
+                      if (derived) setName(derived)
+                    }
+                  }}
                   placeholder={f.placeholder}
                   className="w-full px-4 py-3 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
                 />
