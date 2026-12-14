@@ -193,6 +193,26 @@ export async function publishStoryCore(story: Story, overrides: PublishOverrides
       // moved to the top of the list.
       await updateFounder({ ...founderNow, status: 'published', publishedAt: founderNow.publishedAt ?? new Date().toISOString() })
     }
+
+    // A founder never actually heard the moment their own story went
+    // live — nothing emailed them when it happened, self-serve or
+    // curated. Two different messages, since the two audiences need
+    // different next steps: a self-serve founder just gets told it's
+    // live, a curated/unclaimed one (no userId — see FounderProfilePage's
+    // isUnclaimedCurated) gets invited to claim it, and only when a real
+    // claimEmail is actually on file to send it to.
+    if (founderNow && story.status === 'published' && isSupabaseConfigured && supabase) {
+      const storyUrl = `https://www.culovillage.com/stories/${story.slug}`
+      const isUnclaimedCurated = founderNow.profileStatus === 'village-curated' && !founderNow.userId
+      const to = isUnclaimedCurated ? founderNow.claimEmail?.trim() : founderNow.signupEmail?.trim()
+      if (to) {
+        void supabase.functions.invoke('send-transactional-email', {
+          body: isUnclaimedCurated
+            ? { type: 'curated-article-published', to, founderName: founderNow.name, storyTitle: story.title, storyUrl, founderSlug: founderNow.slug }
+            : { type: 'article-published', to, founderName: founderNow.name, storyTitle: story.title, storyUrl },
+        }).catch(() => { /* best-effort — never block a publish on this */ })
+      }
+    }
   }
 
   if (story.importedContentId) {

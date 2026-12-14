@@ -36,6 +36,8 @@ type EmailBody =
   | { type: 'partner-application-staff'; businessName: string; applicationUrl: string; pitch: string }
   | { type: 'pcm-content-ready'; to: string; founderName: string }
   | { type: 'confirm-and-import-nudge'; to: string; name?: string }
+  | { type: 'article-published'; to: string; founderName: string; storyTitle: string; storyUrl: string }
+  | { type: 'curated-article-published'; to: string; founderName: string; storyTitle: string; storyUrl: string; founderSlug: string }
 
 // Staff-facing notifications (new claim / new partner application) always go
 // to the fixed CAPO inbox, never a caller-supplied address — the caller is
@@ -166,6 +168,32 @@ function render(body: EmailBody, actionLink?: string): { subject: string; html: 
           `<p>Hi ${body.founderName.split(' ')[0]},</p>
            <p>Your account manager has finished your first batch of content. It's live in your Village dashboard right now.</p>
            ${emailButton('View your dashboard', `${SITE_URL}/dashboard/profile?tab=content`)}`,
+        ),
+      }
+    case 'article-published':
+      return {
+        subject: `Your CULO Village article is live`,
+        html: emailLayout(
+          `Your story is live`,
+          `<p>Hey ${body.founderName.split(' ')[0]},</p>
+           <p>Your story just went live on CULO Village: <strong>${body.storyTitle}</strong></p>
+           <p>It's written, published, and already working for you — out there to be found on Google and by the AI tools people search with now.</p>
+           ${emailButton('Read your story', body.storyUrl)}
+           <p style="margin-top:20px;font-size:13px;color:#6B7280;">Take a look, share it anywhere you like, and if anything's off or you'd like it adjusted, just reply to this email.</p>`,
+        ),
+      }
+    case 'curated-article-published':
+      return {
+        subject: `We published you in The Culo Village - Claim your profile to keep publishing`,
+        html: emailLayout(
+          `We published your story`,
+          `<p>Hey ${body.founderName.split(' ')[0]},</p>
+           <p>We've researched and published a story about your work in The Culo Village: <strong>${body.storyTitle}</strong></p>
+           <p>The Culo Village structures founders' old posts into free web articles to help you be more searchable online. Claim your profile, import your content to be republished. You can edit all content before going live.</p>
+           <p>If you do not want to be published, reply and we will remove you asap.</p>
+           <p>We published you based on publicly available data, it may be out of date which is why importing into the Culo Village is so important for your digital footprint.</p>
+           ${emailButton('Claim your profile', `${SITE_URL}/claim/${body.founderSlug}`)}
+           <p style="margin-top:20px;">With love,<br/>Shakas</p>`,
         ),
       }
   }
