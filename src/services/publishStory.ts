@@ -209,8 +209,14 @@ export async function publishStoryCore(story: Story, overrides: PublishOverrides
     if (founderNow && story.status === 'published' && isSupabaseConfigured && supabase) {
       const storyUrl = `https://www.culovillage.com/stories/${story.slug}`
       const isUnclaimedCurated = founderNow.profileStatus === 'village-curated' && !founderNow.userId
+      // Switched off for curated founders while a manual LinkedIn-DM
+      // outreach campaign is running off CULO_Outreach_Categorised — Mitch
+      // is reaching out himself per person, so an automatic email landing
+      // first would be a duplicate/confusing second touch. Self-serve
+      // founders are unrelated to that campaign and keep getting theirs.
+      const AUTO_EMAIL_CURATED_FOUNDERS_ON_PUBLISH = false
       const to = isUnclaimedCurated
-        ? (founderNow.claimEmail?.trim() || founderNow.evidenceLedger?.verified_profiles?.email?.trim())
+        ? (AUTO_EMAIL_CURATED_FOUNDERS_ON_PUBLISH && (founderNow.claimEmail?.trim() || founderNow.evidenceLedger?.verified_profiles?.email?.trim()))
         : founderNow.signupEmail?.trim()
       if (to) {
         void supabase.functions.invoke('send-transactional-email', {
