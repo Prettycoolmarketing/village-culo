@@ -1675,12 +1675,12 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
               disabled={rewriting}
               className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#C86A43] hover:bg-[#C86A43]/10 disabled:opacity-50 transition-colors"
             >
-              {rewriting ? 'Rewriting…' : '✨ Rewrite with AI'}
+              {rewriting ? 'Rewriting…' : '✨ Rewrite with CULO — Voice Brief'}
             </button>
           )}
           {!canRewrite && selfServeRewriteCapReached && (
             <span className="text-xs text-[#9CA3AF]">
-              You've used all {SELF_SERVE_REWRITE_CAP} of your free AI rewrites — contact us for more.
+              You've used all {SELF_SERVE_REWRITE_CAP} of your free Rewrite with CULO uses — contact us for more.
             </span>
           )}
           {blogBeforeRewrite !== null && (
@@ -1699,7 +1699,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
               disabled={searchAnswering}
               className="text-sm font-bold px-5 py-3 rounded-xl bg-[#2D2A26] text-white hover:bg-[#1a1815] disabled:opacity-50 transition-colors"
             >
-              {searchAnswering ? 'Writing…' : '🔍 Rewrite as a Culo Article'}
+              {searchAnswering ? 'Writing…' : '🔍 Rewrite with CULO — Search Answer'}
             </button>
           )}
           {canRewrite && (
@@ -1709,7 +1709,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
               disabled={audienceAnswering}
               className="text-sm font-bold px-5 py-3 rounded-xl bg-[#2D2A26] text-white hover:bg-[#1a1815] disabled:opacity-50 transition-colors"
             >
-              {audienceAnswering ? 'Writing…' : '🎯 Rewrite for My Audience'}
+              {audienceAnswering ? 'Writing…' : '🎯 Rewrite with CULO — My Audience'}
             </button>
           )}
         </div>
@@ -2119,7 +2119,7 @@ export function SavedRow({
           </button>
           <span className="text-[#9CA3AF]">or</span>
           <Link to="/dashboard/archive-found" className="font-semibold text-[#C86A43] hover:underline">
-            Unlock — Write My Story by Culo →
+            Unlock — Rewrite with CULO →
           </Link>
           <button onClick={() => setThinBlocked(false)} className="text-[#9CA3AF] hover:text-[#6B7280]" aria-label="Dismiss">✕</button>
         </div>

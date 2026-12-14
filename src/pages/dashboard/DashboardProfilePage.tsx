@@ -2514,7 +2514,7 @@ export function DashboardProfilePage() {
                 const eligible = items.filter(i => unlockedIds.has(i.id) && !publishingIds.has(i.id))
                 const publishable = isUnlockedForGate ? eligible : eligible.filter(isSubstantialArticle)
                 const skippedThin = eligible.length - publishable.length
-                if (skippedThin > 0) setSaveError(`${skippedThin} selected ${skippedThin === 1 ? 'is' : 'are'} too thin to publish as a real article yet — write more, or unlock Write My Story by Culo.`)
+                if (skippedThin > 0) setSaveError(`${skippedThin} selected ${skippedThin === 1 ? 'is' : 'are'} too thin to publish as a real article yet — write more, or unlock Rewrite with CULO.`)
                 if (publishable.length === 0) return
                 // `draft` is a local editable copy of the profile that only
                 // exists once its own useState/useEffect has resolved — on
@@ -2958,7 +2958,7 @@ export function DashboardProfilePage() {
                         >
                           {importedRegenProgress
                             ? `Rewriting ${importedRegenProgress.done}/${importedRegenProgress.total}…`
-                            : `Rewrite ${readyChecked.size} with Voice Brief`}
+                            : `Rewrite ${readyChecked.size} with CULO — Voice Brief`}
                         </button>
                       )}
                       {canSearchAnswer && (
@@ -2970,7 +2970,7 @@ export function DashboardProfilePage() {
                         >
                           {culoArticleProgress
                             ? `Writing ${culoArticleProgress.done}/${culoArticleProgress.total}…`
-                            : `🔍 Rewrite ${readyChecked.size} as Culo Articles`}
+                            : `🔍 Rewrite ${readyChecked.size} with CULO — Search Answer`}
                         </button>
                       )}
                     </div>

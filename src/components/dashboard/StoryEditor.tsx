@@ -638,7 +638,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
                   disabled={rewriting}
                   className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#C86A43] hover:bg-[#C86A43]/10 disabled:opacity-50 transition-colors"
                 >
-                  {rewriting ? 'Rewriting…' : '✨ Rewrite with AI'}
+                  {rewriting ? 'Rewriting…' : '✨ Rewrite with CULO — Voice Brief'}
                 </button>
               )}
               {rewriting && (
