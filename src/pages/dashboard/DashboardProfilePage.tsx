@@ -834,6 +834,18 @@ function RssFeedCard({ slug }: { slug: string }) {
       <div className="min-w-0">
         <p className="text-sm font-semibold text-[#2D2A26] mb-1">RSS Feed</p>
         <p className="text-xs font-mono text-[#6B7280] truncate">{url}</p>
+        <p className="text-xs text-[#6B7280] mt-2">
+          Connect your LinkedIn to{' '}
+          <a
+            href="https://get.content360.io/lifetime-page-3411?am_id=Batchaiworkflow"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#C86A43] hover:underline"
+          >
+            Content 360
+          </a>
+          , then add your RSS feed link in for automatic post shares.
+        </p>
       </div>
       <button
         type="button"
