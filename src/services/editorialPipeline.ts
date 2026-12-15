@@ -98,5 +98,17 @@ async function runFullEditorialPipelineInner(founderId: string): Promise<Pipelin
 
   const articlesWritten = await writeArticlesFromLedger(founderId, ledger)
 
+  // Confirmed real: a bio-write failure (writer returned nothing — e.g.
+  // the ledger's claims were too thin, common for founders whose only
+  // "evidence" is a self-submitted LinkedIn URL with no scrapeable
+  // content behind it) was never surfaced as an error here. The caller
+  // (runResearchSelected) only adds a founder to its failedNames list
+  // when result.error is set, so this founder silently "succeeded" with
+  // nothing written — left stuck at the "Researched" badge forever with
+  // no signal telling staff to go look at it.
+  if (!bioWritten) {
+    return { researched: true, bioWritten, articlesWritten, error: bioResult.error ?? 'Bio writer returned nothing usable from research.' }
+  }
+
   return { researched: true, bioWritten, articlesWritten }
 }
