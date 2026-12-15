@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getFounders, getFounder, updateFoundersBatch, deleteFounderAccount } from '../../../services/founders'
+import { getFounders, getFounder, updateFounder, updateFoundersBatch, deleteFounderAccount } from '../../../services/founders'
 import { getCurrentFounder } from '../../../services/currentFounder'
 import { getBusinesses } from '../../../services/businesses'
 import { importedContentService } from '../../../services/importedContent'
@@ -14,7 +14,7 @@ import { VillageBulkImportPage } from './VillageBulkImportPage'
 import { LeadSourcesPage } from './LeadSourcesPage'
 import { useAuth } from '../../../contexts/AuthContext'
 import { canAccessCapoSection, canDeleteCapoData } from '../../../utils/permissions'
-import { getAllEditorialItems, type EditorialItemRow } from '../../../services/editorialItems'
+import { getAllEditorialItems, writeProfileBio, type EditorialItemRow } from '../../../services/editorialItems'
 import { getStories } from '../../../services/stories'
 import { runFullEditorialPipeline } from '../../../services/editorialPipeline'
 import { runFounderResearch } from '../../../services/editorialResearch'
@@ -113,6 +113,9 @@ function BulkBar({
   onFindEmails,
   findingEmails,
   findEmailsProgress,
+  onWrite,
+  writingBio,
+  writeProgress,
   canDelete,
 }: {
   selected: Set<string>
@@ -127,6 +130,9 @@ function BulkBar({
   onFindEmails: () => void
   findingEmails: boolean
   findEmailsProgress: { done: number; total: number } | null
+  onWrite: () => void
+  writingBio: boolean
+  writeProgress: { done: number; total: number } | null
   canDelete: boolean
 }) {
   if (selected.size === 0) return null
@@ -135,6 +141,7 @@ function BulkBar({
       <p className="text-xs font-semibold text-white whitespace-nowrap">
         {researching && researchProgress ? `Researching & writing… (${researchProgress.done}/${researchProgress.total})`
           : findingEmails && findEmailsProgress ? `Finding emails… (${findEmailsProgress.done}/${findEmailsProgress.total})`
+          : writingBio && writeProgress ? `Writing… (${writeProgress.done}/${writeProgress.total})`
           : `${selected.size} of ${total} selected`}
       </p>
       <div className="flex items-center gap-2">
@@ -153,10 +160,25 @@ function BulkBar({
             writing for anything it touched. */}
         <button
           onClick={onResearch}
-          disabled={researching || findingEmails}
+          disabled={researching || findingEmails || writingBio}
           className="text-xs px-3 py-1.5 bg-[#3E6E92] text-white rounded-lg font-semibold hover:bg-[#345c7a] disabled:opacity-50 transition-colors"
         >
           {researching ? 'Researching & writing…' : 'Research & write'}
+        </button>
+        {/* Bio-only rewrite from whatever research already exists — the
+            bulk version of Edit's "Rewrite from research" button. Needed
+            separately from "Research & write" above because that one
+            skips anyone who already has ANY editorial_items (e.g. a
+            published article), so it has no way to retry just a failed or
+            stale bio on a founder who's otherwise already partway
+            written. Never re-researches; founders with no ledger yet
+            just fail and get named in the error banner below. */}
+        <button
+          onClick={onWrite}
+          disabled={researching || findingEmails || writingBio}
+          className="text-xs px-3 py-1.5 bg-[#3E6E92] text-white rounded-lg font-semibold hover:bg-[#345c7a] disabled:opacity-50 transition-colors"
+        >
+          {writingBio ? 'Writing…' : 'Write'}
         </button>
         {/* Re-runs Stage 1 research only (not the full bio/article pipeline)
             on the selection — including founders that already have an
@@ -167,7 +189,7 @@ function BulkBar({
             full re-write of their bio/articles too. */}
         <button
           onClick={onFindEmails}
-          disabled={researching || findingEmails}
+          disabled={researching || findingEmails || writingBio}
           className="text-xs px-3 py-1.5 bg-[#C86A43] text-white rounded-lg font-semibold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
         >
           {findingEmails ? 'Finding emails…' : 'Find emails'}
@@ -322,6 +344,8 @@ export function VillageCuratedFoundersPage() {
   const [researchProgress, setResearchProgress] = useState<{ done: number; total: number } | null>(null)
   const [findingEmails, setFindingEmails] = useState(false)
   const [findEmailsProgress, setFindEmailsProgress] = useState<{ done: number; total: number } | null>(null)
+  const [writingBio, setWritingBio] = useState(false)
+  const [writeProgress, setWriteProgress] = useState<{ done: number; total: number } | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [editingFounder, setEditingFounder] = useState<Founder | null>(null)
   void tick
@@ -643,6 +667,49 @@ export function VillageCuratedFoundersPage() {
     } finally {
       setFindingEmails(false)
       setFindEmailsProgress(null)
+      refresh()
+    }
+    if (failedNames.length > 0) {
+      setBulkError(`${targets.length - failedNames.length} of ${targets.length} finished. These need another try: ${failedNames.join(', ')}.`)
+    }
+  }
+
+  // Bio-only rewrite from whatever research already exists — same single
+  // call the "Rewrite from research" button in Edit makes, just run across
+  // a whole selection. Exists separately from "Research & write" because
+  // that one skips anyone who already has ANY editorial_items at all (see
+  // runFullEditorialPipeline), so a founder with a published article but a
+  // genuinely failed/stale bio had no bulk way to retry just the bio —
+  // only re-opening Edit and clicking the single-founder button one at a
+  // time. Never re-runs research itself; founders with no ledger yet just
+  // fail with "Run research before writing," surfaced below same as any
+  // other failure.
+  async function writeBioSelected(ids: Set<string>) {
+    const targets = Array.from(ids).filter(id => getFounder(id)?.researchStatus !== 'researching')
+    if (targets.length === 0) return
+    setBulkError(null)
+    setWritingBio(true)
+    setWriteProgress({ done: 0, total: targets.length })
+    const failedNames: string[] = []
+    try {
+      for (let i = 0; i < targets.length; i++) {
+        const id = targets[i]!
+        try {
+          const result = await writeProfileBio(id)
+          if (!result.success) {
+            failedNames.push(getFounder(id)?.name ?? id)
+          } else if (result.item?.auto_publish_allowed && result.item.draft_content?.body) {
+            const latest = getFounder(id)
+            if (latest) await updateFounder({ ...latest, bio: result.item.draft_content.body })
+          }
+        } catch {
+          failedNames.push(getFounder(id)?.name ?? id)
+        }
+        setWriteProgress({ done: i + 1, total: targets.length })
+      }
+    } finally {
+      setWritingBio(false)
+      setWriteProgress(null)
       refresh()
     }
     if (failedNames.length > 0) {
@@ -1100,6 +1167,9 @@ export function VillageCuratedFoundersPage() {
         onFindEmails={() => void findEmailsSelected(selected)}
         findingEmails={findingEmails}
         findEmailsProgress={findEmailsProgress}
+        onWrite={() => void writeBioSelected(selected)}
+        writingBio={writingBio}
+        writeProgress={writeProgress}
         canDelete={canDeleteCapoData(user?.role)}
       />
       </>
