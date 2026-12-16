@@ -281,7 +281,7 @@ export function JoinVillagePage() {
         <InnerContainer>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-center lg:text-left">
-              <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
+              <p className="font-body text-xs font-semibold text-primaryOnDark uppercase tracking-widest mb-4">
                 {isCanva ? 'Join The Culo Village' : 'Free to join'}
               </p>
               <h1 id="join-heading" className="font-heading text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight">
@@ -879,7 +879,7 @@ export function JoinVillagePage() {
           publishing themselves. */}
       <section className="py-16 md:py-20 bg-charcoal text-center" aria-labelledby="services-heading">
         <InnerContainer className="max-w-2xl">
-          <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
+          <p className="font-body text-xs font-semibold text-primaryOnDark uppercase tracking-widest mb-4">
             Would rather not do this yourself?
           </p>
           <h2 id="services-heading" className="font-heading text-2xl sm:text-3xl font-bold text-white mb-4 leading-tight">
