@@ -183,7 +183,7 @@ export function StoryPreviewPage() {
               </div>
 
               {story.topics.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-6" aria-label="Topics">
+                <div className="flex flex-wrap gap-2 mb-6" role="list" aria-label="Topics">
                   {story.topics.map(t => <Badge key={t.id} label={t.name} variant="secondary" />)}
                 </div>
               )}

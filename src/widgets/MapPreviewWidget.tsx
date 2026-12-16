@@ -45,7 +45,11 @@ export function MapPreviewWidget({
         {displayLocations.map((location, i) => {
           const storyCount = getStories({ locationId: location.id, publicOnly: true }).length
           return (
-            <article
+            // <article>'s own implicit role doesn't allow overriding to
+            // "listitem" per the ARIA role spec (axe flags this as
+            // "aria-allowed-role") — a plain <div> has no implicit role of
+            // its own, so it accepts the override cleanly.
+            <div
               key={location.id}
               role="listitem"
               aria-label={`${location.name} — ${storyCount} ${storyCount === 1 ? 'story' : 'stories'}`}
@@ -79,7 +83,7 @@ export function MapPreviewWidget({
                   </div>
                 </div>
               </Link>
-            </article>
+            </div>
           )
         })}
       </div>

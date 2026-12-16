@@ -327,7 +327,7 @@ export function BusinessProfilePage() {
               <time dateTime={business.createdAt} className="text-muted">Joined {formatDate(business.createdAt)}</time>
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-6" aria-label="Topics">
+            <div className="flex flex-wrap gap-2 mb-6" role="list" aria-label="Topics">
               {business.topics.map(t => (
                 <Badge key={t.id} label={t.name} variant="mercato" />
               ))}

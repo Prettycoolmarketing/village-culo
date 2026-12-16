@@ -113,7 +113,7 @@ export function StoryCard({
 
           {/* Topic tags */}
           {showTopics && story.topics.length > 0 && (
-            <div className="flex flex-wrap gap-1.5" aria-label="Topics">
+            <div className="flex flex-wrap gap-1.5" role="list" aria-label="Topics">
               {story.topics.slice(0, 3).map(topic => (
                 <Badge key={topic.id} label={topic.name} variant="secondary" />
               ))}
@@ -258,7 +258,7 @@ export function StoryCard({
 
         <div className="mt-4 space-y-3">
           {showTopics && (
-            <div className="flex flex-wrap gap-1.5" aria-label="Topics">
+            <div className="flex flex-wrap gap-1.5" role="list" aria-label="Topics">
               {story.topics.slice(0, 3).map(topic => (
                 <Badge key={topic.id} label={topic.name} variant="secondary" />
               ))}
