@@ -61,7 +61,7 @@ function NavItem({ to, label, icon, hint }: { to: string; label: string; icon: R
       className={({ isActive }) =>
         `flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors ${
           isActive
-            ? 'bg-[#C86A43]/10 text-[#C86A43] font-medium'
+            ? 'bg-[#B5552E]/10 text-[#B5552E] font-medium'
             : 'text-[#4B4845] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
         }`
       }
@@ -100,7 +100,7 @@ function ProfileTabNavItem({ tabValue, label, icon, hint, activeTabs }: {
       title={hint}
       className={`flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl text-sm font-bold transition-colors mb-1 ${
         isActive
-          ? 'bg-[#C86A43] text-white'
+          ? 'bg-[#B5552E] text-white'
           : 'text-[#4B4845] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
       }`}
     >
@@ -230,7 +230,7 @@ export function DashboardLayout() {
               : <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />}
           </svg>
         </button>
-        <div className="w-7 h-7 rounded-lg bg-[#C86A43] flex items-center justify-center shrink-0">
+        <div className="w-7 h-7 rounded-lg bg-[#B5552E] flex items-center justify-center shrink-0">
           <span className="text-white text-xs font-bold leading-none">C</span>
         </div>
         <p className="text-[13px] font-bold text-[#2D2A26]">CULO</p>
@@ -258,11 +258,11 @@ export function DashboardLayout() {
         {/* Brand mark */}
         <div className="px-4 py-4 border-b border-[#E8E4DD]">
           <Link to="/" className="flex items-center gap-2.5 group" title="Return to the public Village">
-            <div className="w-8 h-8 rounded-xl bg-[#C86A43] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#B5552E] flex items-center justify-center shrink-0">
               <span className="text-white text-sm font-bold leading-none">C</span>
             </div>
             <div className="leading-none">
-              <p className="text-[13px] font-bold text-[#2D2A26] group-hover:text-[#C86A43] transition-colors">CULO</p>
+              <p className="text-[13px] font-bold text-[#2D2A26] group-hover:text-[#B5552E] transition-colors">CULO</p>
               <p className="text-[10px] text-[#9CA3AF] mt-0.5">Publisher</p>
             </div>
           </Link>
@@ -282,7 +282,7 @@ export function DashboardLayout() {
             className={({ isActive }) =>
               `flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl text-sm font-bold transition-colors mb-1 ${
                 isActive
-                  ? 'bg-[#C86A43] text-white'
+                  ? 'bg-[#B5552E] text-white'
                   : 'text-[#4B4845] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
               }`
             }
@@ -298,7 +298,7 @@ export function DashboardLayout() {
             className={({ isActive }) =>
               `flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl text-sm font-bold transition-colors mb-1 ${
                 isActive
-                  ? 'bg-[#C86A43] text-white'
+                  ? 'bg-[#B5552E] text-white'
                   : 'text-[#4B4845] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
               }`
             }
@@ -312,7 +312,7 @@ export function DashboardLayout() {
             className={({ isActive }) =>
               `flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl text-sm font-bold transition-colors mb-1 ${
                 isActive
-                  ? 'bg-[#C86A43] text-white'
+                  ? 'bg-[#B5552E] text-white'
                   : 'text-[#4B4845] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
               }`
             }
@@ -409,7 +409,7 @@ export function DashboardLayout() {
             <button
               onClick={handleSignOut}
               title="Sign out"
-              className="text-[#9CA3AF] hover:text-[#C86A43] transition-colors"
+              className="text-[#9CA3AF] hover:text-[#B5552E] transition-colors"
             >
               <Icon path={icons.signout} />
             </button>

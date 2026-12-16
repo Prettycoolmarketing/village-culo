@@ -11,7 +11,7 @@ export function DashboardForgotPasswordPage() {
   const [loading, setLoading] = useState(false)
   const [sent,    setSent]    = useState(false)
 
-  const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -28,7 +28,7 @@ export function DashboardForgotPasswordPage() {
       <div className="w-full max-w-sm">
 
         <div className="flex items-center gap-3 mb-8 justify-center">
-          <div className="w-10 h-10 rounded-2xl bg-[#C86A43] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[#B5552E] flex items-center justify-center">
             <span className="text-white text-lg font-bold leading-none">C</span>
           </div>
           <div>
@@ -53,7 +53,7 @@ export function DashboardForgotPasswordPage() {
               <WebmailButtons />
               <Link
                 to="/dashboard/login"
-                className="block w-full py-2.5 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors text-center"
+                className="block w-full py-2.5 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors text-center"
               >
                 Back to sign in
               </Link>
@@ -91,7 +91,7 @@ export function DashboardForgotPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors mt-1"
+                  className="w-full py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors mt-1"
                 >
                   {loading ? 'Sending link…' : 'Send reset link'}
                 </button>
@@ -100,7 +100,7 @@ export function DashboardForgotPasswordPage() {
               <div className="mt-5 pt-5 border-t border-[#F3EDE6] text-center">
                 <p className="text-xs text-[#9CA3AF]">
                   Remembered it?{' '}
-                  <Link to="/dashboard/login" className="text-[#C86A43] hover:underline font-medium">
+                  <Link to="/dashboard/login" className="text-[#B5552E] hover:underline font-medium">
                     Sign in →
                   </Link>
                 </p>
@@ -110,7 +110,7 @@ export function DashboardForgotPasswordPage() {
         </div>
 
         <p className="text-center text-xs text-[#9CA3AF] mt-6">
-          <Link to="/" className="hover:text-[#C86A43] transition-colors">← Back to Piazza</Link>
+          <Link to="/" className="hover:text-[#B5552E] transition-colors">← Back to Piazza</Link>
         </p>
       </div>
     </div>

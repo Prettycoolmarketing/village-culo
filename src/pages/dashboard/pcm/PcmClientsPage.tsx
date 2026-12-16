@@ -8,7 +8,7 @@ import {
 
 const font = { fontFamily: "'DM Sans', sans-serif" }
 const inputClass =
-  'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 // Packages where a shoot / next-shoot date is meaningful.
 const SHOOT_PACKAGES: PcmOfferId[] = ['content', 'full']
@@ -62,7 +62,7 @@ export function PcmClientsPage() {
         </div>
         <button
           onClick={() => setAdding(a => !a)}
-          className="text-sm font-semibold px-4 py-2.5 rounded-xl bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors"
+          className="text-sm font-semibold px-4 py-2.5 rounded-xl bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
         >
           {adding ? 'Cancel' : 'Add client'}
         </button>
@@ -139,7 +139,7 @@ export function PcmClientsPage() {
                 <span className={`text-xs font-medium px-2.5 py-1 rounded-full shrink-0 ${
                   stage.id === 'live' ? 'bg-[#E7F0E5] text-[#5E6B4A]'
                   : stage.id === 'new' ? 'bg-[#F3EDE6] text-[#7A7570]'
-                  : 'bg-[#FBF1EB] text-[#C86A43]'
+                  : 'bg-[#FBF1EB] text-[#B5552E]'
                 }`}>
                   {stage.label}
                 </span>

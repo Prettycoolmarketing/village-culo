@@ -125,7 +125,7 @@ export function SnapchatArchiveImportCard({ founderId, onImported }: {
         </p>
         <ol className="text-sm text-[#6B7280] leading-relaxed list-decimal list-inside space-y-2.5 mb-4">
           <li>Go to <span className="font-medium text-[#2D2A26]">Settings → My Data</span> on Snapchat's website.</li>
-          <li>Tick <span className="font-semibold text-[#C86A43] bg-[#FBF1EB] px-1 rounded">Export your Memories, Chat Media and Saved Stories</span>.</li>
+          <li>Tick <span className="font-semibold text-[#B5552E] bg-[#FBF1EB] px-1 rounded">Export your Memories, Chat Media and Saved Stories</span>.</li>
           <li>Submit the request and wait for Snapchat's email (can take a while).</li>
           <li>Download the .zip from email and upload it below.</li>
         </ol>
@@ -142,7 +142,7 @@ export function SnapchatArchiveImportCard({ founderId, onImported }: {
             href="https://accounts.snapchat.com/accounts/downloadmydata"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#C86A43] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors"
           >
             Open Snapchat export page ↗
           </a>
@@ -181,7 +181,7 @@ export function SnapchatArchiveImportCard({ founderId, onImported }: {
               </p>
             </div>
             <div className="flex items-center justify-center gap-2.5 px-4 py-6">
-              <span className="w-3.5 h-3.5 rounded-full border-2 border-[#E8E4DD] border-t-[#C86A43] animate-spin shrink-0" aria-hidden="true" />
+              <span className="w-3.5 h-3.5 rounded-full border-2 border-[#E8E4DD] border-t-[#B5552E] animate-spin shrink-0" aria-hidden="true" />
               <p className="text-xs text-[#9CA3AF] text-center">{stage}</p>
             </div>
           </div>
@@ -211,7 +211,7 @@ export function SnapchatArchiveImportCard({ founderId, onImported }: {
             onDragOver={e => { e.preventDefault(); setDragOver(true) }}
             onDragLeave={() => setDragOver(false)}
             onDrop={onDrop}
-            className={`border-2 border-dashed rounded-xl px-4 py-8 text-center transition-colors ${dragOver ? 'border-[#C86A43] bg-[#FDF6F3]' : 'border-[#E8E4DD]'}`}
+            className={`border-2 border-dashed rounded-xl px-4 py-8 text-center transition-colors ${dragOver ? 'border-[#B5552E] bg-[#FDF6F3]' : 'border-[#E8E4DD]'}`}
           >
             <p className="text-sm text-[#6B7280] mb-2">Drag your ZIP here, or</p>
             <label className="inline-block px-4 py-2 bg-[#2D2A26] text-white text-xs font-semibold rounded-lg hover:bg-[#1a1815] cursor-pointer transition-colors">

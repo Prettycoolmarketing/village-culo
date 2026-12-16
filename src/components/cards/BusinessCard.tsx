@@ -69,7 +69,7 @@ export function BusinessCard({ business, founder, variant = 'default', className
                   {business.name}
                 </Link>
               </h3>
-              <p className="font-body text-xs text-founders font-medium mt-0.5">{business.industry.name}</p>
+              <p className="font-body text-xs text-primary font-medium mt-0.5">{business.industry.name}</p>
             </div>
           </div>
 
@@ -169,7 +169,7 @@ export function BusinessCard({ business, founder, variant = 'default', className
                 {business.name}
               </Link>
             </h3>
-            <p className="font-body text-xs text-founders font-medium">{business.industry.name}</p>
+            <p className="font-body text-xs text-primary font-medium">{business.industry.name}</p>
           </div>
         </div>
 

@@ -111,12 +111,12 @@ function SearchTab({ onSaved }: { onSaved: () => void }) {
           value={url}
           onChange={e => setUrl(e.target.value)}
           placeholder="https://www.instagram.com/reel/…"
-          className="flex-1 px-4 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+          className="flex-1 px-4 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
         />
         <button
           onClick={() => void handleTest()}
           disabled={loading}
-          className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors shrink-0"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors shrink-0"
         >
           {loading ? 'Importing…' : 'Test Comment Import'}
         </button>
@@ -132,18 +132,18 @@ function SearchTab({ onSaved }: { onSaved: () => void }) {
                 value={filterWord}
                 onChange={e => setFilterWord(e.target.value)}
                 placeholder="Filter by word in comment (e.g. edit, claude)…"
-                className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+                className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
               />
               <div className="flex rounded-lg border border-[#E8E4DD] overflow-hidden shrink-0">
                 <button
                   onClick={() => setFilterMode('exclude')}
-                  className={`px-3 py-2 text-xs font-semibold transition-colors ${filterMode === 'exclude' ? 'bg-[#C86A43] text-white' : 'bg-white text-[#6B7280] hover:bg-[#F3EDE6]'}`}
+                  className={`px-3 py-2 text-xs font-semibold transition-colors ${filterMode === 'exclude' ? 'bg-[#B5552E] text-white' : 'bg-white text-[#6B7280] hover:bg-[#F3EDE6]'}`}
                 >
                   Hide matches
                 </button>
                 <button
                   onClick={() => setFilterMode('include')}
-                  className={`px-3 py-2 text-xs font-semibold transition-colors ${filterMode === 'include' ? 'bg-[#C86A43] text-white' : 'bg-white text-[#6B7280] hover:bg-[#F3EDE6]'}`}
+                  className={`px-3 py-2 text-xs font-semibold transition-colors ${filterMode === 'include' ? 'bg-[#B5552E] text-white' : 'bg-white text-[#6B7280] hover:bg-[#F3EDE6]'}`}
                 >
                   Only matches
                 </button>
@@ -194,7 +194,7 @@ function SearchTab({ onSaved }: { onSaved: () => void }) {
                     <tr key={i}>
                       <td className="px-4 py-2.5 font-medium text-[#2D2A26] whitespace-nowrap">{c.displayName}</td>
                       <td className="px-4 py-2.5 whitespace-nowrap">
-                        <a href={c.profileUrl} target="_blank" rel="noopener noreferrer" className="text-[#C86A43] hover:underline">
+                        <a href={c.profileUrl} target="_blank" rel="noopener noreferrer" className="text-[#B5552E] hover:underline">
                           @{c.handle}
                         </a>
                       </td>
@@ -206,7 +206,7 @@ function SearchTab({ onSaved }: { onSaved: () => void }) {
                         ) : (
                           <button
                             onClick={() => void handleSaveOne(c)}
-                            className="text-xs font-semibold text-[#C86A43] hover:underline"
+                            className="text-xs font-semibold text-[#B5552E] hover:underline"
                           >
                             + Save to Leads
                           </button>
@@ -257,13 +257,13 @@ function LeadsTab({ leads, loading, onRemoved }: { leads: SourcedLead[]; loading
               <tr key={c.handle}>
                 <td className="px-4 py-2.5 font-medium text-[#2D2A26] whitespace-nowrap">{c.displayName}</td>
                 <td className="px-4 py-2.5 whitespace-nowrap">
-                  <a href={c.profileUrl} target="_blank" rel="noopener noreferrer" className="text-[#C86A43] hover:underline">
+                  <a href={c.profileUrl} target="_blank" rel="noopener noreferrer" className="text-[#B5552E] hover:underline">
                     @{c.handle}
                   </a>
                 </td>
                 <td className="px-4 py-2.5 text-[#6B7280] max-w-md">{c.commentText}</td>
                 <td className="px-4 py-2.5 whitespace-nowrap">
-                  <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C86A43] hover:underline">
+                  <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#B5552E] hover:underline">
                     View original
                   </a>
                 </td>

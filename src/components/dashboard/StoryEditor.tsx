@@ -28,7 +28,7 @@ import type { Story, ContentType, Topic, FAQ } from '../../types'
 // actually edit a story, not a dashboard about the story.
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
@@ -578,11 +578,11 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
           {saved && <span className="text-xs text-green-600 font-medium">Saved ✓</span>}
           {saveError && <span className="text-xs text-red-600 font-medium">{saveError}</span>}
           <a href={`/stories/${draft.slug}`} target="_blank" rel="noopener noreferrer"
-            className="px-2.5 py-1.5 text-xs text-[#6B7280] border border-[#E8E4DD] rounded-lg hover:text-[#C86A43] hover:border-[#C86A43]/40 transition-colors">
+            className="px-2.5 py-1.5 text-xs text-[#6B7280] border border-[#E8E4DD] rounded-lg hover:text-[#B5552E] hover:border-[#B5552E]/40 transition-colors">
             View ↗
           </a>
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-3 py-1.5 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           <ConfirmButton
@@ -636,14 +636,14 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
                   type="button"
                   onClick={() => void handleRewriteBlog()}
                   disabled={rewriting}
-                  className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#C86A43] hover:bg-[#C86A43]/10 disabled:opacity-50 transition-colors"
+                  className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#B5552E] hover:bg-[#B5552E]/10 disabled:opacity-50 transition-colors"
                 >
                   {rewriting ? 'Rewriting…' : '✨ Rewrite with CULO — Voice Brief'}
                 </button>
               )}
               {rewriting && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C86A43]">
-                  <span className="w-3 h-3 rounded-full border-2 border-[#C86A43]/30 border-t-[#C86A43] animate-spin shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B5552E]">
+                  <span className="w-3 h-3 rounded-full border-2 border-[#B5552E]/30 border-t-[#B5552E] animate-spin shrink-0" aria-hidden="true" />
                   Keep this page open — don't close it or click away while it's rewriting
                 </span>
               )}
@@ -652,7 +652,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
                   type="button"
                   onClick={() => void handleSearchAnswer()}
                   disabled={searchAnswering}
-                  className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#C86A43] hover:bg-[#C86A43]/10 disabled:opacity-50 transition-colors"
+                  className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#B5552E] hover:bg-[#B5552E]/10 disabled:opacity-50 transition-colors"
                 >
                   {searchAnswering ? 'Writing…' : '🔍 Rewrite as a Culo Article'}
                 </button>
@@ -667,7 +667,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
                   type="button"
                   onClick={() => void handleAudienceAnswer()}
                   disabled={audienceAnswering}
-                  className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#C86A43] hover:bg-[#C86A43]/10 disabled:opacity-50 transition-colors"
+                  className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#B5552E] hover:bg-[#B5552E]/10 disabled:opacity-50 transition-colors"
                 >
                   {audienceAnswering ? 'Writing…' : '🎯 Rewrite for My Audience'}
                 </button>
@@ -814,7 +814,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
           <div className="flex flex-col gap-2">
             <button
               onClick={() => set('additionalReelUrls', [...(draft.additionalReelUrls ?? []), ''])}
-              className="text-xs text-[#C86A43] hover:underline text-left w-fit">
+              className="text-xs text-[#B5552E] hover:underline text-left w-fit">
               + Add another reel/video (by URL)
             </button>
             {/* One dropzone for both — each file routes itself to the right
@@ -848,7 +848,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
                 const active = draft.businessId === b.id || (draft.relatedBusinessIds ?? []).includes(b.id)
                 return (
                   <button key={b.id} type="button" onClick={() => toggleBusiness(b.id)}
-                    className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${active ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#C86A43]/50'}`}>
+                    className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${active ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#B5552E]/50'}`}>
                     {b.name}
                   </button>
                 )
@@ -878,7 +878,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
                     const active = draft.topics.some(t => t.id === topic.id)
                     return (
                       <button key={topic.id} onClick={() => toggleTopic(topic)}
-                        className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${active ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#C86A43]/50'}`}>
+                        className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${active ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#B5552E]/50'}`}>
                         {topic.name}
                       </button>
                     )
@@ -897,7 +897,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
           </div>
           <button
             onClick={() => set('status', isVisible ? 'draft' : 'published')}
-            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${isVisible ? 'bg-[#C86A43]' : 'bg-[#E8E4DD]'}`}
+            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${isVisible ? 'bg-[#B5552E]' : 'bg-[#E8E4DD]'}`}
           >
             <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${isVisible ? 'translate-x-6' : 'translate-x-1'}`} />
           </button>
@@ -914,11 +914,11 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
           {saved && <span className="text-xs text-green-600 font-medium">Saved ✓</span>}
           {saveError && <span className="text-xs text-red-600 font-medium">{saveError}</span>}
           <a href={`/stories/${draft.slug}`} target="_blank" rel="noopener noreferrer"
-            className="px-3 py-2 text-sm font-semibold text-[#6B7280] hover:text-[#C86A43] transition-colors">
+            className="px-3 py-2 text-sm font-semibold text-[#6B7280] hover:text-[#B5552E] transition-colors">
             View story ↗
           </a>
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
         </div>

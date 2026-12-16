@@ -14,7 +14,7 @@ const ROLE_COLORS: Record<UserRole, string> = {
   founder: 'bg-[#F3EDE6] text-[#9CA3AF]',
   moderator: 'bg-amber-50 text-amber-700',
   editor: 'bg-blue-50 text-blue-700',
-  admin: 'bg-[#C86A43]/10 text-[#C86A43]',
+  admin: 'bg-[#B5552E]/10 text-[#B5552E]',
   owner: 'bg-[#2D2A26] text-white',
 }
 
@@ -74,7 +74,7 @@ function TeamRow({ member, currentUserId, onChanged }: { member: TeamMember; cur
         {ASSIGNABLE_ROLES.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
       </select>
       {pendingRole !== member.role && (
-        <button onClick={() => void applyRole()} disabled={saving} className="text-xs font-semibold text-[#C86A43] hover:underline shrink-0">
+        <button onClick={() => void applyRole()} disabled={saving} className="text-xs font-semibold text-[#B5552E] hover:underline shrink-0">
           Save
         </button>
       )}
@@ -172,14 +172,14 @@ export function CapoTeamPage() {
               onChange={e => { setAddEmail(e.target.value); setAddError(null); setAddMessage(null) }}
               onKeyDown={e => e.key === 'Enter' && void handleAdd()}
               placeholder="their-email@example.com"
-              className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]"
+              className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]"
             />
             <select value={addRole} onChange={e => setAddRole(e.target.value as UserRole)}
               className="px-2.5 py-2.5 rounded-lg border border-[#E8E4DD] text-xs bg-white shrink-0">
               {ASSIGNABLE_ROLES.filter(r => r !== 'founder').map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
             </select>
             <button onClick={() => void handleAdd()} disabled={adding || !addEmail.trim()}
-              className="px-4 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors shrink-0">
+              className="px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors shrink-0">
               {adding ? 'Adding…' : 'Add'}
             </button>
           </div>

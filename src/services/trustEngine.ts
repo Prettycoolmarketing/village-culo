@@ -31,7 +31,7 @@ export const LEVEL_LABELS: Record<TrustLevel, string> = {
 export const LEVEL_COLORS: Record<TrustLevel, string> = {
   'getting-started': '#9CA3AF',
   'building':        '#D6A94D',
-  'strong':          '#C86A43',
+  'strong':          '#B5552E',
   'trusted':         '#5E6B4A',
   'highly-trusted':  '#2D2A26',
 }

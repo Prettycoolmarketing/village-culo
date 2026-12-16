@@ -19,7 +19,7 @@ import type { LibraryItem, LibraryCreatedFromEntry } from '../../types'
 import { normalizeUrl } from '../../utils/url'
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 // ─── Detail pane ──────────────────────────────────────────────────────────────
 
@@ -136,7 +136,7 @@ function LibraryDetailPane({ item, onClose, onSave, onDuplicated, onDeleted }: L
           {saved && <span className="text-xs text-green-600">Saved ✓</span>}
           {saveError && <span className="text-xs text-red-600">{saveError}</span>}
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-2.5 py-1 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-2.5 py-1 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           <OverflowMenu
@@ -215,7 +215,7 @@ function LibraryDetailPane({ item, onClose, onSave, onDuplicated, onDeleted }: L
                     key={s}
                     onClick={() => set('status', s)}
                     className={`px-2.5 py-1 rounded-full text-xs border font-medium transition-colors capitalize ${
-                      draft.status === s ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                      draft.status === s ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
                     }`}
                   >
                     {s.replace('-', ' ')}
@@ -275,12 +275,12 @@ function LibraryDetailPane({ item, onClose, onSave, onDuplicated, onDeleted }: L
             </div>
             {draft.purchaseLinks.length > 0 && (
               <a href={normalizeUrl(draft.purchaseLinks[0].url)} target="_blank" rel="noopener noreferrer"
-                className="text-xs text-[#C86A43] hover:underline">
+                className="text-xs text-[#B5552E] hover:underline">
                 {draft.purchaseLinks[0].label} ↗
               </a>
             )}
             <a href={`/library/${draft.slug}`} target="_blank" rel="noopener noreferrer"
-              className="text-xs text-[#9CA3AF] hover:text-[#C86A43] transition-colors">View on site ↗</a>
+              className="text-xs text-[#9CA3AF] hover:text-[#B5552E] transition-colors">View on site ↗</a>
           </div>
         )}
 
@@ -309,7 +309,7 @@ function LibraryDetailPane({ item, onClose, onSave, onDuplicated, onDeleted }: L
                   rows={2} placeholder="Tell it in your own words" className={inputClass + ' resize-none'} />
               </div>
             ))}
-            <button onClick={addTimelineEntry} className="text-xs font-semibold text-[#C86A43] hover:underline text-left w-fit">
+            <button onClick={addTimelineEntry} className="text-xs font-semibold text-[#B5552E] hover:underline text-left w-fit">
               + Add a timeline entry
             </button>
           </div>
@@ -393,7 +393,7 @@ export function DashboardLibraryPage() {
 
         <div className="px-8 pb-5 shrink-0">
           <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search library…"
-            className="w-full max-w-sm px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+            className="w-full max-w-sm px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
           />
         </div>
 
@@ -405,7 +405,7 @@ export function DashboardLibraryPage() {
               return (
                 <div key={item.id} onClick={() => setSelectedId(selectedId === item.id ? null : item.id)}
                   className={`w-full text-left flex items-center gap-4 px-5 py-4 transition-colors cursor-pointer ${
-                    selectedId === item.id ? 'bg-[#C86A43]/5 border-l-2 border-[#C86A43]' : 'hover:bg-[#FDFCFB]'
+                    selectedId === item.id ? 'bg-[#B5552E]/5 border-l-2 border-[#B5552E]' : 'hover:bg-[#FDFCFB]'
                   }`}>
                   <img src={item.coverImage} alt="" className="w-12 h-12 rounded-lg object-cover shrink-0 bg-[#F3EDE6]" />
                   <div className="flex-1 min-w-0">
@@ -413,7 +413,7 @@ export function DashboardLibraryPage() {
                     <div className="flex items-center gap-2 mt-0.5">
                       <p className="text-xs text-[#9CA3AF]">{item.productType}</p>
                       {recommended > 0 && (
-                        <span className="text-[9px] font-bold px-1 py-0.5 rounded-full bg-[#FBF1EB] text-[#C86A43]">{recommended}</span>
+                        <span className="text-[9px] font-bold px-1 py-0.5 rounded-full bg-[#FBF1EB] text-[#B5552E]">{recommended}</span>
                       )}
                     </div>
                   </div>

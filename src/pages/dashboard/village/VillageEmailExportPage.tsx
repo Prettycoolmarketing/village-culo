@@ -149,7 +149,7 @@ function CuratedEmailsList() {
         </p>
         <button
           onClick={handleCopy}
-          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors"
+          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
         >
           {copied ? 'Copied ✓' : 'Copy all emails'}
         </button>
@@ -272,7 +272,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
         <button
           onClick={handleExport}
           disabled={sorted.length === 0}
-          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors"
+          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors"
         >
           Export CSV
         </button>
@@ -291,7 +291,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
           { label: 'Published', cls: 'bg-[#5E6B4A]/10 text-[#5E6B4A]', hint: 'profile is live on the public site' },
           { label: 'Draft', cls: 'bg-[#F3EDE6] text-[#9CA3AF]', hint: 'profile exists but isn\'t published yet' },
           { label: 'Unclaimed', cls: 'bg-red-50 text-red-700', hint: 'no login behind this profile (a curated founder who hasn\'t claimed it)' },
-          { label: 'Upgraded', cls: 'bg-[#FBF1EB] text-[#C86A43]', hint: 'has purchased an Archive Unlock' },
+          { label: 'Upgraded', cls: 'bg-[#FBF1EB] text-[#B5552E]', hint: 'has purchased an Archive Unlock' },
           { label: 'Creatives', cls: 'bg-[#EBF2F8] text-[#3E6E92]', hint: 'has a real, paid Culo Creatives subscription' },
           { label: 'Creatives waitlist', cls: 'bg-[#EBF2F8] text-[#3E6E92]', hint: 'said yes to the Culo Creatives waitlist prompt on Import' },
           { label: 'Unconfirmed', cls: 'bg-red-50 text-red-700', hint: 'signed up but hasn\'t clicked the email confirm link yet — no profile exists for them until they do' },
@@ -321,7 +321,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
                   <button
                     onClick={() => void handleResend(p.email, p.id)}
                     disabled={resendingId === p.id}
-                    className="text-[10px] font-semibold text-[#C86A43] hover:underline ml-2 disabled:opacity-40"
+                    className="text-[10px] font-semibold text-[#B5552E] hover:underline ml-2 disabled:opacity-40"
                   >
                     {resendingId === p.id ? 'Sending…' : 'Resend confirm email'}
                   </button>
@@ -410,7 +410,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
                       </span>
                     )}
                     {importedCount > 0 && (
-                      <span className="shrink-0 text-[9px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-[#FBF1EB] text-[#C86A43]">
+                      <span className="shrink-0 text-[9px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-[#FBF1EB] text-[#B5552E]">
                         Imported {importedCount}
                       </span>
                     )}
@@ -424,7 +424,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
                       a glance here (this IS the outreach list) — the bio
                       excerpt only shows for rows that still don't have one. */}
                   {curatedOnly && curatedEmail(f) ? (
-                    <p className="text-xs text-[#C86A43] font-semibold mt-0.5 line-clamp-1">{curatedEmail(f)}</p>
+                    <p className="text-xs text-[#B5552E] font-semibold mt-0.5 line-clamp-1">{curatedEmail(f)}</p>
                   ) : curatedOnly && f.bio?.trim() && (
                     <p className="text-xs text-[#9CA3AF] mt-0.5 line-clamp-1">{f.bio.trim()}</p>
                   )}
@@ -462,7 +462,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
                           <button
                             onClick={() => void handleResend(f.signupEmail!, f.id)}
                             disabled={resendingId === f.id}
-                            className="text-[10px] font-semibold text-[#C86A43] hover:underline disabled:opacity-40"
+                            className="text-[10px] font-semibold text-[#B5552E] hover:underline disabled:opacity-40"
                           >
                             {resendingId === f.id ? 'Sending…' : 'Resend confirm email'}
                           </button>
@@ -471,7 +471,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
                     </>
                   )}
                   {isUpgraded && (
-                    <span className="text-[9px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-[#FBF1EB] text-[#C86A43]">
+                    <span className="text-[9px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-[#FBF1EB] text-[#B5552E]">
                       Upgraded
                     </span>
                   )}
@@ -502,7 +502,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
                     href={`/founders/${f.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] font-semibold text-[#C86A43] hover:underline ml-2"
+                    className="text-[10px] font-semibold text-[#B5552E] hover:underline ml-2"
                   >
                     View ↗
                   </a>
@@ -620,16 +620,16 @@ function SubscribersPanel() {
             value={newEmail}
             onChange={e => setNewEmail(e.target.value)}
             placeholder="Add a subscriber by email"
-            className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43]"
+            className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E]"
           />
-          <button onClick={() => void handleAdd()} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors shrink-0">
+          <button onClick={() => void handleAdd()} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors shrink-0">
             Add
           </button>
         </div>
         <button
           onClick={handleExport}
           disabled={subs.length === 0}
-          className="text-xs font-semibold px-3 py-2 rounded-lg bg-white border border-[#E8E4DD] text-[#2D2A26] hover:border-[#C86A43]/40 disabled:opacity-40 transition-colors shrink-0"
+          className="text-xs font-semibold px-3 py-2 rounded-lg bg-white border border-[#E8E4DD] text-[#2D2A26] hover:border-[#B5552E]/40 disabled:opacity-40 transition-colors shrink-0"
         >
           Export CSV
         </button>
@@ -640,7 +640,7 @@ function SubscribersPanel() {
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Search subscribers by email…"
-          className="w-full mb-3 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43]"
+          className="w-full mb-3 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E]"
         />
       )}
       <p className="text-sm text-[#6B7280] mb-3">
@@ -687,13 +687,13 @@ function buildArticleCardHtml(story: { slug: string; title: string; summary?: st
     <a href="${url}" style="display:block;text-decoration:none;border:1px solid #E8E4DD;border-radius:12px;overflow:hidden;margin:4px 0 20px;">
       <img src="${story.coverImage}" width="480" style="width:100%;height:auto;display:block;" alt="${story.title}" />
       <div style="padding:16px 20px;background:#FFFFFF;">
-        ${founderName ? `<p style="margin:0 0 4px;font-size:11px;font-weight:bold;letter-spacing:0.5px;text-transform:uppercase;color:#C86A43;">${founderName}</p>` : ''}
+        ${founderName ? `<p style="margin:0 0 4px;font-size:11px;font-weight:bold;letter-spacing:0.5px;text-transform:uppercase;color:#B5552E;">${founderName}</p>` : ''}
         <p style="margin:0 0 4px;font-weight:bold;font-size:16px;color:#2D2A26;">${story.title}</p>
         ${story.summary ? `<p style="margin:0;font-size:13px;color:#6B7280;">${story.summary}</p>` : ''}
       </div>
     </a>
     <div style="text-align:center;margin:0 0 20px;">
-      <a href="https://www.culovillage.com/join" style="display:inline-block;padding:12px 22px;background:#C86A43;color:#FFFFFF;text-decoration:none;border-radius:10px;font-weight:bold;font-family:Arial,sans-serif;font-size:14px;">Publish in the Village to be discovered</a>
+      <a href="https://www.culovillage.com/join" style="display:inline-block;padding:12px 22px;background:#B5552E;color:#FFFFFF;text-decoration:none;border-radius:10px;font-weight:bold;font-family:Arial,sans-serif;font-size:14px;">Publish in the Village to be discovered</a>
     </div>`
 }
 
@@ -844,7 +844,7 @@ function CampaignsPanel() {
           value={subject}
           onChange={e => setSubject(e.target.value)}
           placeholder="Subject line"
-          className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] mb-2 focus:outline-none focus:border-[#C86A43]"
+          className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] mb-2 focus:outline-none focus:border-[#B5552E]"
         />
         <textarea
           ref={bodyRef}
@@ -852,7 +852,7 @@ function CampaignsPanel() {
           onChange={e => setBody(e.target.value)}
           rows={8}
           placeholder="Write it exactly like a normal email — separate paragraphs with a blank line. It's automatically turned into a properly formatted, branded email when you send it."
-          className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#C86A43]"
+          className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#B5552E]"
         />
 
         <div className="mt-3 p-3 rounded-lg bg-[#F8F5F0] border border-[#E8E4DD]">
@@ -860,7 +860,7 @@ function CampaignsPanel() {
           <select
             value={featuredStoryId}
             onChange={e => setFeaturedStoryId(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:border-[#C86A43]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:border-[#B5552E]"
           >
             <option value="">None</option>
             {publishedStories.map(s => (
@@ -873,7 +873,7 @@ function CampaignsPanel() {
                 href={`https://www.culovillage.com/stories/${getStory(featuredStoryId)?.slug ?? ''}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold px-3 py-2 rounded-lg border border-[#C86A43] text-[#C86A43] hover:bg-[#C86A43]/10 transition-colors"
+                className="text-sm font-semibold px-3 py-2 rounded-lg border border-[#B5552E] text-[#B5552E] hover:bg-[#B5552E]/10 transition-colors"
               >
                 Review the article →
               </a>
@@ -896,7 +896,7 @@ function CampaignsPanel() {
           <button
             onClick={() => void handleSaveDraft()}
             disabled={!subject.trim() || !body.trim()}
-            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0"
+            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0"
           >
             Save draft
           </button>
@@ -930,7 +930,7 @@ function CampaignsPanel() {
                     <span onClick={e => e.stopPropagation()} className="shrink-0 flex items-center gap-2">
                       <button
                         onClick={() => handleEditDraft(c)}
-                        className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#E8E4DD] text-[#2D2A26] hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors"
+                        className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#E8E4DD] text-[#2D2A26] hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors"
                       >
                         Edit
                       </button>
@@ -940,7 +940,7 @@ function CampaignsPanel() {
                         message={`Send to ${recipientCount ?? 'your entire list of'} people now?`}
                         disabled={sendingId === c.id}
                         onConfirm={() => void handleSend(c.id)}
-                        className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+                        className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
                       />
                     </span>
                   ) : (
@@ -1045,13 +1045,13 @@ function SequencesPanel() {
             key={s.id}
             onClick={() => setActiveSequenceId(s.id)}
             className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
-              activeSequenceId === s.id ? 'bg-[#C86A43] text-white' : 'bg-[#F3EDE6] text-[#6B7280] hover:bg-[#E8E4DD]'
+              activeSequenceId === s.id ? 'bg-[#B5552E] text-white' : 'bg-[#F3EDE6] text-[#6B7280] hover:bg-[#E8E4DD]'
             }`}
           >
             Sequence {s.id}
           </button>
         ))}
-        <button onClick={newSequence} className="text-xs font-semibold px-3 py-1.5 rounded-lg text-[#C86A43] hover:bg-[#FBF1EB] transition-colors">
+        <button onClick={newSequence} className="text-xs font-semibold px-3 py-1.5 rounded-lg text-[#B5552E] hover:bg-[#FBF1EB] transition-colors">
           + New sequence
         </button>
         {/* Runs the same send across every sequence's active enrollments,
@@ -1088,7 +1088,7 @@ function SequencesPanel() {
                   <p className="text-sm font-medium text-[#2D2A26]">Day {step.day} — {step.subject}</p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
-                  <button onClick={() => { setEditingStep(step); setBodyDraft(bodyHtmlToText(step.bodyHtml)) }} className="text-xs font-semibold text-[#C86A43] hover:underline">Edit</button>
+                  <button onClick={() => { setEditingStep(step); setBodyDraft(bodyHtmlToText(step.bodyHtml)) }} className="text-xs font-semibold text-[#B5552E] hover:underline">Edit</button>
                   <ConfirmButton label="Delete" confirmLabel="Confirm" onConfirm={() => deleteStep(step.day)} className="text-xs text-[#9CA3AF] hover:text-red-500" />
                 </div>
               </div>
@@ -1104,7 +1104,7 @@ function SequencesPanel() {
                   type="number"
                   value={editingStep.day}
                   onChange={e => setEditingStep({ ...editingStep, day: Number(e.target.value) })}
-                  className="w-20 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43]"
+                  className="w-20 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E]"
                 />
               </div>
               <input
@@ -1112,24 +1112,24 @@ function SequencesPanel() {
                 value={editingStep.subject}
                 onChange={e => setEditingStep({ ...editingStep, subject: e.target.value })}
                 placeholder="Subject line"
-                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] mb-2 focus:outline-none focus:border-[#C86A43]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] mb-2 focus:outline-none focus:border-[#B5552E]"
               />
               <textarea
                 value={bodyDraft}
                 onChange={e => setBodyDraft(e.target.value)}
                 rows={8}
                 placeholder="Write it exactly like a normal email — separate paragraphs with a blank line. It's automatically turned into a properly formatted email when you save."
-                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#C86A43]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#B5552E]"
               />
               <div className="flex items-center gap-2 mt-3">
-                <button onClick={saveStep} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors">Save step</button>
+                <button onClick={saveStep} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors">Save step</button>
                 <button onClick={() => setEditingStep(null)} className="text-xs font-semibold px-3 py-2 rounded-lg text-[#6B7280] bg-[#F3EDE6] hover:bg-[#E8E4DD] transition-colors">Cancel</button>
               </div>
             </div>
           ) : (
             <button
               onClick={() => { setEditingStep({ day: (active.steps[active.steps.length - 1]?.day ?? -1) + 1, subject: '', bodyHtml: '' }); setBodyDraft('') }}
-              className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#C86A43] hover:bg-[#C86A43]/10 transition-colors mb-6"
+              className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#B5552E] hover:bg-[#B5552E]/10 transition-colors mb-6"
             >
               + Add step
             </button>
@@ -1260,17 +1260,17 @@ function NudgesPanel() {
             value={editingTemplate.subject}
             onChange={e => setEditingTemplate({ ...editingTemplate, subject: e.target.value })}
             placeholder="Subject line"
-            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] mb-2 focus:outline-none focus:border-[#C86A43]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] mb-2 focus:outline-none focus:border-[#B5552E]"
           />
           <textarea
             value={bodyDraft}
             onChange={e => setBodyDraft(e.target.value)}
             rows={8}
             placeholder="Write it exactly like a normal email — separate paragraphs with a blank line. It's automatically turned into a properly formatted email when you save."
-            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#C86A43]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#B5552E]"
           />
           <div className="flex items-center gap-2 mt-3">
-            <button onClick={saveTemplate} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors">Save</button>
+            <button onClick={saveTemplate} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors">Save</button>
             <button onClick={() => setEditingTemplate(null)} className="text-xs font-semibold px-3 py-2 rounded-lg text-[#6B7280] bg-[#F3EDE6] hover:bg-[#E8E4DD] transition-colors">Cancel</button>
           </div>
         </div>

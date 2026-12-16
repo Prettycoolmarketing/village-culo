@@ -41,7 +41,7 @@ export function BrandBriefQuestions({ onComplete, onCancel }: {
           <p className="text-base font-semibold text-[#2D2A26]">Answer a few questions</p>
           <p className="text-xs text-[#9CA3AF] mt-0.5">Read through the prompts below, then type or talk your answers into the box in any order.</p>
         </div>
-        <button type="button" onClick={onCancel} className="text-xs text-[#9CA3AF] hover:text-[#C86A43] shrink-0">
+        <button type="button" onClick={onCancel} className="text-xs text-[#9CA3AF] hover:text-[#B5552E] shrink-0">
           Cancel
         </button>
       </div>
@@ -58,7 +58,7 @@ export function BrandBriefQuestions({ onComplete, onCancel }: {
           onChange={e => setAnswer(e.target.value)}
           rows={10}
           placeholder="Type or talk your answers here — cover as many of the prompts above as you like, in any order…"
-          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] resize-y transition-colors"
+          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] resize-y transition-colors"
         />
         <DictationMicButton value={answer} onChange={setAnswer} />
       </div>

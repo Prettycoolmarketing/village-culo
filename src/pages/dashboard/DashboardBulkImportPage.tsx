@@ -129,13 +129,13 @@ function OptionToggle({
 }) {
   return (
     <label className={`flex items-start gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors ${
-      checked ? 'border-[#C86A43] bg-[#C86A43]/5' : 'border-[#E8E4DD] bg-white hover:border-[#C86A43]/40'
+      checked ? 'border-[#B5552E] bg-[#B5552E]/5' : 'border-[#E8E4DD] bg-white hover:border-[#B5552E]/40'
     }`}>
       <input
         type="checkbox"
         checked={checked}
         onChange={e => onChange(e.target.checked)}
-        className="mt-0.5 accent-[#C86A43]"
+        className="mt-0.5 accent-[#B5552E]"
       />
       <div>
         <p className="text-sm font-semibold text-[#2D2A26]">{label}</p>
@@ -383,7 +383,7 @@ export function DashboardBulkImportPage() {
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Link to="/dashboard/curated-profiles" className="text-[#9CA3AF] hover:text-[#C86A43] transition-colors">
+            <Link to="/dashboard/curated-profiles" className="text-[#9CA3AF] hover:text-[#B5552E] transition-colors">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
@@ -403,7 +403,7 @@ export function DashboardBulkImportPage() {
             <div key={label} className="flex items-center">
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 i === step
-                  ? 'bg-[#C86A43] text-white'
+                  ? 'bg-[#B5552E] text-white'
                   : i < step
                     ? 'bg-[#5E6B4A]/15 text-[#5E6B4A]'
                     : 'bg-[#F3EDE6] text-[#9CA3AF]'
@@ -434,14 +434,14 @@ export function DashboardBulkImportPage() {
               handleExtractText) — validating costs nothing, only the
               actual research/import spends money, which still only
               happens after Preview is reviewed and continued past. */}
-          <div className="rounded-xl border-2 border-[#C86A43]/30 bg-[#FBF1EB] p-6">
+          <div className="rounded-xl border-2 border-[#B5552E]/30 bg-[#FBF1EB] p-6">
             <h2 className="font-heading text-xl font-bold text-[#2D2A26] mb-1">Facebook Comments</h2>
             <p className="text-sm text-[#6B7280] mb-4">
               Paste a comment thread, a list of replies, anything with real names + businesses + links buried in it —
               Culo pulls out the real leads, skips the noise, and takes you straight to Preview.
             </p>
             <textarea
-              className="w-full px-4 py-3.5 rounded-xl border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white placeholder:text-[#9CA3AF] resize-y"
+              className="w-full px-4 py-3.5 rounded-xl border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white placeholder:text-[#9CA3AF] resize-y"
               rows={10}
               placeholder="Paste the raw text here — comment threads, reply lists, anything with names/businesses/links in it..."
               value={rawTextInput}
@@ -469,7 +469,7 @@ export function DashboardBulkImportPage() {
               if (file) handleFile(file)
             }}
             className={`rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
-              fileName ? 'border-[#5E6B4A] bg-[#5E6B4A]/5' : 'border-[#E8E4DD] bg-white hover:border-[#C86A43]/50'
+              fileName ? 'border-[#5E6B4A] bg-[#5E6B4A]/5' : 'border-[#E8E4DD] bg-white hover:border-[#B5552E]/50'
             }`}
           >
             <input
@@ -481,7 +481,7 @@ export function DashboardBulkImportPage() {
             />
             {converting ? (
               <>
-                <p className="text-sm font-semibold text-[#C86A43]">Converting {fileName}…</p>
+                <p className="text-sm font-semibold text-[#B5552E]">Converting {fileName}…</p>
                 <p className="text-xs text-[#6B7280] mt-1">Mapping your spreadsheet's columns into Village Import Format — a moment.</p>
               </>
             ) : fileName ? (
@@ -491,7 +491,7 @@ export function DashboardBulkImportPage() {
                 <button
                   type="button"
                   onClick={() => { setFileName(null); setRaw(''); if (fileInputRef.current) fileInputRef.current.value = '' }}
-                  className="mt-3 text-xs font-semibold text-[#9CA3AF] hover:text-[#C86A43] transition-colors"
+                  className="mt-3 text-xs font-semibold text-[#9CA3AF] hover:text-[#B5552E] transition-colors"
                 >
                   Remove and choose a different file
                 </button>
@@ -503,7 +503,7 @@ export function DashboardBulkImportPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                  className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
                 >
                   Choose a file
                 </button>
@@ -529,7 +529,7 @@ export function DashboardBulkImportPage() {
             </summary>
             <div className="border-t border-[#E8E4DD] p-5 space-y-3">
               <textarea
-                className="w-full px-4 py-3.5 rounded-xl border border-[#E8E4DD] text-xs font-mono text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white placeholder:text-[#9CA3AF] resize-y"
+                className="w-full px-4 py-3.5 rounded-xl border border-[#E8E4DD] text-xs font-mono text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white placeholder:text-[#9CA3AF] resize-y"
                 rows={10}
                 placeholder={`{\n  "batchName": "My Founder Batch",\n  "source": "claude",\n  "founders": [...]\n}`}
                 value={raw}
@@ -539,7 +539,7 @@ export function DashboardBulkImportPage() {
               <button
                 type="button"
                 onClick={() => setExampleOpen(o => !o)}
-                className="text-xs font-semibold text-[#C86A43] hover:underline"
+                className="text-xs font-semibold text-[#B5552E] hover:underline"
               >
                 {exampleOpen ? '▲ Hide example format' : '▼ See an example of the format'}
               </button>
@@ -552,7 +552,7 @@ export function DashboardBulkImportPage() {
                       className={`text-xs font-semibold px-3 py-1 rounded-lg transition-colors ${
                         copied === 'example'
                           ? 'bg-[#5E6B4A] text-white'
-                          : 'bg-white border border-[#E8E4DD] text-[#C86A43] hover:bg-[#C86A43] hover:text-white'
+                          : 'bg-white border border-[#E8E4DD] text-[#B5552E] hover:bg-[#B5552E] hover:text-white'
                       }`}
                     >
                       {copied === 'example' ? '✓ Copied' : 'Copy'}
@@ -592,7 +592,7 @@ export function DashboardBulkImportPage() {
           {/* Summary stats */}
           <div className="grid grid-cols-3 gap-4">
             {[
-              { label: 'Founders',      value: validation.founderCount,   color: 'text-[#C86A43]' },
+              { label: 'Founders',      value: validation.founderCount,   color: 'text-[#B5552E]' },
               { label: 'Businesses',    value: validation.totalBusinesses, color: 'text-[#5E6B4A]' },
               { label: 'Content Links', value: validation.totalContent,    color: 'text-blue-700'  },
             ].map(s => (
@@ -747,11 +747,11 @@ export function DashboardBulkImportPage() {
           {/* Summary */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
-              { label: 'Founders Created', value: result.created.length, color: 'text-[#C86A43]' },
+              { label: 'Founders Created', value: result.created.length, color: 'text-[#B5552E]' },
               { label: 'Skipped', value: result.skipped.length, color: 'text-[#9CA3AF]' },
               { label: 'Businesses Created', value: result.businessesCreated, color: 'text-[#5E6B4A]' },
               { label: 'Content Saved', value: result.contentCreated, color: 'text-blue-700' },
-              { label: 'Stories Published', value: result.storiesCreated, color: 'text-[#C86A43]' },
+              { label: 'Stories Published', value: result.storiesCreated, color: 'text-[#B5552E]' },
             ].map(s => (
               <div key={s.label} className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-3">
                 <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
@@ -820,10 +820,10 @@ export function DashboardBulkImportPage() {
                     <div
                       key={f.id}
                       onClick={() => { if (live) setEditingFounder(live) }}
-                      className="bg-white rounded-xl border border-[#E8E4DD] hover:border-[#C86A43]/50 hover:shadow-sm transition-all cursor-pointer overflow-hidden"
+                      className="bg-white rounded-xl border border-[#E8E4DD] hover:border-[#B5552E]/50 hover:shadow-sm transition-all cursor-pointer overflow-hidden"
                     >
                       <div className="flex items-center gap-4 px-5 py-4">
-                        <div className="w-9 h-9 rounded-full bg-[#F3EDE6] flex items-center justify-center text-[#C86A43] text-sm font-bold flex-shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-[#F3EDE6] flex items-center justify-center text-[#B5552E] text-sm font-bold flex-shrink-0">
                           {f.name[0]}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -845,14 +845,14 @@ export function DashboardBulkImportPage() {
                               href={profileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] text-[#9CA3AF] hover:text-[#C86A43] transition-colors"
+                              className="text-[11px] text-[#9CA3AF] hover:text-[#B5552E] transition-colors"
                             >
                               {live?.status === 'published' ? 'View ↗' : 'Preview ↗'}
                             </a>
                             <button
                               onClick={() => copyText(profileUrl, profKey)}
                               className={`text-[11px] font-semibold transition-colors ${
-                                copied === profKey ? 'text-[#5E6B4A]' : 'text-[#9CA3AF] hover:text-[#C86A43]'
+                                copied === profKey ? 'text-[#5E6B4A]' : 'text-[#9CA3AF] hover:text-[#B5552E]'
                               }`}
                             >
                               {copied === profKey ? '✓ Copied' : 'Copy Link'}
@@ -860,7 +860,7 @@ export function DashboardBulkImportPage() {
                             <button
                               onClick={() => void copyOutreachMsg(f, msgKey)}
                               className={`text-[11px] font-semibold transition-colors ${
-                                copied === msgKey ? 'text-[#5E6B4A]' : 'text-[#9CA3AF] hover:text-[#C86A43]'
+                                copied === msgKey ? 'text-[#5E6B4A]' : 'text-[#9CA3AF] hover:text-[#B5552E]'
                               }`}
                             >
                               {copied === msgKey ? '✓ Copied' : 'Copy LinkedIn Outreach'}
@@ -937,13 +937,13 @@ export function DashboardBulkImportPage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               onClick={reset}
-              className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
             >
               Import another batch
             </button>
             <Link
               to="/dashboard/curated-profiles"
-              className="px-5 py-2.5 bg-[#F3EDE6] text-[#C86A43] text-sm font-semibold rounded-xl hover:bg-[#C86A43] hover:text-white transition-colors"
+              className="px-5 py-2.5 bg-[#F3EDE6] text-[#B5552E] text-sm font-semibold rounded-xl hover:bg-[#B5552E] hover:text-white transition-colors"
             >
               View Curated Profiles
             </Link>
@@ -968,7 +968,7 @@ export function DashboardBulkImportPage() {
               type="button"
               onClick={handleValidate}
               disabled={!raw.trim()}
-              className="px-6 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors disabled:opacity-40"
+              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors disabled:opacity-40"
             >
               Validate JSON →
             </button>
@@ -979,7 +979,7 @@ export function DashboardBulkImportPage() {
               type="button"
               onClick={() => setStep(2)}
               disabled={!validation?.isValid}
-              className="px-6 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Configure Import →
             </button>
@@ -992,7 +992,7 @@ export function DashboardBulkImportPage() {
                 type="button"
                 onClick={() => void handleImport()}
                 disabled={importing}
-                className="px-6 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
               >
                 {importing ? `Importing ${validation?.founderCount ?? ''} founders…` : `Import ${validation?.founderCount ?? ''} Founders ✓`}
               </button>

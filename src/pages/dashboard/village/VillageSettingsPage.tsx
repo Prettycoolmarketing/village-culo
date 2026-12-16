@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { villageSettingsService } from '../../../services/villageSettings'
 import { CapoBackLink } from '../../../components/dashboard/CapoBackLink'
 
-const INPUT_CLS = 'w-full px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white placeholder:text-[#9CA3AF]'
+const INPUT_CLS = 'w-full px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white placeholder:text-[#9CA3AF]'
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -137,7 +137,7 @@ export function VillageSettingsPage() {
         <div className="bg-white rounded-xl border border-[#E8E4DD] px-5 py-4">
           <p className="text-sm text-[#2D2A26] mb-1">Manage who has staff access from the Team page.</p>
           <p className="text-xs text-[#9CA3AF] mb-3">Assign roles to existing accounts, suspend access, or remove staff entirely. Owner-only.</p>
-          <Link to="/dashboard/village/team" className="inline-flex px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+          <Link to="/dashboard/village/team" className="inline-flex px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
             Go to Team →
           </Link>
         </div>
@@ -150,7 +150,7 @@ export function VillageSettingsPage() {
           className={`px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors ${
             saved_
               ? 'bg-[#5E6B4A] text-white'
-              : 'bg-[#C86A43] text-white hover:bg-[#b05a35]'
+              : 'bg-[#B5552E] text-white hover:bg-[#b05a35]'
           }`}
         >
           {saved_ ? '✓ Saved' : 'Save Settings'}

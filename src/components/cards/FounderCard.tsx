@@ -200,7 +200,7 @@ export function FounderCard({ founder, business, variant = 'default', className 
               </Link>
             </h3>
             {business && businessUrl && (
-              <Link to={businessUrl} className="font-body text-sm text-founders hover:underline line-clamp-1 mt-0.5">
+              <Link to={businessUrl} className="font-body text-sm text-primary hover:underline line-clamp-1 mt-0.5">
                 {business.name}
               </Link>
             )}

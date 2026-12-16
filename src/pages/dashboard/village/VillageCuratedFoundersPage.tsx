@@ -190,7 +190,7 @@ function BulkBar({
         <button
           onClick={onFindEmails}
           disabled={researching || findingEmails || writingBio}
-          className="text-xs px-3 py-1.5 bg-[#C86A43] text-white rounded-lg font-semibold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="text-xs px-3 py-1.5 bg-[#B5552E] text-white rounded-lg font-semibold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
         >
           {findingEmails ? 'Finding emails…' : 'Find emails'}
         </button>
@@ -798,7 +798,7 @@ export function VillageCuratedFoundersPage() {
         {pageTab === 'founders' && (
           <Link
             to="/dashboard/curated-profiles/new"
-            className="flex-shrink-0 px-4 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="flex-shrink-0 px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
           >
             + Add Founder
           </Link>
@@ -826,7 +826,7 @@ export function VillageCuratedFoundersPage() {
       {/* Stats row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {[
-          { label: 'Total',         value: founders.length,                color: 'text-[#C86A43]' },
+          { label: 'Total',         value: founders.length,                color: 'text-[#B5552E]' },
           { label: 'Awaiting review', value: curatedDraftFounders.length,  color: 'text-amber-600' },
           { label: 'Published',     value: publishedFounders.length,       color: 'text-[#5E6B4A]' },
           { label: 'Filtered',      value: filtered.length,                color: 'text-[#2D2A26]' },
@@ -841,13 +841,13 @@ export function VillageCuratedFoundersPage() {
       {/* Search + sort */}
       <div className="flex gap-3 mb-3">
         <input
-          className="flex-1 px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white placeholder:text-[#9CA3AF]"
+          className="flex-1 px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white placeholder:text-[#9CA3AF]"
           placeholder="Search founders by name, industry, location or slug..."
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
         <select
-          className="px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:border-[#C86A43]"
+          className="px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:border-[#B5552E]"
           value={sortBy}
           onChange={e => setSortBy(e.target.value as typeof sortBy)}
         >
@@ -860,8 +860,8 @@ export function VillageCuratedFoundersPage() {
           onClick={() => setFiltersOpen(o => !o)}
           className={`px-3 py-2.5 rounded-xl border text-sm font-semibold transition-colors ${
             activeFiltersCount > 0
-              ? 'border-[#C86A43] bg-[#C86A43]/10 text-[#C86A43]'
-              : 'border-[#E8E4DD] bg-white text-[#6B7280] hover:border-[#C86A43] hover:text-[#C86A43]'
+              ? 'border-[#B5552E] bg-[#B5552E]/10 text-[#B5552E]'
+              : 'border-[#E8E4DD] bg-white text-[#6B7280] hover:border-[#B5552E] hover:text-[#B5552E]'
           }`}
         >
           Filters{activeFiltersCount > 0 && ` (${activeFiltersCount})`}
@@ -875,7 +875,7 @@ export function VillageCuratedFoundersPage() {
             <div>
               <label className="block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Industry</label>
               <select
-                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs bg-white focus:outline-none focus:border-[#C86A43]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs bg-white focus:outline-none focus:border-[#B5552E]"
                 value={filterIndustry}
                 onChange={e => setFilterIndustry(e.target.value)}
               >
@@ -886,7 +886,7 @@ export function VillageCuratedFoundersPage() {
             <div>
               <label className="block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Status</label>
               <select
-                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs bg-white focus:outline-none focus:border-[#C86A43]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs bg-white focus:outline-none focus:border-[#B5552E]"
                 value={filterStatus}
                 onChange={e => setFilterStatus(e.target.value)}
               >
@@ -911,7 +911,7 @@ export function VillageCuratedFoundersPage() {
                 key={label}
                 onClick={() => set(!val)}
                 className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                  val ? 'bg-[#5E6B4A] border-[#5E6B4A] text-white' : 'bg-white border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43]'
+                  val ? 'bg-[#5E6B4A] border-[#5E6B4A] text-white' : 'bg-white border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E]'
                 }`}
               >
                 {label}
@@ -949,7 +949,7 @@ export function VillageCuratedFoundersPage() {
                 if (selected.size === selectableFiltered.length) setSelected(new Set())
                 else setSelected(new Set(selectableFiltered.map(f => f.id)))
               }}
-              className="accent-[#C86A43]"
+              className="accent-[#B5552E]"
             />
           </div>
           <p className="col-span-3 text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide">Founder</p>
@@ -977,19 +977,19 @@ export function VillageCuratedFoundersPage() {
               const pendingClaim = pendingClaimByFounder.get(f.id)
 
               return (
-                <div key={f.id} className={`grid grid-cols-12 gap-3 px-5 py-3.5 items-center transition-colors ${isSelected ? 'bg-[#C86A43]/5' : duplicateWarning ? 'bg-red-50' : 'hover:bg-[#F8F5F0]'}`}>
+                <div key={f.id} className={`grid grid-cols-12 gap-3 px-5 py-3.5 items-center transition-colors ${isSelected ? 'bg-[#B5552E]/5' : duplicateWarning ? 'bg-red-50' : 'hover:bg-[#F8F5F0]'}`}>
                   <div className="col-span-1">
                     {!isProtectedFounder(f) && (
                       <input
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleSelect(f.id)}
-                        className="accent-[#C86A43]"
+                        className="accent-[#B5552E]"
                       />
                     )}
                   </div>
                   <div className="col-span-3 flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#C86A43] text-xs font-bold">
+                    <div className="w-8 h-8 rounded-full bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#B5552E] text-xs font-bold">
                       {f.avatar
                         ? <img src={f.avatar} alt="" className="w-full h-full rounded-full object-cover" />
                         : f.name[0]
@@ -1027,7 +1027,7 @@ export function VillageCuratedFoundersPage() {
                     {pageTab !== 'founders' && f.youtube   && <span title="YouTube"   className="w-1.5 h-1.5 rounded-full bg-red-400"      />}
                     {pageTab !== 'founders' && f.instagram && <span title="Instagram" className="w-1.5 h-1.5 rounded-full bg-pink-400"     />}
                     {pageTab !== 'founders' && f.linkedin  && <span title="LinkedIn"  className="w-1.5 h-1.5 rounded-full bg-blue-400"     />}
-                    {pageTab !== 'founders' && f.website   && <span title="Website"   className="w-1.5 h-1.5 rounded-full bg-[#C86A43]"   />}
+                    {pageTab !== 'founders' && f.website   && <span title="Website"   className="w-1.5 h-1.5 rounded-full bg-[#B5552E]"   />}
                     {pageTab !== 'founders' && f.podcast   && <span title="Podcast"   className="w-1.5 h-1.5 rounded-full bg-purple-400"  />}
                     {pageTab !== 'founders' && f.tiktok    && <span title="TikTok"    className="w-1.5 h-1.5 rounded-full bg-neutral-500" />}
                   </div>
@@ -1063,13 +1063,13 @@ export function VillageCuratedFoundersPage() {
                       <Link
                         to={`/founders/${f.slug}`}
                         target="_blank"
-                        className="text-[10px] text-[#9CA3AF] hover:text-[#C86A43] transition-colors"
+                        className="text-[10px] text-[#9CA3AF] hover:text-[#B5552E] transition-colors"
                       >
                         View ↗
                       </Link>
                       <button
                         onClick={() => setEditingFounder(f)}
-                        className="text-xs font-semibold px-3 py-1.5 bg-white border border-[#E8E4DD] text-[#C86A43] rounded-lg hover:border-[#C86A43]/40 transition-colors"
+                        className="text-xs font-semibold px-3 py-1.5 bg-white border border-[#E8E4DD] text-[#B5552E] rounded-lg hover:border-[#B5552E]/40 transition-colors"
                       >
                         Edit
                       </button>
@@ -1081,7 +1081,7 @@ export function VillageCuratedFoundersPage() {
                       {!f.userId && f.profileStatus === 'village-curated' && (
                         <button
                           onClick={() => copyProfileLink(f)}
-                          className="text-[10px] text-[#9CA3AF] hover:text-[#C86A43] transition-colors"
+                          className="text-[10px] text-[#9CA3AF] hover:text-[#B5552E] transition-colors"
                         >
                           {copiedId === f.id ? 'Copied ✓' : 'Copy link to claim'}
                         </button>
@@ -1119,7 +1119,7 @@ export function VillageCuratedFoundersPage() {
                             if (!result.success) { alert(result.error ?? 'Could not update. Please try again.'); return }
                             refresh()
                           })}
-                          className="text-[10px] text-[#C86A43] hover:underline"
+                          className="text-[10px] text-[#B5552E] hover:underline"
                         />
                       )}
                       {f.profileStatus === 'verified' && (

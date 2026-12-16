@@ -13,7 +13,7 @@ function formatCents(cents: number, currency = 'aud'): string {
   return (cents / 100).toLocaleString('en-AU', { style: 'currency', currency: currency.toUpperCase() })
 }
 
-const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 function blankPartner(): Partner {
   const now = new Date().toISOString()
@@ -66,7 +66,7 @@ function PartnerForm({ draft, onChange, onSave, onCancel, requireAffiliateUrl }:
       {draft.applicationUrl && (
         <div>
           <label className="text-xs font-semibold text-[#2D2A26] block mb-1">Their program signup link (submitted by the business)</label>
-          <a href={draft.applicationUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[#C86A43] hover:underline break-all">{draft.applicationUrl}</a>
+          <a href={draft.applicationUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[#B5552E] hover:underline break-all">{draft.applicationUrl}</a>
         </div>
       )}
 
@@ -91,7 +91,7 @@ function PartnerForm({ draft, onChange, onSave, onCancel, requireAffiliateUrl }:
         </div>
         <div className="flex items-end pb-2.5">
           <label className="flex items-center gap-2 text-xs font-medium text-[#2D2A26] cursor-pointer">
-            <input type="checkbox" checked={draft.sponsored} onChange={e => set('sponsored', e.target.checked)} className="w-4 h-4 accent-[#C86A43]" />
+            <input type="checkbox" checked={draft.sponsored} onChange={e => set('sponsored', e.target.checked)} className="w-4 h-4 accent-[#B5552E]" />
             Sponsored — feature prominently
           </label>
         </div>
@@ -101,7 +101,7 @@ function PartnerForm({ draft, onChange, onSave, onCancel, requireAffiliateUrl }:
         <button
           onClick={onSave}
           disabled={!canSave}
-          className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
         >
           {draft.status === 'pending' && requireAffiliateUrl ? 'Approve Partner' : 'Save'}
         </button>
@@ -152,7 +152,7 @@ function PartnerRow({ partner, onEdit, onDecline, onDeactivate, onRefresh }: {
         </p>
       </div>
       <div className="flex items-center gap-2 shrink-0">
-        <button onClick={onEdit} className="px-3 py-1.5 bg-white border border-[#E8E4DD] text-[#6B7280] text-xs font-medium rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors">
+        <button onClick={onEdit} className="px-3 py-1.5 bg-white border border-[#E8E4DD] text-[#6B7280] text-xs font-medium rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors">
           {partner.status === 'pending' ? 'Review' : 'Edit'}
         </button>
         {partner.status === 'pending' && (
@@ -254,7 +254,7 @@ function FlagsSection() {
             )}
             <div className="flex items-center gap-3">
               {story && (
-                <a href={`/stories/${story.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs text-[#C86A43] hover:underline">
+                <a href={`/stories/${story.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs text-[#B5552E] hover:underline">
                   Read story ↗
                 </a>
               )}
@@ -352,7 +352,7 @@ function RecordConversionForm({ onSaved }: { onSaved: () => void }) {
         <input type="text" value={notes} onChange={e => setNotes(e.target.value)} placeholder="e.g. Order #1029 from their dashboard" className={inputClass} />
       </div>
       {error && <p className="text-xs text-red-600 mb-3">{error}</p>}
-      <button onClick={() => void handleSave()} className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+      <button onClick={() => void handleSave()} className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
         Record conversion
       </button>
     </div>
@@ -631,7 +631,7 @@ export function CapoPartnersPage() {
               >
                 {t.label}
                 {t.count > 0 && (
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${tab === t.key ? 'bg-white/20 text-white' : 'bg-[#C86A43]/10 text-[#C86A43]'}`}>
+                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${tab === t.key ? 'bg-white/20 text-white' : 'bg-[#B5552E]/10 text-[#B5552E]'}`}>
                     {t.count}
                   </span>
                 )}

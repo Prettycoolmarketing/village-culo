@@ -14,7 +14,7 @@ export function DashboardResetPasswordPage() {
   const [loading,         setLoading]         = useState(false)
   const [done,            setDone]            = useState(false)
 
-  const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -55,7 +55,7 @@ export function DashboardResetPasswordPage() {
       <div className="w-full max-w-sm">
 
         <div className="flex items-center gap-3 mb-8 justify-center">
-          <div className="w-10 h-10 rounded-2xl bg-[#C86A43] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[#B5552E] flex items-center justify-center">
             <span className="text-white text-lg font-bold leading-none">C</span>
           </div>
           <div>
@@ -79,7 +79,7 @@ export function DashboardResetPasswordPage() {
               </p>
               <button
                 onClick={() => navigate('/dashboard/welcome')}
-                className="w-full py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+                className="w-full py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
               >
                 Go to dashboard →
               </button>
@@ -131,7 +131,7 @@ export function DashboardResetPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors mt-1"
+                  className="w-full py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors mt-1"
                 >
                   {loading ? 'Updating…' : 'Update password'}
                 </button>
@@ -141,7 +141,7 @@ export function DashboardResetPasswordPage() {
         </div>
 
         <p className="text-center text-xs text-[#9CA3AF] mt-6">
-          <Link to="/dashboard/login" className="hover:text-[#C86A43] transition-colors">← Back to sign in</Link>
+          <Link to="/dashboard/login" className="hover:text-[#B5552E] transition-colors">← Back to sign in</Link>
         </p>
       </div>
     </div>

@@ -67,7 +67,7 @@ function ClaimRow({
           {founder && (
             <p className="text-xs text-[#9CA3AF] mt-0.5">
               Claiming:{' '}
-              <Link to={`/founders/${founder.slug}`} target="_blank" className="text-[#C86A43] hover:underline">
+              <Link to={`/founders/${founder.slug}`} target="_blank" className="text-[#B5552E] hover:underline">
                 {founder.name}
               </Link>
               {' '}·{' '}
@@ -90,7 +90,7 @@ function ClaimRow({
 
       {claim.evidenceUrl && (
         <a href={normalizeUrl(claim.evidenceUrl)} target="_blank" rel="noopener noreferrer"
-          className="text-xs text-[#C86A43] hover:underline block mb-3 truncate">
+          className="text-xs text-[#B5552E] hover:underline block mb-3 truncate">
           Evidence: {claim.evidenceUrl}
         </a>
       )}
@@ -106,7 +106,7 @@ function ClaimRow({
               value={adminNotes}
               onChange={e => setAdminNotes(e.target.value)}
               rows={2}
-              className="w-full text-xs px-3 py-2 border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#C86A43] resize-none"
+              className="w-full text-xs px-3 py-2 border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#B5552E] resize-none"
               placeholder="Admin notes (optional)..."
             />
           )}
@@ -201,8 +201,8 @@ export function VillageClaimRequestsPage() {
                 onClick={() => setStatus(key)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   status === key
-                    ? 'bg-[#C86A43] text-white'
-                    : 'bg-white border border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43] hover:text-[#C86A43]'
+                    ? 'bg-[#B5552E] text-white'
+                    : 'bg-white border border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E] hover:text-[#B5552E]'
                 }`}
               >
                 {label}
@@ -218,13 +218,13 @@ export function VillageClaimRequestsPage() {
       {/* Search + sort */}
       <div className="flex gap-3 mb-6">
         <input
-          className="flex-1 px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white placeholder:text-[#9CA3AF]"
+          className="flex-1 px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white placeholder:text-[#9CA3AF]"
           placeholder="Search by name, email or founder..."
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
         <select
-          className="px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white"
+          className="px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
           value={sort}
           onChange={e => setSort(e.target.value as SortOrder)}
         >

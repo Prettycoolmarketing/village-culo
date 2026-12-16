@@ -67,7 +67,7 @@ export function StoryPreviewPage() {
     return (
       <div className="max-w-2xl mx-auto p-8 text-center">
         <p className="text-sm font-semibold text-[#2D2A26]">Couldn't load a preview for this.</p>
-        <Link to="/dashboard/profile?tab=content" className="text-sm text-[#C86A43] hover:underline mt-2 inline-block">
+        <Link to="/dashboard/profile?tab=content" className="text-sm text-[#B5552E] hover:underline mt-2 inline-block">
           ← Back to Content
         </Link>
       </div>

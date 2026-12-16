@@ -49,7 +49,7 @@ export function SetPasswordModal({ onClose }: { onClose: () => void }) {
             value={password}
             onChange={e => setPassword(e.target.value)}
             placeholder="New password"
-            className="rounded-lg px-3 py-2.5 text-sm border border-[#E8E4DD] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+            className="rounded-lg px-3 py-2.5 text-sm border border-[#E8E4DD] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
           />
           <input
             type="password"
@@ -57,7 +57,7 @@ export function SetPasswordModal({ onClose }: { onClose: () => void }) {
             value={confirm}
             onChange={e => setConfirm(e.target.value)}
             placeholder="Confirm password"
-            className="rounded-lg px-3 py-2.5 text-sm border border-[#E8E4DD] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+            className="rounded-lg px-3 py-2.5 text-sm border border-[#E8E4DD] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
           />
           {error && <p className="text-xs text-red-600">{error}</p>}
           <div className="flex items-center justify-between gap-3 mt-2">
@@ -71,7 +71,7 @@ export function SetPasswordModal({ onClose }: { onClose: () => void }) {
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
             >
               {submitting ? 'Saving…' : 'Set password'}
             </button>

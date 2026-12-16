@@ -5,7 +5,7 @@ import type { FAQ } from '../../types'
 // content for whoever's editing them, and feed both public rendering and
 // FAQPage structured data, so they're never a disconnected "SEO task."
 
-const inputClass = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+const inputClass = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 export function FAQEditor({ faqs, onChange }: { faqs: FAQ[]; onChange: (faqs: FAQ[]) => void }) {
   function add() {
@@ -31,7 +31,7 @@ export function FAQEditor({ faqs, onChange }: { faqs: FAQ[]; onChange: (faqs: FA
             placeholder="Your answer" className={inputClass + ' resize-none'} />
         </div>
       ))}
-      <button onClick={add} className="text-xs font-semibold text-[#C86A43] hover:underline text-left">
+      <button onClick={add} className="text-xs font-semibold text-[#B5552E] hover:underline text-left">
         + Add a question
       </button>
     </div>

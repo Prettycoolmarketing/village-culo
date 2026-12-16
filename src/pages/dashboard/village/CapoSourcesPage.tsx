@@ -43,7 +43,7 @@ function EntityPicker({
         if (opt) onSelect(opt.id, opt.label)
       }}
       defaultValue=""
-      className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30"
+      className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30"
     >
       <option value="" disabled>Choose {entityType}…</option>
       {options.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
@@ -132,7 +132,7 @@ export function CapoSourcesPage() {
     return entId
   }
 
-  const inputClass = 'px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30'
+  const inputClass = 'px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30'
 
   return (
     <div className="p-8 max-w-4xl" style={{ fontFamily: "'DM Sans', sans-serif" }}>
@@ -182,7 +182,7 @@ export function CapoSourcesPage() {
           <button
             onClick={() => void createSource()}
             disabled={!newName.trim() || creatingSource}
-            className="px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
           >
             {creatingSource ? 'Creating…' : 'Create Source'}
           </button>
@@ -200,7 +200,7 @@ export function CapoSourcesPage() {
               <p className="text-xs text-[#9CA3AF]">{KIND_LABELS[s.kind]}</p>
             </div>
             {s.url && (
-              <a href={normalizeUrl(s.url)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#9CA3AF] hover:text-[#C86A43]">
+              <a href={normalizeUrl(s.url)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#9CA3AF] hover:text-[#B5552E]">
                 Visit ↗
               </a>
             )}
@@ -233,7 +233,7 @@ export function CapoSourcesPage() {
           <button
             onClick={() => void attachFeaturedIn()}
             disabled={!selected || !selectedSourceId || attaching}
-            className="px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
           >
             {attaching ? 'Attaching…' : 'Attach'}
           </button>
@@ -270,9 +270,9 @@ export function CapoSourcesPage() {
       </div>
 
       <p className="text-xs text-[#9CA3AF] mt-4">
-        Verify results on the public site: <Link to="/founders" target="_blank" className="text-[#C86A43] hover:underline">Founders</Link> ·{' '}
-        <Link to="/businesses" target="_blank" className="text-[#C86A43] hover:underline">Businesses</Link> ·{' '}
-        <Link to="/stories" target="_blank" className="text-[#C86A43] hover:underline">Stories</Link>
+        Verify results on the public site: <Link to="/founders" target="_blank" className="text-[#B5552E] hover:underline">Founders</Link> ·{' '}
+        <Link to="/businesses" target="_blank" className="text-[#B5552E] hover:underline">Businesses</Link> ·{' '}
+        <Link to="/stories" target="_blank" className="text-[#B5552E] hover:underline">Stories</Link>
       </p>
     </div>
   )

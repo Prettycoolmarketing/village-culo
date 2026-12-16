@@ -32,7 +32,7 @@ function BatchRow({ batch }: { batch: ImportBatch }) {
           <p className="text-[10px] text-[#9CA3AF]">Errors</p>
         </div>
         <div>
-          <p className="text-sm font-bold text-[#C86A43]">{batch.businessesCreated}</p>
+          <p className="text-sm font-bold text-[#B5552E]">{batch.businessesCreated}</p>
           <p className="text-[10px] text-[#9CA3AF]">Businesses</p>
         </div>
         <div>
@@ -80,7 +80,7 @@ export function VillageBulkImportPage({ embedded = false }: { embedded?: boolean
         </div>
         <Link
           to="/dashboard/bulk-import"
-          className="flex-shrink-0 px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="flex-shrink-0 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
         >
           + New Import
         </Link>
@@ -92,7 +92,7 @@ export function VillageBulkImportPage({ embedded = false }: { embedded?: boolean
           { label: 'Founders Created',  value: totalCreated,  color: 'text-[#5E6B4A]'  },
           { label: 'Skipped',           value: totalSkipped,  color: 'text-[#9CA3AF]'  },
           { label: 'Errors',            value: totalErrors,   color: totalErrors > 0 ? 'text-red-500' : 'text-[#9CA3AF]' },
-          { label: 'Businesses',        value: totalBiz,      color: 'text-[#C86A43]'  },
+          { label: 'Businesses',        value: totalBiz,      color: 'text-[#B5552E]'  },
           { label: 'Content Saved',     value: totalContent,  color: 'text-blue-700'   },
           { label: 'Intelligence',      value: totalIntel,    color: 'text-[#2D2A26]'  },
         ].map(s => (
@@ -119,7 +119,7 @@ export function VillageBulkImportPage({ embedded = false }: { embedded?: boolean
             </p>
             <Link
               to="/dashboard/bulk-import"
-              className="inline-flex px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
             >
               Start first import
             </Link>

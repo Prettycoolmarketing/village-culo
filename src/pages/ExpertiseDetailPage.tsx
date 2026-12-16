@@ -229,7 +229,7 @@ export function ExpertiseDetailPage() {
                         <h3 className="font-heading text-base font-semibold text-charcoal mb-1">
                           {talk.title}
                         </h3>
-                        <p className="font-body text-xs text-founders font-medium mb-2">
+                        <p className="font-body text-xs text-primary font-medium mb-2">
                           {talk.event}{talk.location ? ` · ${talk.location}` : ''}{talk.date ? ` · ${new Date(talk.date).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}` : ''}
                         </p>
                         <p className="font-body text-sm text-muted leading-relaxed">

@@ -66,7 +66,7 @@ function ConnectForm({ founderId, onConnected }: { founderId: string; onConnecte
         <select
           value={type}
           onChange={e => { setType(e.target.value as ConnectedSourceType); setError(null) }}
-          className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+          className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
         >
           {(Object.keys(TYPE_LABELS) as ConnectedSourceType[]).map(t => (
             <option key={t} value={t}>{TYPE_LABELS[t]}</option>
@@ -77,12 +77,12 @@ function ConnectForm({ founderId, onConnected }: { founderId: string; onConnecte
           value={value}
           onChange={e => setValue(e.target.value)}
           placeholder={TYPE_HINTS[type]}
-          className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+          className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
         />
         <button
           onClick={() => void handleConnect()}
           disabled={busy || !value.trim()}
-          className="px-4 py-2 rounded-lg bg-[#C86A43] text-white text-sm font-semibold hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
+          className="px-4 py-2 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
         >
           {busy ? 'Connecting…' : 'Connect'}
         </button>
@@ -159,7 +159,7 @@ function SourceRow({ source, onChanged }: { source: ConnectedSource; onChanged: 
       <button
         onClick={() => void handleScan()}
         disabled={busy}
-        className="text-xs font-semibold text-[#C86A43] hover:underline disabled:opacity-50 shrink-0"
+        className="text-xs font-semibold text-[#B5552E] hover:underline disabled:opacity-50 shrink-0"
       >
         {busy ? 'Scanning…' : 'Scan now'}
       </button>
@@ -208,7 +208,7 @@ export function DashboardImportSourcesPage() {
         </div>
         <Link
           to="/dashboard/import-content"
-          className="shrink-0 px-4 py-2.5 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors whitespace-nowrap"
+          className="shrink-0 px-4 py-2.5 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors whitespace-nowrap"
         >
           Review imports →
         </Link>
@@ -216,7 +216,7 @@ export function DashboardImportSourcesPage() {
 
       {stillSyncing ? (
         <div className="flex items-center justify-center py-16">
-          <div className="w-6 h-6 border-2 border-[#C86A43] border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-[#B5552E] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : !founderId ? (
         <div className="bg-white rounded-xl border border-[#E8E4DD] px-5 py-8 text-center">

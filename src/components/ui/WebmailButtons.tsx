@@ -21,7 +21,7 @@ export function WebmailButtons({ dark = false }: { dark?: boolean } = {}) {
           className={`block w-full py-2.5 border text-sm font-medium rounded-lg transition-colors text-center ${
             dark
               ? 'border-white/20 text-white/80 hover:border-primary/60 hover:text-white'
-              : 'border-[#E8E4DD] text-[#2D2A26] hover:border-[#C86A43]/40 hover:text-[#C86A43]'
+              : 'border-[#E8E4DD] text-[#2D2A26] hover:border-[#B5552E]/40 hover:text-[#B5552E]'
           }`}
         >
           {p.label}

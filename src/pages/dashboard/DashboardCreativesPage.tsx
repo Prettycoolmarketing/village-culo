@@ -22,7 +22,7 @@ function WelcomeTab() {
             "Create with CULO in Canva" button here would send someone
             straight at something that isn't actually live yet. Until it
             clears, this tab is for learning what's coming, not using it. */}
-        <p className="text-sm font-bold uppercase tracking-wide text-[#C86A43] mb-2">Coming soon!</p>
+        <p className="text-sm font-bold uppercase tracking-wide text-[#B5552E] mb-2">Coming soon!</p>
         <p className="text-xl font-semibold text-[#2D2A26] mb-6">How to edit your raw footage</p>
         <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-charcoal">
           <iframe
@@ -40,7 +40,7 @@ function WelcomeTab() {
           href={CULO_CANVA_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex justify-center sm:inline-flex items-center gap-2 px-6 py-4 sm:py-3 bg-[#C86A43] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors w-full sm:w-auto sm:shrink-0"
+          className="flex justify-center sm:inline-flex items-center gap-2 px-6 py-4 sm:py-3 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors w-full sm:w-auto sm:shrink-0"
         >
           What to expect…
         </a>
@@ -91,14 +91,14 @@ function FeedbackTab({
   return (
     <div>
       {!hasAccess && (
-        <div className="bg-[#C86A43]/10 border border-[#C86A43]/30 rounded-2xl px-8 py-6 mb-6">
+        <div className="bg-[#B5552E]/10 border border-[#B5552E]/30 rounded-2xl px-8 py-6 mb-6">
           <p className="text-base font-semibold text-[#2D2A26] mb-1">Your free access has ended</p>
           <p className="text-sm text-[#6B7280] mb-4 leading-relaxed">
             Upgrade to CULO Creatives for $25/month to keep creating in Canva.
           </p>
           <button
             onClick={() => setShowComingSoon(true)}
-            className="inline-flex px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="inline-flex px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
           >
             Join the Culo Creatives waitlist
           </button>
@@ -137,13 +137,13 @@ function FeedbackTab({
                 onChange={e => setAnswer(e.target.value)}
                 rows={14}
                 placeholder="What worked, what didn't, what you'd change..."
-                className="w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] resize-y transition-colors"
+                className="w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] resize-y transition-colors"
               />
               {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
               <button
                 onClick={() => void handleSubmit()}
                 disabled={!answer.trim() || submitting}
-                className="mt-4 px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="mt-4 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {submitting ? 'Submitting…' : 'Submit feedback'}
               </button>
@@ -183,7 +183,7 @@ export function DashboardCreativesPage() {
   if (loading || (!founder && syncTick < 20)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[#C86A43] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[#B5552E] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }

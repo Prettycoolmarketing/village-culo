@@ -39,7 +39,7 @@ function Group({
           <button
             type="button"
             onClick={() => onAction?.(item)}
-            className="text-xs font-semibold text-[#C86A43] hover:underline shrink-0"
+            className="text-xs font-semibold text-[#B5552E] hover:underline shrink-0"
           >
             {item.action} →
           </button>
@@ -71,8 +71,8 @@ export function MissingAssetsPanel({ items, className = '', onAction }: MissingA
       <Group
         heading="Recommended"
         items={recommended}
-        dotColor="bg-[#C86A43]"
-        headingColor="text-[#C86A43]"
+        dotColor="bg-[#B5552E]"
+        headingColor="text-[#B5552E]"
         borderColor="border-[#F0DDD2]"
         bgColor="bg-[#FBF1EB]"
         onAction={onAction}

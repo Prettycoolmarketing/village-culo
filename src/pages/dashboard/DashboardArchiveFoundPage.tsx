@@ -41,7 +41,7 @@ export function DashboardArchiveFoundPage() {
   if (loading || (!founder && syncTick < 20)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[#C86A43] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[#B5552E] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -79,19 +79,19 @@ export function DashboardArchiveFoundPage() {
 
   return (
     <div className="p-8 sm:pt-14" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-      <p className="text-sm font-semibold text-[#C86A43] uppercase tracking-widest mb-3">
+      <p className="text-sm font-semibold text-[#B5552E] uppercase tracking-widest mb-3">
         {isUpgrade ? 'Your archive has grown' : 'We found your story'}
       </p>
       <h1 className="text-2xl sm:text-3xl font-bold text-[#2D2A26] mb-6 leading-tight">
         {isUpgrade
-          ? <>You've imported past what you unlocked — <span className="text-4xl sm:text-5xl text-[#C86A43]">{totalCount}</span> pieces now</>
-          : <>We have detected <span className="text-4xl sm:text-5xl text-[#C86A43]">{totalCount}</span> piece{totalCount === 1 ? '' : 's'} of your story</>
+          ? <>You've imported past what you unlocked — <span className="text-4xl sm:text-5xl text-[#B5552E]">{totalCount}</span> pieces now</>
+          : <>We have detected <span className="text-4xl sm:text-5xl text-[#B5552E]">{totalCount}</span> piece{totalCount === 1 ? '' : 's'} of your story</>
         }
       </h1>
 
       <Link
         to="/dashboard/profile?tab=content&contentSubTab=ready"
-        className="inline-flex items-center px-6 py-3.5 bg-[#C86A43] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors mb-4"
+        className="inline-flex items-center px-6 py-3.5 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors mb-4"
       >
         Your {ARCHIVE_UNLOCK_FREE_COUNT} strongest posts are free, forever
       </Link>
@@ -152,14 +152,14 @@ export function DashboardArchiveFoundPage() {
             <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Your post</p>
             <p className="text-[#2D2A26]">A reel, video or episode, buried in a feed</p>
           </div>
-          <div className="hidden sm:flex items-center text-[#C86A43] text-lg">→</div>
+          <div className="hidden sm:flex items-center text-[#B5552E] text-lg">→</div>
           <div className="flex-1 rounded-xl bg-[#F8F5F0] px-4 py-3">
             <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Your dashboard</p>
             <p className="text-[#2D2A26]">Checked by you, sorted into Ready or Needs More Value</p>
           </div>
-          <div className="hidden sm:flex items-center text-[#C86A43] text-lg">→</div>
+          <div className="hidden sm:flex items-center text-[#B5552E] text-lg">→</div>
           <div className="flex-1 rounded-xl bg-[#FBF1EB] px-4 py-3">
-            <p className="text-[10px] font-semibold text-[#C86A43] uppercase tracking-wide mb-1">The Village</p>
+            <p className="text-[10px] font-semibold text-[#B5552E] uppercase tracking-wide mb-1">The Village</p>
             <p className="text-[#2D2A26]">Its own page, readable by Google and AI, linked back to you</p>
           </div>
         </div>
@@ -174,22 +174,22 @@ export function DashboardArchiveFoundPage() {
             href={buildPaymentUrl(tier.paymentLink, founder.id, user?.email)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-center gap-3 bg-[#FBF1EB] hover:bg-[#C86A43] border-2 border-[#C86A43]/20 rounded-2xl p-12 transition-colors"
+            className="group flex flex-col justify-center gap-3 bg-[#FBF1EB] hover:bg-[#B5552E] border-2 border-[#B5552E]/20 rounded-2xl p-12 transition-colors"
           >
-            <p className="text-lg font-semibold text-[#C86A43] group-hover:text-white/80 uppercase tracking-wide transition-colors">Waiting to be unlocked</p>
+            <p className="text-lg font-semibold text-[#B5552E] group-hover:text-white/80 uppercase tracking-wide transition-colors">Waiting to be unlocked</p>
             <p className="text-8xl sm:text-9xl font-bold text-[#2D2A26] group-hover:text-white transition-colors">{locked.length}</p>
-            <p className="text-xl font-semibold text-[#C86A43] group-hover:text-white transition-colors mt-2">
+            <p className="text-xl font-semibold text-[#B5552E] group-hover:text-white transition-colors mt-2">
               Unlock now — {tier.priceLabel} →
             </p>
           </a>
         ) : (
           <a
             href={`mailto:connect@culovillage.com?subject=${encodeURIComponent(`Archive unlock — ${totalCount} pieces (${founder.name})`)}`}
-            className="group flex flex-col justify-center gap-3 bg-[#FBF1EB] hover:bg-[#C86A43] border-2 border-[#C86A43]/20 rounded-2xl p-12 transition-colors"
+            className="group flex flex-col justify-center gap-3 bg-[#FBF1EB] hover:bg-[#B5552E] border-2 border-[#B5552E]/20 rounded-2xl p-12 transition-colors"
           >
-            <p className="text-lg font-semibold text-[#C86A43] group-hover:text-white/80 uppercase tracking-wide transition-colors">Waiting to be unlocked</p>
+            <p className="text-lg font-semibold text-[#B5552E] group-hover:text-white/80 uppercase tracking-wide transition-colors">Waiting to be unlocked</p>
             <p className="text-8xl sm:text-9xl font-bold text-[#2D2A26] group-hover:text-white transition-colors">{locked.length}</p>
-            <p className="text-xl font-semibold text-[#C86A43] group-hover:text-white transition-colors mt-2">
+            <p className="text-xl font-semibold text-[#B5552E] group-hover:text-white transition-colors mt-2">
               Get a quote — {tier.priceLabel} →
             </p>
           </a>
@@ -202,7 +202,7 @@ export function DashboardArchiveFoundPage() {
         {previewMock && (
           <Link
             to={`/dashboard/preview/${previewMock.id}`}
-            className="flex flex-col bg-white rounded-2xl border-2 border-[#E8E4DD] overflow-hidden hover:border-[#C86A43]/40 hover:shadow-lg transition-all"
+            className="flex flex-col bg-white rounded-2xl border-2 border-[#E8E4DD] overflow-hidden hover:border-[#B5552E]/40 hover:shadow-lg transition-all"
           >
             <p className="text-xs font-semibold text-[#9CA3AF] uppercase tracking-wide px-5 pt-5">What it looks like published</p>
             <img src={previewMock.thumbnailUrl} alt="" className="w-full aspect-video object-cover bg-[#F3EDE6] mt-3" />
@@ -271,14 +271,14 @@ export function DashboardArchiveFoundPage() {
             href={buildPaymentUrl(tier.paymentLink, founder.id, user?.email)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 flex items-center justify-center w-full px-8 py-6 bg-[#FBF1EB] hover:bg-[#C86A43] border-2 border-[#C86A43]/20 rounded-2xl text-xl font-semibold text-[#C86A43] hover:text-white transition-colors"
+            className="mt-6 flex items-center justify-center w-full px-8 py-6 bg-[#FBF1EB] hover:bg-[#B5552E] border-2 border-[#B5552E]/20 rounded-2xl text-xl font-semibold text-[#B5552E] hover:text-white transition-colors"
           >
             Unlock all {locked.length} pieces — {tier.priceLabel} →
           </a>
         ) : (
           <a
             href={`mailto:connect@culovillage.com?subject=${encodeURIComponent(`Archive unlock — ${totalCount} pieces (${founder.name})`)}`}
-            className="mt-6 flex items-center justify-center w-full px-8 py-6 bg-[#FBF1EB] hover:bg-[#C86A43] border-2 border-[#C86A43]/20 rounded-2xl text-xl font-semibold text-[#C86A43] hover:text-white transition-colors"
+            className="mt-6 flex items-center justify-center w-full px-8 py-6 bg-[#FBF1EB] hover:bg-[#B5552E] border-2 border-[#B5552E]/20 rounded-2xl text-xl font-semibold text-[#B5552E] hover:text-white transition-colors"
           >
             Get a quote — {tier.priceLabel} →
           </a>

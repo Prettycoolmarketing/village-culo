@@ -7,7 +7,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary:    '#C86A43',
+        // Darkened from #C86A43 — the original failed WCAG AA for white
+        // button text (3.75:1) and small body text (3.75:1 on white) alike.
+        // #B5552E clears both (4.88:1 on white either direction) while
+        // staying in the same hue family — a contrast fix, not a rebrand.
+        primary:    '#B5552E',
         secondary:  '#5E6B4A',
         accent:     '#D6A94D',
         background: '#F3F7FA',

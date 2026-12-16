@@ -14,7 +14,7 @@ import { normalizeUrl } from '../../utils/url'
 
 // ─── Detail panel ─────────────────────────────────────────────────────────────
 
-const inputClass = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+const inputClass = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 interface MediaDetailPanelProps {
   item: Media
@@ -75,7 +75,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
         <div className="flex items-center gap-2 shrink-0 ml-2">
           {saved && <span className="text-xs text-green-600">Saved ✓</span>}
           <button onClick={handleSave}
-            className="px-2.5 py-1 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+            className="px-2.5 py-1 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
             Save
           </button>
           <OverflowMenu onDuplicate={handleDuplicate} onDelete={handleDelete} />
@@ -139,7 +139,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
                         ? s === 'approved' ? 'bg-green-500 text-white border-green-500'
                         : s === 'rejected' ? 'bg-red-500 text-white border-red-500'
                         : 'bg-amber-400 text-white border-amber-400'
-                        : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                        : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
                     }`}>
                     {s}
                   </button>
@@ -161,7 +161,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
               <div className="pt-2 border-t border-[#F3EDE6]">
                 <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest mb-1">Source URL</p>
                 <a href={normalizeUrl(draft.sourceUrl)} target="_blank" rel="noopener noreferrer"
-                  className="text-xs text-[#C86A43] hover:underline break-all">{draft.sourceUrl}</a>
+                  className="text-xs text-[#B5552E] hover:underline break-all">{draft.sourceUrl}</a>
               </div>
             )}
           </div>
@@ -179,7 +179,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
                     <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest mb-2">Founders</p>
                     {usedIn.founders.map(f => (
                       <a key={f.id} href={`/founders/${f.slug}`} target="_blank" rel="noopener noreferrer"
-                        className="flex items-center gap-2 py-1.5 text-xs text-[#2D2A26] hover:text-[#C86A43] transition-colors">
+                        className="flex items-center gap-2 py-1.5 text-xs text-[#2D2A26] hover:text-[#B5552E] transition-colors">
                         <img src={f.avatar} alt="" className="w-5 h-5 rounded-full object-cover shrink-0" />
                         {f.name}
                       </a>
@@ -191,7 +191,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
                     <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest mb-2">Businesses</p>
                     {usedIn.businesses.map(b => (
                       <a key={b.id} href={`/businesses/${b.slug}`} target="_blank" rel="noopener noreferrer"
-                        className="flex items-center gap-2 py-1.5 text-xs text-[#2D2A26] hover:text-[#C86A43] transition-colors">
+                        className="flex items-center gap-2 py-1.5 text-xs text-[#2D2A26] hover:text-[#B5552E] transition-colors">
                         <img src={b.logo} alt="" className="w-5 h-5 rounded object-cover shrink-0" />
                         {b.name}
                       </a>
@@ -203,7 +203,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
                     <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest mb-2">Stories</p>
                     {usedIn.stories.map(s => (
                       <a key={s.id} href={`/stories/${s.slug}`} target="_blank" rel="noopener noreferrer"
-                        className="block py-1.5 text-xs text-[#2D2A26] hover:text-[#C86A43] transition-colors truncate">
+                        className="block py-1.5 text-xs text-[#2D2A26] hover:text-[#B5552E] transition-colors truncate">
                         {s.title}
                       </a>
                     ))}
@@ -214,7 +214,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
                     <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest mb-2">Library</p>
                     {usedIn.library.map(l => (
                       <a key={l.id} href={`/library/${l.slug}`} target="_blank" rel="noopener noreferrer"
-                        className="block py-1.5 text-xs text-[#2D2A26] hover:text-[#C86A43] transition-colors truncate">
+                        className="block py-1.5 text-xs text-[#2D2A26] hover:text-[#B5552E] transition-colors truncate">
                         {l.title}
                       </a>
                     ))}
@@ -299,19 +299,19 @@ export function DashboardMediaPage() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search by title…"
-            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors min-w-[180px]"
+            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors min-w-[180px]"
           />
           <select value={statusFilter} onChange={e => setStatusFilter(e.target.value as ApprovalStatus | 'all')}
-            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors">
+            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors">
             {statusOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
           <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors">
+            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors">
             <option value="all">All Types</option>
             {mediaTypes.map(t => <option key={t} value={t}>{t}</option>)}
           </select>
           <select value={sortBy} onChange={e => setSortBy(e.target.value as 'newest' | 'oldest' | 'name')}
-            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors">
+            className="px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors">
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
             <option value="name">Name (A–Z)</option>
@@ -333,8 +333,8 @@ export function DashboardMediaPage() {
                   <div key={item.id} onClick={() => setSelected(item.id === selected?.id ? null : item)}
                     className={`text-left rounded-xl overflow-hidden border transition-all cursor-pointer ${
                       selected?.id === item.id
-                        ? 'border-[#C86A43] ring-2 ring-[#C86A43]/20'
-                        : 'border-[#E8E4DD] hover:border-[#C86A43]/40 hover:shadow-sm'
+                        ? 'border-[#B5552E] ring-2 ring-[#B5552E]/20'
+                        : 'border-[#E8E4DD] hover:border-[#B5552E]/40 hover:shadow-sm'
                     }`}>
                     <div className="aspect-square bg-[#F3EDE6] overflow-hidden relative">
                       {isVideo2 ? (
@@ -352,7 +352,7 @@ export function DashboardMediaPage() {
                         {item.approvalStatus === 'approved' ? '✓' : item.approvalStatus === 'rejected' ? '✕' : '!'}
                       </span>
                       {recommended > 0 && (
-                        <span className="absolute bottom-2 left-2 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#C86A43] text-white">
+                        <span className="absolute bottom-2 left-2 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#B5552E] text-white">
                           {recommended}
                         </span>
                       )}

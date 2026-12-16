@@ -53,8 +53,8 @@ const icons = {
 function EmptyState({ title, description, action }: { title: string; description: string; action?: { label: string; onClick: () => void } }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
-      <div className="w-14 h-14 rounded-2xl bg-[#C86A43]/10 flex items-center justify-center mb-5">
-        <svg className="w-7 h-7 text-[#C86A43]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div className="w-14 h-14 rounded-2xl bg-[#B5552E]/10 flex items-center justify-center mb-5">
+        <svg className="w-7 h-7 text-[#B5552E]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
         </svg>
       </div>
@@ -63,7 +63,7 @@ function EmptyState({ title, description, action }: { title: string; description
       {action && (
         <button
           onClick={action.onClick}
-          className="mt-6 px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="mt-6 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
         >
           {action.label}
         </button>
@@ -85,7 +85,7 @@ function FutureBadge() {
 // ─── Health Indicator ─────────────────────────────────────────────────────────
 
 function HealthBar({ score, label }: { score: number; label: string }) {
-  const color = score >= 80 ? '#5E6B4A' : score >= 60 ? '#D6A94D' : score >= 40 ? '#C86A43' : '#DC2626'
+  const color = score >= 80 ? '#5E6B4A' : score >= 60 ? '#D6A94D' : score >= 40 ? '#B5552E' : '#DC2626'
   return (
     <div>
       <div className="flex items-center justify-between mb-1.5">
@@ -126,9 +126,9 @@ function OverviewSection({ founderId, onNavigate }: { founderId: string; onNavig
       </div>
 
       {!settings.partnershipEnabled && (
-        <div className="mb-8 bg-[#C86A43]/5 border border-[#C86A43]/20 rounded-xl px-5 py-4 flex items-start gap-4">
-          <div className="w-9 h-9 rounded-xl bg-[#C86A43]/10 flex items-center justify-center shrink-0 mt-0.5">
-            <Icon path={icons.trust} className="w-5 h-5 text-[#C86A43]" />
+        <div className="mb-8 bg-[#B5552E]/5 border border-[#B5552E]/20 rounded-xl px-5 py-4 flex items-start gap-4">
+          <div className="w-9 h-9 rounded-xl bg-[#B5552E]/10 flex items-center justify-center shrink-0 mt-0.5">
+            <Icon path={icons.trust} className="w-5 h-5 text-[#B5552E]" />
           </div>
           <div className="flex-1">
             <p className="text-sm font-semibold text-[#2D2A26]">Opportunities is not enabled</p>
@@ -138,7 +138,7 @@ function OverviewSection({ founderId, onNavigate }: { founderId: string; onNavig
           </div>
           <Link
             to="/dashboard/settings"
-            className="shrink-0 px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
           >
             Enable in Settings
           </Link>
@@ -183,7 +183,7 @@ function OverviewSection({ founderId, onNavigate }: { founderId: string; onNavig
               className="p-4 bg-[#F8F5F0] rounded-xl text-left hover:bg-[#F3EDE6] transition-colors"
             >
               <div className="w-8 h-8 rounded-lg bg-white border border-[#E8E4DD] flex items-center justify-center mb-3">
-                <Icon path={a.icon} className="w-4 h-4 text-[#C86A43]" />
+                <Icon path={a.icon} className="w-4 h-4 text-[#B5552E]" />
               </div>
               <p className="text-xs font-semibold text-[#2D2A26] mb-1">{a.label}</p>
               <p className="text-xs text-[#9CA3AF] leading-relaxed">{a.description}</p>
@@ -253,7 +253,7 @@ function AffiliateLinksOverview({ founderId }: { founderId: string }) {
         {!adding && (
           <button
             onClick={() => setAdding(true)}
-            className="text-xs font-semibold text-[#C86A43] hover:underline"
+            className="text-xs font-semibold text-[#B5552E] hover:underline"
           >
             + Add Link
           </button>
@@ -273,7 +273,7 @@ function AffiliateLinksOverview({ founderId }: { founderId: string }) {
                 value={businessName}
                 onChange={e => setBusinessName(e.target.value)}
                 placeholder="Business name"
-                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]"
               />
             </div>
             <div>
@@ -283,7 +283,7 @@ function AffiliateLinksOverview({ founderId }: { founderId: string }) {
                 value={url}
                 onChange={e => setUrl(e.target.value)}
                 placeholder="https://example.com?ref=yourname"
-                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white font-mono focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white font-mono focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]"
               />
             </div>
           </div>
@@ -291,7 +291,7 @@ function AffiliateLinksOverview({ founderId }: { founderId: string }) {
           <div className="flex items-center gap-3">
             <button
               onClick={() => void handleAdd()}
-              className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
             >
               Save Link
             </button>
@@ -354,8 +354,8 @@ function RevenueStatusBadge({ founderId, businessId }: { founderId: string; busi
   }
   if (affiliateLink) {
     return (
-      <a href="/dashboard/revenue" className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#C86A43]/10 text-[#C86A43] font-semibold hover:bg-[#C86A43]/20 transition-colors">
-        <span className="w-1 h-1 rounded-full bg-[#C86A43]" />
+      <a href="/dashboard/revenue" className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#B5552E]/10 text-[#B5552E] font-semibold hover:bg-[#B5552E]/20 transition-colors">
+        <span className="w-1 h-1 rounded-full bg-[#B5552E]" />
         Affiliate Link
       </a>
     )
@@ -600,7 +600,7 @@ function MyPicksSection({ founderId, onNavigate }: { founderId: string; onNaviga
             {t.label}
             {t.count > 0 && (
               <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
-                filterTab === t.key ? 'bg-white/20 text-white' : 'bg-[#C86A43]/10 text-[#C86A43]'
+                filterTab === t.key ? 'bg-white/20 text-white' : 'bg-[#B5552E]/10 text-[#B5552E]'
               }`}>
                 {t.count}
               </span>
@@ -650,7 +650,7 @@ function MyPicksSection({ founderId, onNavigate }: { founderId: string; onNaviga
               { step: '4', text: 'Every click on a connected link is tracked here and on Revenue.' },
             ].map(s => (
               <div key={s.step} className="flex items-start gap-3">
-                <span className="w-5 h-5 rounded-full bg-[#C86A43]/10 text-[#C86A43] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-5 h-5 rounded-full bg-[#B5552E]/10 text-[#B5552E] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {s.step}
                 </span>
                 <p className="text-xs text-[#6B7280] leading-relaxed">{s.text}</p>
@@ -667,7 +667,7 @@ function MyPicksSection({ founderId, onNavigate }: { founderId: string; onNaviga
 
 function oppTypeColor(type: Opportunity['type']): string {
   switch (type) {
-    case 'recommendation':    return 'bg-[#C86A43]/10 text-[#C86A43]'
+    case 'recommendation':    return 'bg-[#B5552E]/10 text-[#B5552E]'
     case 'affiliate':
     case 'referral':          return 'bg-[#5E6B4A]/10 text-[#5E6B4A]'
     case 'speaking':
@@ -703,7 +703,7 @@ function OppCard({ opp, onAction }: {
   return (
     <div className={`bg-white rounded-xl border overflow-hidden transition-colors ${
       opp.status === 'saved' ? 'border-[#5E6B4A]/30' :
-      opp.status === 'interested' ? 'border-[#C86A43]/30' :
+      opp.status === 'interested' ? 'border-[#B5552E]/30' :
       opp.status === 'declined' ? 'opacity-50 border-[#E8E4DD]' :
       'border-[#E8E4DD]'
     }`}>
@@ -717,14 +717,14 @@ function OppCard({ opp, onAction }: {
                 {oppLabel(opp.type)}
               </span>
               {opp.priority === 'high' && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#C86A43]/10 text-[#C86A43] font-semibold">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#B5552E]/10 text-[#B5552E] font-semibold">
                   Strong match
                 </span>
               )}
               {!isSuggested && actionLabel && (
                 <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                   opp.status === 'saved'      ? 'bg-[#5E6B4A]/10 text-[#5E6B4A]' :
-                  opp.status === 'interested' ? 'bg-[#C86A43]/10 text-[#C86A43]' :
+                  opp.status === 'interested' ? 'bg-[#B5552E]/10 text-[#B5552E]' :
                   'bg-[#F3EDE6] text-[#9CA3AF]'
                 }`}>
                   {actionLabel}
@@ -752,7 +752,7 @@ function OppCard({ opp, onAction }: {
             <ul className="space-y-1">
               {reasons.map((r, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="w-1 h-1 rounded-full bg-[#C86A43]/40 mt-1.5 shrink-0" />
+                  <span className="w-1 h-1 rounded-full bg-[#B5552E]/40 mt-1.5 shrink-0" />
                   <p className="text-xs text-[#6B7280] leading-relaxed">{r.trim()}{r.trim().endsWith('.') ? '' : '.'}</p>
                 </li>
               ))}
@@ -764,7 +764,7 @@ function OppCard({ opp, onAction }: {
         {opp.matchedTopics && opp.matchedTopics.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-3">
             {opp.matchedTopics.map(t => (
-              <span key={t} className="text-[10px] px-2 py-0.5 rounded-full bg-[#C86A43]/5 text-[#C86A43] border border-[#C86A43]/15">
+              <span key={t} className="text-[10px] px-2 py-0.5 rounded-full bg-[#B5552E]/5 text-[#B5552E] border border-[#B5552E]/15">
                 {t}
               </span>
             ))}
@@ -776,7 +776,7 @@ function OppCard({ opp, onAction }: {
           <div className="flex items-center gap-2 mt-1">
             <button
               onClick={() => onAction(opp.id, 'interested')}
-              className="px-3 py-1.5 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+              className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
             >
               I'm interested
             </button>
@@ -801,7 +801,7 @@ function OppCard({ opp, onAction }: {
             {opp.status === 'saved' && (
               <button
                 onClick={() => onAction(opp.id, 'interested')}
-                className="px-3 py-1.5 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+                className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
               >
                 I'm interested
               </button>
@@ -809,7 +809,7 @@ function OppCard({ opp, onAction }: {
             {opp.status === 'interested' && opp.businessId && (
               <button
                 onClick={() => window.open(`/dashboard/publish?aboutBusinessId=${encodeURIComponent(opp.businessId!)}`, '_blank', 'noopener,noreferrer')}
-                className="px-3 py-1.5 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+                className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
               >
                 Write a blog about them
               </button>
@@ -908,7 +908,7 @@ function OpportunitiesSection({ founderId }: { founderId: string }) {
       {genResult && (
         <div className={`mb-5 px-4 py-3 rounded-xl border text-sm ${
           genResult.generated > 0
-            ? 'bg-[#C86A43]/5 border-[#C86A43]/20 text-[#7a3d1f]'
+            ? 'bg-[#B5552E]/5 border-[#B5552E]/20 text-[#7a3d1f]'
             : 'bg-[#F8F5F0] border-[#E8E4DD] text-[#6B7280]'
         }`}>
           {genResult.generated > 0 ? (
@@ -941,7 +941,7 @@ function OpportunitiesSection({ founderId }: { founderId: string }) {
             {t.label}
             {t.count > 0 && (
               <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
-                filterTab === t.key ? 'bg-white/20 text-white' : 'bg-[#C86A43]/10 text-[#C86A43]'
+                filterTab === t.key ? 'bg-white/20 text-white' : 'bg-[#B5552E]/10 text-[#B5552E]'
               }`}>
                 {t.count}
               </span>
@@ -970,7 +970,7 @@ function OpportunitiesSection({ founderId }: { founderId: string }) {
                   { label: 'Active partner programs',        hint: 'Created by businesses in the Businesses tab' },
                 ].map(row => (
                   <div key={row.label} className="flex items-start gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#C86A43]/40 mt-1.5 shrink-0" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#B5552E]/40 mt-1.5 shrink-0" />
                     <div>
                       <p className="text-xs font-medium text-[#2D2A26]">{row.label}</p>
                       <p className="text-[11px] text-[#9CA3AF]">{row.hint}</p>
@@ -1019,7 +1019,7 @@ function PartnerCard({ partner, onWrite }: { partner: Partner; onWrite: (partner
         <div className="flex items-center gap-2">
           <button
             onClick={() => onWrite(partner)}
-            className="px-3 py-1.5 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
           >
             Write about this partner
           </button>
@@ -1085,7 +1085,7 @@ function ReputationCard({ label, score, max, pct, signals }: {
 }) {
   const barColor =
     pct >= 80 ? '#5E6B4A' :
-    pct >= 55 ? '#C86A43' :
+    pct >= 55 ? '#B5552E' :
     pct >= 30 ? '#D6A94D' :
     '#E8E4DD'
 
@@ -1225,12 +1225,12 @@ function TrustSection({ founderId }: { founderId: string }) {
 
       {/* Next actions */}
       {calc.nextActions.length > 0 && (
-        <div className="bg-[#C86A43]/5 border border-[#C86A43]/15 rounded-xl px-5 py-4 mb-5">
-          <p className="text-xs font-semibold text-[#C86A43] uppercase tracking-wide mb-2">To improve your visibility</p>
+        <div className="bg-[#B5552E]/5 border border-[#B5552E]/15 rounded-xl px-5 py-4 mb-5">
+          <p className="text-xs font-semibold text-[#B5552E] uppercase tracking-wide mb-2">To improve your visibility</p>
           <ol className="space-y-1.5">
             {calc.nextActions.slice(0, 4).map((action, i) => (
               <li key={i} className="flex items-start gap-2.5">
-                <span className="w-4 h-4 rounded-full bg-[#C86A43]/15 text-[#C86A43] text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-4 h-4 rounded-full bg-[#B5552E]/15 text-[#B5552E] text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {i + 1}
                 </span>
                 <p className="text-xs text-[#7a3d1f] leading-relaxed">{action}</p>
@@ -1359,7 +1359,7 @@ export function DashboardPartnershipPage() {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2.5 px-3 py-2 mx-1 rounded-lg text-sm text-left transition-colors ${
               activeTab === tab.id
-                ? 'bg-[#C86A43]/10 text-[#C86A43] font-medium'
+                ? 'bg-[#B5552E]/10 text-[#B5552E] font-medium'
                 : 'text-[#4B4845] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
             }`}
           >

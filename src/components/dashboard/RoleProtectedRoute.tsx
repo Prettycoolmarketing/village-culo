@@ -22,7 +22,7 @@ export function RoleProtectedRoute({ allow, children }: { allow: UserRole[]; chi
     if (roleResolving) {
       return (
         <div className="min-h-screen bg-[#F8F5F0] flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-[#C86A43] border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-[#B5552E] border-t-transparent rounded-full animate-spin" />
         </div>
       )
     }

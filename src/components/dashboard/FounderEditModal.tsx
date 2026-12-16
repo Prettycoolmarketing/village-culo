@@ -122,7 +122,7 @@ export function EditorialResearchPanel({ founder, onSaved }: { founder: Founder;
   // inside a closed <details>, which was easy to miss entirely.
   if (!ledger) {
     return (
-      <div className="bg-[#FBF1EB] border-2 border-[#C86A43]/30 rounded-xl px-5 py-6 text-center">
+      <div className="bg-[#FBF1EB] border-2 border-[#B5552E]/30 rounded-xl px-5 py-6 text-center">
         <p className="text-sm font-bold text-[#2D2A26] mb-1">
           {status === 'researching' || running ? 'Researching…' : 'Not yet researched'}
         </p>
@@ -133,7 +133,7 @@ export function EditorialResearchPanel({ founder, onSaved }: { founder: Founder;
         <button
           onClick={() => void handleRun()}
           disabled={running || status === 'researching'}
-          className="px-6 py-3 rounded-xl bg-[#C86A43] text-white text-base font-bold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="px-6 py-3 rounded-xl bg-[#B5552E] text-white text-base font-bold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
         >
           {running || status === 'researching' ? 'Researching…' : '🔍 Research this founder'}
         </button>
@@ -302,7 +302,7 @@ function isReadyToPublish(item: ImportedContent): boolean {
   return item.title.trim().length > 0
 }
 
-const INPUT_CLS = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white'
+const INPUT_CLS = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white'
 const LABEL_CLS = 'block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1'
 
 const STATUS_COLORS: Record<ImportedContentStatus, string> = {
@@ -546,7 +546,7 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
         </select>
         <button
           onClick={() => setEditing(o => !o)}
-          className="text-xs font-semibold text-[#9CA3AF] hover:text-[#C86A43] transition-colors shrink-0"
+          className="text-xs font-semibold text-[#9CA3AF] hover:text-[#B5552E] transition-colors shrink-0"
         >
           {editing ? 'Close' : 'Edit'}
         </button>
@@ -554,7 +554,7 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
           <Link
             to={`/stories/${publishedStory.slug}`}
             target="_blank"
-            className="text-xs font-semibold text-[#C86A43] hover:underline shrink-0"
+            className="text-xs font-semibold text-[#B5552E] hover:underline shrink-0"
           >
             View article ↗
           </Link>
@@ -563,7 +563,7 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
             href={item.originalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#9CA3AF] hover:text-[#C86A43] transition-colors shrink-0"
+            className="text-xs font-semibold text-[#9CA3AF] hover:text-[#B5552E] transition-colors shrink-0"
           >
             Source ↗
           </a>
@@ -605,7 +605,7 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
             <button
               onClick={() => void handleSaveEdit()}
               disabled={busy}
-              className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
             >
               {busy ? 'Saving…' : 'Save'}
             </button>
@@ -1069,7 +1069,7 @@ const ProfileTab = forwardRef<ProfileTabHandle, { founder: Founder; onSaved: (f:
         <button
           onClick={() => void handleSave()}
           disabled={saving}
-          className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
         >
           {saving ? 'Saving…' : 'Save changes'}
         </button>
@@ -1207,7 +1207,7 @@ export function FounderEditModal({ founder, onClose, onChanged }: {
       >
         <div className="flex items-start justify-between gap-4 mb-5">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-full bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#C86A43] text-sm font-bold overflow-hidden">
+            <div className="w-11 h-11 rounded-full bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#B5552E] text-sm font-bold overflow-hidden">
               {current.avatar && !current.avatar.includes('/placeholders/') ? <img src={current.avatar} alt="" className="w-full h-full object-cover object-top" /> : current.name[0]}
             </div>
             <div className="min-w-0">
@@ -1239,7 +1239,7 @@ export function FounderEditModal({ founder, onClose, onChanged }: {
             <Link
               to={`/founders/${current.slug}`}
               target="_blank"
-              className="text-sm font-semibold px-4 py-2 rounded-xl bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors"
+              className="text-sm font-semibold px-4 py-2 rounded-xl bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
             >
               Preview ↗
             </Link>
@@ -1247,7 +1247,7 @@ export function FounderEditModal({ founder, onClose, onChanged }: {
               <button
                 onClick={() => void handleHeaderSave()}
                 disabled={headerSaving}
-                className="text-sm font-semibold px-4 py-2 rounded-xl border-2 border-[#C86A43] text-[#C86A43] hover:bg-[#C86A43]/5 disabled:opacity-60 transition-colors"
+                className="text-sm font-semibold px-4 py-2 rounded-xl border-2 border-[#B5552E] text-[#B5552E] hover:bg-[#B5552E]/5 disabled:opacity-60 transition-colors"
               >
                 {headerSaving ? 'Saving…' : 'Save changes'}
               </button>

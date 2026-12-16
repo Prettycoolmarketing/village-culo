@@ -109,7 +109,7 @@ export function DashboardSettingsPage() {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg border border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43]/50 hover:text-[#C86A43] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg border border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E]/50 hover:text-[#B5552E] transition-colors"
           >
             Open CULO Village ↗
           </a>

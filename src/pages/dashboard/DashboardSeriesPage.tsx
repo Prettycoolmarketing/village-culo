@@ -11,7 +11,7 @@ import { MediaUpload } from '../../components/ui/MediaUpload'
 import type { Series } from '../../types'
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 // ─── Series detail — rename, cover, publish toggle, episode ordering ────────
 // Used from Profile > Content > Published > Series — the one place series
@@ -114,12 +114,12 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
-        <button onClick={onBack} className="text-sm text-[#9CA3AF] hover:text-[#C86A43] transition-colors text-left w-fit">
+        <button onClick={onBack} className="text-sm text-[#9CA3AF] hover:text-[#B5552E] transition-colors text-left w-fit">
           ← All series
         </button>
         {episodes.length > 0 && (
           <button onClick={handleDownloadBible}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#E8E4DD] text-[#2D2A26] bg-white hover:border-[#C86A43]/50 transition-colors">
+            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#E8E4DD] text-[#2D2A26] bg-white hover:border-[#B5552E]/50 transition-colors">
             Download series bible (.md)
           </button>
         )}
@@ -156,7 +156,7 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
               type="checkbox"
               checked={draft.status === 'published'}
               onChange={e => set('status', e.target.checked ? 'published' : 'draft')}
-              className="w-4 h-4 accent-[#C86A43]"
+              className="w-4 h-4 accent-[#B5552E]"
             />
             Published — visible on your profile and in the Village
           </label>
@@ -173,7 +173,7 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
 
         <div className="flex items-center gap-3">
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-5 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-5 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           {saved && <p className="text-sm text-green-600 font-medium">Saved ✓</p>}
@@ -184,13 +184,13 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
         <div className="flex gap-2">
           <button onClick={() => setEpisodesTab('episodes')}
             className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-colors ${
-              episodesTab === 'episodes' ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+              episodesTab === 'episodes' ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
             }`}>
             Episodes ({episodes.length})
           </button>
           <button onClick={() => setEpisodesTab('add')}
             className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-colors ${
-              episodesTab === 'add' ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+              episodesTab === 'add' ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
             }`}>
             Add to Series
           </button>
@@ -208,12 +208,12 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
                   <p className="text-sm font-medium text-[#2D2A26] truncate flex-1">{ep.title}</p>
                   <div className="flex items-center gap-1 shrink-0">
                     <button onClick={() => void handleMove(i, -1)} disabled={i === 0}
-                      className="w-7 h-7 rounded-lg border border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" aria-label="Move up">↑</button>
+                      className="w-7 h-7 rounded-lg border border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" aria-label="Move up">↑</button>
                     <button onClick={() => void handleMove(i, 1)} disabled={i === episodes.length - 1}
-                      className="w-7 h-7 rounded-lg border border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" aria-label="Move down">↓</button>
+                      className="w-7 h-7 rounded-lg border border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E]/40 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" aria-label="Move down">↓</button>
                   </div>
                   <Link to={`/dashboard/profile?tab=content&contentSubTab=published&storyId=${ep.id}`}
-                    className="text-xs font-semibold text-[#C86A43] hover:underline shrink-0">
+                    className="text-xs font-semibold text-[#B5552E] hover:underline shrink-0">
                     Edit episode →
                   </Link>
                   <button onClick={() => void handleRemoveEpisode(ep.id)} className="text-xs text-[#9CA3AF] hover:text-red-500 transition-colors shrink-0">
@@ -243,12 +243,12 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
                   return (
                     <button key={s.id} type="button" onClick={() => toggleAdding(s.id)}
                       className={`flex items-center gap-3 border rounded-lg px-3 py-2.5 text-left transition-colors ${
-                        isSelected ? 'border-[#C86A43] bg-[#C86A43]/5' : 'border-[#E8E4DD] hover:border-[#C86A43]/40'
+                        isSelected ? 'border-[#B5552E] bg-[#B5552E]/5' : 'border-[#E8E4DD] hover:border-[#B5552E]/40'
                       }`}>
                       <img src={s.coverImage} alt="" className="w-10 h-10 rounded-lg object-cover shrink-0 bg-[#F3EDE6]" />
                       <p className="text-sm font-medium text-[#2D2A26] truncate flex-1">{s.title}</p>
                       <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 text-[10px] font-bold transition-colors ${
-                        isSelected ? 'bg-[#C86A43] border-[#C86A43] text-white' : 'border-[#E8E4DD] text-transparent'
+                        isSelected ? 'bg-[#B5552E] border-[#B5552E] text-white' : 'border-[#E8E4DD] text-transparent'
                       }`}>✓</span>
                     </button>
                   )
@@ -258,7 +258,7 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
           ) : (
             <p className="text-xs text-[#9CA3AF]">
               Every published story is already in a series, or you haven't published one yet — {' '}
-              <Link to="/dashboard/publish" className="text-[#C86A43] hover:underline font-medium">publish one</Link> to add it here.
+              <Link to="/dashboard/publish" className="text-[#B5552E] hover:underline font-medium">publish one</Link> to add it here.
             </p>
           )
         )}

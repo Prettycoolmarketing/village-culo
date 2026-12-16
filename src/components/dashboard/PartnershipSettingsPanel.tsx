@@ -43,7 +43,7 @@ export function PartnershipSettingsPanel() {
           </div>
           <button
             onClick={() => togglePartner('partnershipEnabled')}
-            className={`w-11 h-6 rounded-full transition-colors relative ${partnerSettings.partnershipEnabled ? 'bg-[#C86A43]' : 'bg-[#E8E4DD]'}`}
+            className={`w-11 h-6 rounded-full transition-colors relative ${partnerSettings.partnershipEnabled ? 'bg-[#B5552E]' : 'bg-[#E8E4DD]'}`}
             aria-label="Toggle partnership"
           >
             <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${partnerSettings.partnershipEnabled ? 'translate-x-6' : 'translate-x-1'}`} />
@@ -68,7 +68,7 @@ export function PartnershipSettingsPanel() {
               onClick={() => togglePartner(key)}
               disabled={!partnerSettings.partnershipEnabled}
               className={`w-11 h-6 rounded-full transition-colors relative shrink-0 disabled:opacity-40 ${
-                (partnerSettings[key] as boolean) ? 'bg-[#C86A43]' : 'bg-[#E8E4DD]'
+                (partnerSettings[key] as boolean) ? 'bg-[#B5552E]' : 'bg-[#E8E4DD]'
               }`}
               aria-label={`Toggle ${label}`}
             >
@@ -83,7 +83,7 @@ export function PartnershipSettingsPanel() {
       <div className="mt-3 flex items-center gap-3">
         <button
           onClick={() => void saveSettings()}
-          className="px-4 py-2 text-sm font-semibold bg-[#C86A43] text-white rounded-lg hover:bg-[#b05a35] transition-colors"
+          className="px-4 py-2 text-sm font-semibold bg-[#B5552E] text-white rounded-lg hover:bg-[#b05a35] transition-colors"
         >
           Save Partnership Settings
         </button>

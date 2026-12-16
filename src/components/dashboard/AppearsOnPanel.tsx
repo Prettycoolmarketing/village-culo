@@ -10,7 +10,7 @@ const typeLabel: Record<AppearsOnLocation['type'], string> = {
 
 const typeColor: Record<AppearsOnLocation['type'], string> = {
   page:    'bg-blue-100 text-blue-700',
-  profile: 'bg-[#C86A43]/10 text-[#C86A43]',
+  profile: 'bg-[#B5552E]/10 text-[#B5552E]',
   listing: 'bg-[#5E6B4A]/10 text-[#5E6B4A]',
   detail:  'bg-[#D6A94D]/15 text-[#A07520]',
 }
@@ -52,11 +52,11 @@ function LocationRow({ loc, onToggle }: { loc: AppearsOnLocation; onToggle?: (ke
   return (
     <div
       className={`flex items-center justify-between px-4 py-3 bg-white rounded-xl border transition-all ${
-        loc.hidden ? 'border-[#E8E4DD] opacity-60' : 'border-[#E8E4DD] hover:border-[#C86A43]/40 hover:shadow-sm'
+        loc.hidden ? 'border-[#E8E4DD] opacity-60' : 'border-[#E8E4DD] hover:border-[#B5552E]/40 hover:shadow-sm'
       }`}
     >
       <a href={loc.path} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 group">
-        <p className={`text-sm truncate transition-colors ${loc.hidden ? 'text-[#9CA3AF] line-through' : 'text-[#2D2A26] group-hover:text-[#C86A43]'}`}>
+        <p className={`text-sm truncate transition-colors ${loc.hidden ? 'text-[#9CA3AF] line-through' : 'text-[#2D2A26] group-hover:text-[#B5552E]'}`}>
           {split ? split.rest : loc.label}
         </p>
       </a>

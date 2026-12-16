@@ -67,7 +67,7 @@ export function PcmLeadsPage() {
           <p className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest mb-1">CAPO · Pretty Cool Marketing</p>
           <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#2D2A26]">Leads</h1>
           <p className="text-sm text-[#6B7280] mt-1">
-            People who asked to see rates on <Link to="/marketing" className="text-[#C86A43] hover:underline">culovillage.com/marketing</Link>.
+            People who asked to see rates on <Link to="/marketing" className="text-[#B5552E] hover:underline">culovillage.com/marketing</Link>.
           </p>
         </div>
         {shown.length > 0 && (
@@ -110,7 +110,7 @@ export function PcmLeadsPage() {
                   <p className="text-xs text-[#9CA3AF] truncate">{l.website}</p>
                 )}
               </div>
-              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#FBF1EB] text-[#C86A43] shrink-0">
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#FBF1EB] text-[#B5552E] shrink-0">
                 {SOURCE_LABELS[l.source] ?? l.source}
               </span>
               <span className="text-xs text-[#9CA3AF] shrink-0 w-24">{new Date(l.createdAt).toLocaleDateString()}</span>

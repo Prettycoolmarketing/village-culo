@@ -231,7 +231,7 @@ function importedContentPatch(item: ImportedContent, draft: PublishDraft): Parti
 
 // ─── Shared UI helpers ─────────────────────────────────────────────────────────
 
-const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
@@ -262,7 +262,7 @@ function StepHeader({ title, subtitle, onBack }: { title: string; subtitle?: str
   return (
     <div className="mb-8">
       {onBack && (
-        <button onClick={onBack} className="flex items-center gap-1.5 text-xs text-[#9CA3AF] hover:text-[#C86A43] transition-colors mb-4">
+        <button onClick={onBack} className="flex items-center gap-1.5 text-xs text-[#9CA3AF] hover:text-[#B5552E] transition-colors mb-4">
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
@@ -291,11 +291,11 @@ function ProgressBar({ step, steps, labels, onStepClick }: {
           <button
             type="button"
             onClick={() => onStepClick(s)}
-            className={`flex items-center gap-1.5 ${i <= currentIdx ? 'text-[#C86A43]' : 'text-[#9CA3AF]'} hover:opacity-70 transition-opacity`}
+            className={`flex items-center gap-1.5 ${i <= currentIdx ? 'text-[#B5552E]' : 'text-[#9CA3AF]'} hover:opacity-70 transition-opacity`}
           >
             <div className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 ${
               i < currentIdx   ? 'bg-[#5E6B4A] text-white'
-              : i === currentIdx ? 'bg-[#C86A43] text-white'
+              : i === currentIdx ? 'bg-[#B5552E] text-white'
               : 'bg-[#E8E4DD] text-[#9CA3AF]'
             }`}>
               {i < currentIdx ? '✓' : i + 1}
@@ -359,7 +359,7 @@ function FormatStep({ draft, onChange, onNext }: {
             <p className="text-sm text-[#5E6B4A] font-medium">
               {justImportedCount} {justImportedCount === 1 ? 'item' : 'items'} imported. Review and publish it from Content.
             </p>
-            <Link to="/dashboard/profile?tab=content" className="shrink-0 px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+            <Link to="/dashboard/profile?tab=content" className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
               Go to Content →
             </Link>
           </div>
@@ -378,14 +378,14 @@ function FormatStep({ draft, onChange, onNext }: {
                 onClick={() => toggle(f.type)}
                 className={`text-left p-4 rounded-2xl border-2 transition-all ${
                   active
-                    ? 'border-[#C86A43] bg-[#FDF6F3]'
-                    : 'border-[#E8E4DD] bg-white hover:border-[#C86A43]/40 hover:bg-[#FDFAF8]'
+                    ? 'border-[#B5552E] bg-[#FDF6F3]'
+                    : 'border-[#E8E4DD] bg-white hover:border-[#B5552E]/40 hover:bg-[#FDFAF8]'
                 }`}
               >
                 <div className="flex items-start justify-between mb-2">
                   <span className="text-2xl">{f.emoji}</span>
                   {active && (
-                    <div className="w-4 h-4 rounded-full bg-[#C86A43] flex items-center justify-center shrink-0">
+                    <div className="w-4 h-4 rounded-full bg-[#B5552E] flex items-center justify-center shrink-0">
                       <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
@@ -402,7 +402,7 @@ function FormatStep({ draft, onChange, onNext }: {
         <button
           onClick={onNext}
           disabled={draft.contentTypes.length === 0}
-          className="w-full py-3 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           {draft.contentTypes.length === 0 ? 'Select at least one format' : 'Continue'}
         </button>
@@ -418,7 +418,7 @@ function FormatStep({ draft, onChange, onNext }: {
             <p className="font-heading text-2xl font-semibold text-white leading-snug">
               CULO Creatives helps founders turn their messy thoughts and raw footage into different formats of content, exclusively in Canva.
             </p>
-            <span className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-[#C86A43] text-white text-base font-semibold rounded-xl">
+            <span className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-[#B5552E] text-white text-base font-semibold rounded-xl">
               Create with CULO in Canva
             </span>
           </div>
@@ -507,7 +507,7 @@ function MediaStep({ draft, onChange, onNext, onBack }: {
           way to reach it. */}
       {(draft.title || draft.blog || draft.coverImage) && (
         <Link to="/dashboard/publish?fresh=1" reloadDocument
-          className="inline-block mb-5 text-xs text-[#9CA3AF] hover:text-[#C86A43] underline">
+          className="inline-block mb-5 text-xs text-[#9CA3AF] hover:text-[#B5552E] underline">
           Not what you expected? Start a new blog from scratch →
         </Link>
       )}
@@ -571,7 +571,7 @@ function MediaStep({ draft, onChange, onNext, onBack }: {
               ))}
               <button
                 onClick={() => onChange({ additionalReelUrls: [...draft.additionalReelUrls, ''] })}
-                className="text-xs text-[#C86A43] hover:underline text-left ml-7"
+                className="text-xs text-[#B5552E] hover:underline text-left ml-7"
               >
                 + Add another reel
               </button>
@@ -633,7 +633,7 @@ function MediaStep({ draft, onChange, onNext, onBack }: {
                           onChange({ carouselSlides: next })
                         }}
                         disabled={i === 0}
-                        className="text-xs text-[#9CA3AF] hover:text-[#C86A43] disabled:opacity-30 disabled:hover:text-[#9CA3AF] shrink-0 px-1"
+                        className="text-xs text-[#9CA3AF] hover:text-[#B5552E] disabled:opacity-30 disabled:hover:text-[#9CA3AF] shrink-0 px-1"
                         aria-label="Move earlier"
                       >↑</button>
                       <button
@@ -644,7 +644,7 @@ function MediaStep({ draft, onChange, onNext, onBack }: {
                           onChange({ carouselSlides: next })
                         }}
                         disabled={i === draft.carouselSlides.length - 1}
-                        className="text-xs text-[#9CA3AF] hover:text-[#C86A43] disabled:opacity-30 disabled:hover:text-[#9CA3AF] shrink-0 px-1"
+                        className="text-xs text-[#9CA3AF] hover:text-[#B5552E] disabled:opacity-30 disabled:hover:text-[#9CA3AF] shrink-0 px-1"
                         aria-label="Move later"
                       >↓</button>
                       <button
@@ -707,7 +707,7 @@ function MediaStep({ draft, onChange, onNext, onBack }: {
                     onClick={handleRewriteBlog}
                     disabled={rewriting || !draft.blog.trim()}
                     title={!getFounder(draft.founderId)?.voiceBrief?.trim() ? 'Add a Voice & Brand Brief from Import Content first' : 'Rewrite using the Voice & Brand Brief'}
-                    className="text-[10px] font-semibold text-[#C86A43] hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:no-underline"
+                    className="text-[10px] font-semibold text-[#B5552E] hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:no-underline"
                   >
                     {rewriting ? 'Rewriting…' : 'Rewrite'}
                   </button>
@@ -802,7 +802,7 @@ function MediaStep({ draft, onChange, onNext, onBack }: {
 
         <button
           onClick={onNext}
-          className="w-full py-3 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
         >
           Continue
         </button>
@@ -873,7 +873,7 @@ function TellYourStoryStep({ draft, onChange, onNext, onBack }: {
           instead of needing to know localStorage exists to fix it. */}
       {(draft.title || draft.blog) && (
         <Link to="/dashboard/publish?fresh=1" reloadDocument
-          className="inline-block mb-5 text-xs text-[#9CA3AF] hover:text-[#C86A43] underline">
+          className="inline-block mb-5 text-xs text-[#9CA3AF] hover:text-[#B5552E] underline">
           Not what you expected? Start a new blog from scratch →
         </Link>
       )}
@@ -885,7 +885,7 @@ function TellYourStoryStep({ draft, onChange, onNext, onBack }: {
             onClick={handleRewriteBlog}
             disabled={rewriting || !draft.blog.trim()}
             title={!getFounder(draft.founderId)?.voiceBrief?.trim() ? 'Add a Voice & Brand Brief from Import Content first' : 'Rewrite using the Voice & Brand Brief'}
-            className="text-xs font-semibold text-[#C86A43] hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:no-underline"
+            className="text-xs font-semibold text-[#B5552E] hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:no-underline"
           >
             {rewriting ? 'Rewriting…' : 'Rewrite'}
           </button>
@@ -928,7 +928,7 @@ function TellYourStoryStep({ draft, onChange, onNext, onBack }: {
         </Field>
         <button
           onClick={onNext}
-          className="py-3.5 bg-[#C86A43] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors mt-2"
+          className="py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors mt-2"
         >
           Continue to Village Intelligence →
         </button>
@@ -1030,7 +1030,7 @@ function EditableList({ items, onChange, placeholder }: {
           <button onClick={() => onChange(items.filter((_, j) => j !== i))} className="text-xs text-[#9CA3AF] hover:text-red-500 px-1 py-2 shrink-0">✕</button>
         </div>
       ))}
-      <button onClick={() => onChange([...items, ''])} className="text-xs text-[#C86A43] hover:underline text-left">
+      <button onClick={() => onChange([...items, ''])} className="text-xs text-[#B5552E] hover:underline text-left">
         + Add {placeholder}
       </button>
     </div>
@@ -1158,7 +1158,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
         <div className="bg-white rounded-2xl border border-[#E8E4DD] px-5 py-4">
           <p className="text-sm font-bold text-[#2D2A26] mb-1">Readability</p>
           <div className="flex items-baseline gap-2 mt-2">
-            <p className="text-3xl font-bold text-[#C86A43]">{readability.score}</p>
+            <p className="text-3xl font-bold text-[#B5552E]">{readability.score}</p>
             <p className="text-xs text-[#9CA3AF]">{readability.label}</p>
           </div>
           <p className="text-[11px] text-[#9CA3AF] mt-1.5">{readability.wordCount} words · {readability.avgWordsPerSentence} words/sentence</p>
@@ -1197,7 +1197,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
             type="button"
             onClick={() => setTopicsLocked(v => !v)}
             className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border transition-colors shrink-0 ${
-              topicsLocked ? 'bg-[#5E6B4A]/10 text-[#5E6B4A] border-[#5E6B4A]/30' : 'bg-white text-[#9CA3AF] border-[#E8E4DD] hover:border-[#C86A43]/40'
+              topicsLocked ? 'bg-[#5E6B4A]/10 text-[#5E6B4A] border-[#5E6B4A]/30' : 'bg-white text-[#9CA3AF] border-[#E8E4DD] hover:border-[#B5552E]/40'
             }`}
           >
             {topicsLocked ? '🔒 Locked' : '🔓 Lock selection'}
@@ -1214,9 +1214,9 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
                 onDoubleClick={() => { if (!topicsLocked) toggleTopic(topic) }}
                 title={topicsLocked ? 'Locked — unlock to edit' : active ? (idx === 0 ? 'Primary topic' : 'Click to make primary, double-click to remove') : 'Click to add'}
                 className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
-                  idx === 0 ? 'bg-[#C86A43] text-white border-[#C86A43] font-semibold'
-                  : active ? 'bg-[#F3EDE6] text-[#C86A43] border-[#C86A43]/40'
-                  : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                  idx === 0 ? 'bg-[#B5552E] text-white border-[#B5552E] font-semibold'
+                  : active ? 'bg-[#F3EDE6] text-[#B5552E] border-[#B5552E]/40'
+                  : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#B5552E]/50'
                 } ${topicsLocked ? 'opacity-70 cursor-default' : ''}`}
               >
                 {idx === 0 && '★ '}{topic.name}
@@ -1232,7 +1232,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
                 onDoubleClick={() => toggleTopic(topic)}
                 title={idx === 0 ? 'Primary topic' : 'Click to make primary, double-click to remove'}
                 className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
-                  idx === 0 ? 'bg-[#C86A43] text-white border-[#C86A43] font-semibold' : 'bg-[#F3EDE6] text-[#C86A43] border-[#C86A43]/40'
+                  idx === 0 ? 'bg-[#B5552E] text-white border-[#B5552E] font-semibold' : 'bg-[#F3EDE6] text-[#B5552E] border-[#B5552E]/40'
                 }`}
               >
                 {idx === 0 && '★ '}{topic.name}{i === 0 && ' ✎'}
@@ -1253,7 +1253,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
                 setCustomTopicInput('')
               }}
               placeholder="Write your own topic…"
-              className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[#E8E4DD] focus:outline-none focus:border-[#C86A43]"
+              className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[#E8E4DD] focus:outline-none focus:border-[#B5552E]"
             />
             <button
               onClick={() => {
@@ -1362,7 +1362,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
           ) : (
             <div className="px-3 py-2 bg-[#F8F5F0] rounded-xl">
               <p className="text-xs text-[#9CA3AF]">Complete your profile first to publish a story.</p>
-              <Link to="/dashboard/profile" className="text-xs text-[#C86A43] hover:underline">Set up your profile →</Link>
+              <Link to="/dashboard/profile" className="text-xs text-[#B5552E] hover:underline">Set up your profile →</Link>
             </div>
           )}
           {singleBusiness && (
@@ -1429,7 +1429,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
                 partnerId: undefined,
               })}
               className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
-                draft.ctaPreset === p.key ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                draft.ctaPreset === p.key ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#B5552E]/50'
               }`}
             >
               {p.label}
@@ -1484,7 +1484,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
         <button
           onClick={onNext}
           disabled={!draft.founderId}
-          className="w-full py-3.5 bg-[#C86A43] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="w-full py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
         >
           Continue to Preview →
         </button>
@@ -1575,7 +1575,7 @@ function PreviewStep({ draft, onChange, onBack, onPublish, publishing, publishEr
                 value={businessSearch}
                 onChange={e => setBusinessSearch(e.target.value)}
                 placeholder="Type a business name to connect…"
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#E8E4DD] focus:outline-none focus:border-[#C86A43]"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#E8E4DD] focus:outline-none focus:border-[#B5552E]"
               />
               {businessSearch.trim().length > 0 && (
                 <div className="absolute z-10 mt-1 w-full bg-white border border-[#E8E4DD] rounded-lg shadow-md max-h-40 overflow-y-auto">
@@ -1627,10 +1627,10 @@ function PreviewStep({ draft, onChange, onBack, onPublish, publishing, publishEr
             <p className="text-lg font-bold text-[#2D2A26] leading-snug">{draft.title || 'Untitled publication'}</p>
             {draft.blog && <p className="text-sm text-[#6B7280] mt-1">{fallbackSummary(draft.blog)}</p>}
             <div className="flex flex-wrap gap-1.5 mt-3">
-              {draft.topics.slice(0, 4).map(t => <span key={t.id} className="text-[10px] px-2 py-0.5 rounded-full bg-[#F3EDE6] text-[#C86A43]">{t.name}</span>)}
+              {draft.topics.slice(0, 4).map(t => <span key={t.id} className="text-[10px] px-2 py-0.5 rounded-full bg-[#F3EDE6] text-[#B5552E]">{t.name}</span>)}
             </div>
             {draft.blog && <p className="text-xs text-[#4B4845] mt-3 line-clamp-4 whitespace-pre-line">{draft.blog}</p>}
-            <button disabled className="mt-3 px-3 py-1.5 bg-[#C86A43] text-white text-xs font-semibold rounded-lg opacity-90">{draft.ctaLabel || 'Read more'}</button>
+            <button disabled className="mt-3 px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg opacity-90">{draft.ctaLabel || 'Read more'}</button>
           </div>
         </div>
       </div>
@@ -1669,7 +1669,7 @@ function PreviewStep({ draft, onChange, onBack, onPublish, publishing, publishEr
            never a separate field to fill in and keep in sync by hand. ──── */}
       <div className="bg-white rounded-2xl border border-[#E8E4DD] px-6 py-5">
         <p className="text-sm font-bold text-[#2D2A26] mb-1">What search engines and AI will show</p>
-        <p className="text-xs text-[#C86A43] font-medium truncate mt-2">{deriveSeoTitle(draft.title)}</p>
+        <p className="text-xs text-[#B5552E] font-medium truncate mt-2">{deriveSeoTitle(draft.title)}</p>
         <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">{deriveSeoDescription(draft.summary || fallbackSummary(draft.blog), draft.blog)}</p>
       </div>
 
@@ -1680,11 +1680,11 @@ function PreviewStep({ draft, onChange, onBack, onPublish, publishing, publishEr
           <button
             onClick={() => onPublish('publish')}
             disabled={publishing || !draft.founderId}
-            className="flex-1 py-3.5 bg-[#C86A43] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+            className="flex-1 py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
           >
             {publishing ? 'Publishing…' : 'Publish to Village'}
           </button>
-          <button onClick={() => onPublish('draft')} disabled={publishing || !draft.founderId} className="px-4 py-3.5 border-2 border-[#E8E4DD] text-[#2D2A26] text-sm font-semibold rounded-xl hover:border-[#C86A43]/40 disabled:opacity-50 transition-colors">
+          <button onClick={() => onPublish('draft')} disabled={publishing || !draft.founderId} className="px-4 py-3.5 border-2 border-[#E8E4DD] text-[#2D2A26] text-sm font-semibold rounded-xl hover:border-[#B5552E]/40 disabled:opacity-50 transition-colors">
             Save Draft
           </button>
         </div>
@@ -1737,17 +1737,17 @@ function DoneStep({ draft, publishedSlug, action, summary, onContinuePublishing 
   return (
     <div className="max-w-md mx-auto text-center">
       <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 ${
-        isMilestone ? 'bg-[#C86A43]/10' : action === 'publish' ? 'bg-green-100' : 'bg-[#F3EDE6]'
+        isMilestone ? 'bg-[#B5552E]/10' : action === 'publish' ? 'bg-green-100' : 'bg-[#F3EDE6]'
       }`}>
         {isMilestone ? (
           <span className="text-4xl" aria-hidden="true">🎉</span>
         ) : (
-          <svg className={`w-10 h-10 ${action === 'publish' ? 'text-green-600' : 'text-[#C86A43]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <svg className={`w-10 h-10 ${action === 'publish' ? 'text-green-600' : 'text-[#B5552E]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         )}
       </div>
-      <h1 className={`text-2xl font-bold mb-2 ${isMilestone ? 'text-[#C86A43]' : 'text-[#2D2A26]'}`}>{label}</h1>
+      <h1 className={`text-2xl font-bold mb-2 ${isMilestone ? 'text-[#B5552E]' : 'text-[#2D2A26]'}`}>{label}</h1>
       <p className="text-sm text-[#6B7280] mb-6 leading-relaxed">{msg}</p>
 
       {action === 'publish' && summary && (
@@ -1781,16 +1781,16 @@ function DoneStep({ draft, publishedSlug, action, summary, onContinuePublishing 
               href={`/stories/${publishedSlug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors block"
+              className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors block"
             >
               View Story ↗
             </a>
-            <button onClick={() => void handleShare()} className="w-full py-3 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-xl hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors">
+            <button onClick={() => void handleShare()} className="w-full py-3 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-xl hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors">
               {shared ? 'Link copied ✓' : 'Share Story'}
             </button>
           </>
         )}
-        <button onClick={onContinuePublishing} className="w-full py-3 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-xl hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors">
+        <button onClick={onContinuePublishing} className="w-full py-3 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-xl hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors">
           Continue Publishing
         </button>
         <div className="flex justify-center">

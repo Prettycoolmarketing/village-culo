@@ -49,7 +49,7 @@ export function DashboardCanvaCallbackPage() {
           <>
             <p className="text-sm font-semibold text-red-600 mb-2">Couldn't connect Canva</p>
             <p className="text-xs text-[#9CA3AF] mb-4">{error}</p>
-            <Link to="/dashboard/publish" className="text-sm text-[#C86A43] font-semibold hover:underline">
+            <Link to="/dashboard/publish" className="text-sm text-[#B5552E] font-semibold hover:underline">
               Back to Import Content →
             </Link>
           </>

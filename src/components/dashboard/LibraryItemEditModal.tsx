@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { LibraryItem, LibraryPurchaseLink, LibraryStatus, PurchaseProvider } from '../../types'
 import { updateLibraryItem } from '../../services/library'
 
-const INPUT_CLS = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white'
+const INPUT_CLS = 'w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white'
 const LABEL_CLS = 'block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1'
 
 const STATUS_OPTIONS: LibraryStatus[] = [
@@ -156,7 +156,7 @@ export function LibraryItemEditModal({ item, onClose, onSaved }: {
             <button
               type="button"
               onClick={addLink}
-              className="mt-2 text-xs font-semibold text-[#C86A43] hover:underline"
+              className="mt-2 text-xs font-semibold text-[#B5552E] hover:underline"
             >
               + Add another link
             </button>
@@ -167,7 +167,7 @@ export function LibraryItemEditModal({ item, onClose, onSaved }: {
             <button
               onClick={() => void handleSave()}
               disabled={saving}
-              className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
             >
               {saving ? 'Saving…' : 'Save changes'}
             </button>
@@ -175,7 +175,7 @@ export function LibraryItemEditModal({ item, onClose, onSaved }: {
             <Link
               to={`/library/${item.slug}`}
               target="_blank"
-              className="text-xs font-semibold text-[#9CA3AF] hover:text-[#C86A43] transition-colors ml-auto"
+              className="text-xs font-semibold text-[#9CA3AF] hover:text-[#B5552E] transition-colors ml-auto"
             >
               View public page ↗
             </Link>

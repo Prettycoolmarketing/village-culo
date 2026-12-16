@@ -110,8 +110,8 @@ function ConnectionBadge({ status }: { status: ConnectionStatus }) {
   }
   if (status === 'affiliate') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#C86A43]/10 text-[#C86A43]">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#C86A43]" />
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#B5552E]/10 text-[#B5552E]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#B5552E]" />
         Affiliate Link
       </span>
     )
@@ -266,7 +266,7 @@ function BusinessConnectionRow({
                 href={normalizeUrl(row.businessWebsite)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#9CA3AF] hover:text-[#C86A43] transition-colors font-mono truncate block"
+                className="text-xs text-[#9CA3AF] hover:text-[#B5552E] transition-colors font-mono truncate block"
               >
                 {row.businessWebsite.replace(/^https?:\/\//, '')}
               </a>
@@ -319,7 +319,7 @@ function BusinessConnectionRow({
             {row.status !== 'program' && (
               <Link
                 to="/dashboard/opportunities"
-                className="px-3 py-1.5 bg-white border border-[#E8E4DD] text-[#6B7280] text-xs font-medium rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors"
+                className="px-3 py-1.5 bg-white border border-[#E8E4DD] text-[#6B7280] text-xs font-medium rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors"
               >
                 {row.affiliateLink ? 'Manage Link' : 'Add Affiliate Link'}
               </Link>
@@ -352,7 +352,7 @@ const LINK_TYPE_LABELS: Record<string, string> = {
 
 const LINK_TYPE_COLORS: Record<string, string> = {
   'village-program': 'text-[#5E6B4A] bg-[#5E6B4A]/10',
-  'affiliate':       'text-[#C86A43] bg-[#C86A43]/10',
+  'affiliate':       'text-[#B5552E] bg-[#B5552E]/10',
   'normal':          'text-[#9CA3AF] bg-[#F3EDE6]',
 }
 
@@ -635,7 +635,7 @@ export function DashboardRevenuePage() {
           </div>
           <Link
             to="/dashboard/opportunities"
-            className="text-xs text-[#C86A43] hover:text-[#b05a35] transition-colors font-medium"
+            className="text-xs text-[#B5552E] hover:text-[#b05a35] transition-colors font-medium"
           >
             View My Picks →
           </Link>
@@ -653,8 +653,8 @@ export function DashboardRevenuePage() {
 
         {approved.length === 0 ? (
           <div className="bg-white rounded-xl border border-[#E8E4DD] px-6 py-12 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-[#C86A43]/10 flex items-center justify-center mx-auto mb-4">
-              <Icon path={icons.link} className="w-6 h-6 text-[#C86A43]/40" />
+            <div className="w-12 h-12 rounded-2xl bg-[#B5552E]/10 flex items-center justify-center mx-auto mb-4">
+              <Icon path={icons.link} className="w-6 h-6 text-[#B5552E]/40" />
             </div>
             <p className="text-sm font-semibold text-[#2D2A26] mb-2">No approved recommendations yet</p>
             <p className="text-xs text-[#9CA3AF] leading-relaxed max-w-xs mx-auto mb-5">
@@ -662,7 +662,7 @@ export function DashboardRevenuePage() {
             </p>
             <Link
               to="/dashboard/opportunities"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#C86A43] text-white text-xs font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5552E] text-white text-xs font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
             >
               Go to My Picks
               <Icon path={icons.arrow} className="w-3.5 h-3.5" />

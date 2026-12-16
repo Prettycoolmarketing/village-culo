@@ -19,7 +19,7 @@ import type { Business, Offer, Service } from '../../types'
 // one place.
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
@@ -108,7 +108,7 @@ function BecomePartnerCard({ businessId, business }: { businessId: string; busin
               value={applicationUrl}
               onChange={e => setApplicationUrl(e.target.value)}
               placeholder="https://yourbrand.com/affiliates"
-              className="w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]"
+              className="w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]"
             />
           </Field>
           <Field label="Pitch" hint="What should founders write about?">
@@ -116,14 +116,14 @@ function BecomePartnerCard({ businessId, business }: { businessId: string; busin
               value={pitch}
               onChange={e => setPitch(e.target.value)}
               rows={3}
-              className="w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]"
+              className="w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]"
             />
           </Field>
           {error && <p className="text-xs text-red-600">{error}</p>}
           <div className="flex items-center gap-3">
             <button
               onClick={() => void handleApply()}
-              className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
             >
               Submit request
             </button>
@@ -137,7 +137,7 @@ function BecomePartnerCard({ businessId, business }: { businessId: string; busin
           {declined && <p className="text-xs text-[#9CA3AF] mb-3">Your last request wasn't approved. You're welcome to apply again.</p>}
           <button
             onClick={() => setApplying(true)}
-            className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors"
+            className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors"
           >
             Apply to become a partner
           </button>
@@ -181,7 +181,7 @@ export function BusinessDiscoveryProfile({ businessId, business, onBusinessUpdat
       <div className="flex items-center gap-3 pt-2">
         <button
           onClick={() => void handleSave()}
-          className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
         >
           Save
         </button>
@@ -203,7 +203,7 @@ const PROGRAM_TYPE_GROUPS: Array<{
   {
     label: 'Recommend',
     description: 'Publishers earn when they send you customers, sign-ups or awareness',
-    color: '#C86A43',
+    color: '#B5552E',
     types: ['affiliate', 'referral', 'creator', 'ambassador'],
   },
   {
@@ -314,7 +314,7 @@ function ProgramForm({ initial, onSave, onCancel }: {
     else setSaveError(result.error ?? 'Save failed. Please try again.')
   }
 
-  const fi = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  const fi = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
   const isNew = !initial.name
 
@@ -376,7 +376,7 @@ function ProgramForm({ initial, onSave, onCancel }: {
                           else if (type === 'community-partner') set('disclosureType', 'community-partner')
                           else set('disclosureType', 'affiliate')
                         }}
-                        className="mt-0.5 accent-[#C86A43]"
+                        className="mt-0.5 accent-[#B5552E]"
                       />
                       <p className="text-xs text-[#4B4845]">{PROGRAM_TYPE_LABELS[type] ?? type}</p>
                     </label>
@@ -510,7 +510,7 @@ function ProgramForm({ initial, onSave, onCancel }: {
                   value={opt.value}
                   checked={p.applicationMode === opt.value}
                   onChange={() => set('applicationMode', opt.value)}
-                  className="accent-[#C86A43]"
+                  className="accent-[#B5552E]"
                 />
                 <p className="text-sm text-[#4B4845]">{opt.label}</p>
               </label>
@@ -540,7 +540,7 @@ function ProgramForm({ initial, onSave, onCancel }: {
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border capitalize transition-colors ${
                   p.status === s
                     ? 'bg-[#2D2A26] text-white border-[#2D2A26]'
-                    : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                    : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
                 }`}
               >
                 {s}
@@ -563,7 +563,7 @@ function ProgramForm({ initial, onSave, onCancel }: {
           </div>
           <button
             onClick={() => set('isPublic', !p.isPublic)}
-            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${p.isPublic ? 'bg-[#C86A43]' : 'bg-[#E8E4DD]'}`}
+            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${p.isPublic ? 'bg-[#B5552E]' : 'bg-[#E8E4DD]'}`}
           >
             <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${p.isPublic ? 'translate-x-6' : 'translate-x-1'}`} />
           </button>
@@ -574,7 +574,7 @@ function ProgramForm({ initial, onSave, onCancel }: {
           <button
             onClick={() => void handleSave()}
             disabled={!p.name.trim()}
-            className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Save Program
           </button>
@@ -685,7 +685,7 @@ export function BusinessProgramsTab({ businessId, partnerEnabled }: {
         </div>
         <button
           onClick={() => setView('new')}
-          className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors shrink-0"
+          className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors shrink-0"
         >
           + New Program
         </button>
@@ -699,7 +699,7 @@ export function BusinessProgramsTab({ businessId, partnerEnabled }: {
           </p>
           <button
             onClick={() => setView('new')}
-            className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
           >
             Create First Program
           </button>
@@ -710,7 +710,7 @@ export function BusinessProgramsTab({ businessId, partnerEnabled }: {
             <button
               key={prog.id}
               onClick={() => setView(prog.id)}
-              className="bg-white rounded-xl border border-[#E8E4DD] px-5 py-4 text-left hover:border-[#C86A43]/40 hover:shadow-sm transition-all group"
+              className="bg-white rounded-xl border border-[#E8E4DD] px-5 py-4 text-left hover:border-[#B5552E]/40 hover:shadow-sm transition-all group"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
@@ -740,7 +740,7 @@ export function BusinessProgramsTab({ businessId, partnerEnabled }: {
                     ) : null
                   })()}
                 </div>
-                <span className="text-[#9CA3AF] text-sm group-hover:text-[#C86A43] transition-colors shrink-0">›</span>
+                <span className="text-[#9CA3AF] text-sm group-hover:text-[#B5552E] transition-colors shrink-0">›</span>
               </div>
             </button>
           ))}
@@ -843,7 +843,7 @@ export function BusinessServicesEditor({ business, onOffersChange }: {
               <button onClick={() => setEditingServiceId(isEditing ? null : service.id)} className="flex-1 min-w-0 text-left">
                 <p className="text-sm font-semibold text-[#2D2A26] truncate">{service.name}</p>
                 <div className="flex items-center gap-2 mt-0.5">
-                  {service.price && <span className="text-xs text-[#C86A43] font-medium">{service.price}{service.priceType ? ` / ${service.priceType}` : ''}</span>}
+                  {service.price && <span className="text-xs text-[#B5552E] font-medium">{service.price}{service.priceType ? ` / ${service.priceType}` : ''}</span>}
                   {service.isDigitalProduct && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#5E6B4A]/10 text-[#5E6B4A]">Digital resource</span>}
                   <HealthBadge missing={svcMissing} size="sm" />
                 </div>
@@ -890,7 +890,7 @@ export function BusinessServicesEditor({ business, onOffersChange }: {
                   <button
                     onClick={() => void addServiceToLibrary(service)}
                     disabled={addedToLibraryIds.has(service.id)}
-                    className="text-xs font-semibold text-[#C86A43] hover:underline text-left disabled:text-[#9CA3AF] disabled:no-underline w-fit"
+                    className="text-xs font-semibold text-[#B5552E] hover:underline text-left disabled:text-[#9CA3AF] disabled:no-underline w-fit"
                   >
                     {addedToLibraryIds.has(service.id) ? 'Added to Library ✓' : 'Feature this in Library →'}
                   </button>
@@ -919,7 +919,7 @@ export function BusinessServicesEditor({ business, onOffersChange }: {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => void convertOfferToService(i)}
-                className="text-xs font-semibold text-[#C86A43] hover:underline"
+                className="text-xs font-semibold text-[#B5552E] hover:underline"
               >
                 Upgrade to Service →
               </button>
@@ -949,7 +949,7 @@ export function BusinessServicesEditor({ business, onOffersChange }: {
 
       <button
         onClick={() => void handleAddService()}
-        className="w-full py-2.5 rounded-xl border border-dashed border-[#C86A43]/40 text-xs font-semibold text-[#C86A43] hover:bg-[#C86A43]/5 transition-colors"
+        className="w-full py-2.5 rounded-xl border border-dashed border-[#B5552E]/40 text-xs font-semibold text-[#B5552E] hover:bg-[#B5552E]/5 transition-colors"
       >
         + Add Service
       </button>

@@ -468,7 +468,7 @@ export function CanvaImportCard({
         </div>
         {!expanded && (
           <button type="button" onClick={() => void handleBrowseClick()} disabled={!canProceed}
-            className="w-full sm:w-auto text-sm font-semibold px-5 py-2.5 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0">
+            className="w-full sm:w-auto text-sm font-semibold px-5 py-2.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0">
             {buttonLabel}
           </button>
         )}
@@ -482,7 +482,7 @@ export function CanvaImportCard({
             <div className="flex items-center gap-3 mb-2 px-3 py-2.5 bg-amber-50 border border-amber-200 rounded-lg">
               <p className="text-xs text-amber-800 flex-1">Your Village login needs refreshing — this isn't your Canva connection.</p>
               <button type="button" onClick={() => void handleReconnectSession()} disabled={reconnecting}
-                className="shrink-0 px-3 py-1.5 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors">
+                className="shrink-0 px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors">
                 {reconnecting ? 'Retrying…' : 'Retry save'}
               </button>
             </div>
@@ -494,7 +494,7 @@ export function CanvaImportCard({
 
           {connected === false && (
             <button type="button" onClick={() => void startCanvaConnect(founderId)}
-              className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
               Connect Canva
             </button>
           )}
@@ -511,7 +511,7 @@ export function CanvaImportCard({
                 <p className="text-[10px] text-[#9CA3AF] uppercase tracking-wide">Choose your project and import your slides as carousels or reels</p>
                 {pickedDesignIds.size > 0 && (
                   <button type="button" onClick={() => void handleImportPicked()} disabled={busy}
-                    className="shrink-0 px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 transition-colors">
+                    className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 transition-colors">
                     {busy ? 'Opening…' : `Open project${pickedDesignIds.size === 1 ? '' : 's'} (${pickedDesignIds.size})`}
                   </button>
                 )}
@@ -522,11 +522,11 @@ export function CanvaImportCard({
                   return (
                     <button key={d.id} type="button" onClick={() => toggleDesignPick(d.id)} disabled={busy}
                       className={`text-left rounded-lg overflow-hidden border-2 transition-colors relative disabled:opacity-50 ${
-                        isPicked ? 'border-[#C86A43]' : 'border-transparent hover:border-[#E8E4DD]'
+                        isPicked ? 'border-[#B5552E]' : 'border-transparent hover:border-[#E8E4DD]'
                       }`}>
                       {d.thumbnailUrl && <img src={d.thumbnailUrl} alt="" className="w-full aspect-video object-cover bg-[#F3EDE6]" />}
                       <p className="text-[11px] text-[#2D2A26] px-2 py-1.5 truncate">{d.title}</p>
-                      {isPicked && <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#C86A43] text-white text-[9px] flex items-center justify-center">✓</span>}
+                      {isPicked && <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#B5552E] text-white text-[9px] flex items-center justify-center">✓</span>}
                     </button>
                   )
                 })}
@@ -553,12 +553,12 @@ export function CanvaImportCard({
                   return (
                     <button key={i} type="button" onClick={() => toggleSlide(i)} disabled={isUsed}
                       className={`rounded-lg overflow-hidden border-2 transition-colors relative ${
-                        isUsed ? 'border-transparent opacity-30 cursor-not-allowed' : isSelected ? 'border-[#C86A43]' : 'border-transparent hover:border-[#E8E4DD]'
+                        isUsed ? 'border-transparent opacity-30 cursor-not-allowed' : isSelected ? 'border-[#B5552E]' : 'border-transparent hover:border-[#E8E4DD]'
                       }`}>
                       <img src={url} alt="" className="w-full aspect-square object-cover bg-[#F3EDE6]" />
                       {isSelected && !isUsed && (
                         <span className="absolute inset-0 flex items-center justify-center bg-black/20">
-                          <span className="w-8 h-8 rounded-full bg-[#C86A43] text-white text-lg font-bold flex items-center justify-center shadow-lg">✓</span>
+                          <span className="w-8 h-8 rounded-full bg-[#B5552E] text-white text-lg font-bold flex items-center justify-center shadow-lg">✓</span>
                         </span>
                       )}
                       {isUsed && <span className="absolute inset-0 flex items-center justify-center text-[9px] font-semibold text-white bg-black/40">Used</span>}
@@ -570,13 +570,13 @@ export function CanvaImportCard({
               {contentTypeHint ? (
                 <div className="flex flex-wrap items-center gap-2">
                   <button type="button" onClick={() => void handleUse()} disabled={selected.size === 0 || busy}
-                    className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 transition-colors">
+                    className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 transition-colors">
                     Use {selected.size > 0 ? selected.size : ''} slide{selected.size === 1 ? '' : 's'}
                   </button>
                   {selected.size > 1 && (
                     <button type="button" onClick={() => void handleUseSeparate()} disabled={busy}
                       title="Instead of merging your selected slides into one piece, each becomes its own separate draft"
-                      className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] disabled:opacity-40 transition-colors">
+                      className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] disabled:opacity-40 transition-colors">
                       Create {selected.size} separate drafts
                     </button>
                   )}
@@ -585,12 +585,12 @@ export function CanvaImportCard({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button type="button" onClick={() => void handleUse('carousel')} disabled={selected.size === 0 || busy}
-                      className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 transition-colors">
+                      className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 transition-colors">
                       Save {selected.size > 0 ? selected.size : ''} as Carousel
                     </button>
                     <button type="button" onClick={() => void handleUse('reel')} disabled={selected.size !== 1 || busy}
                       title={selected.size !== 1 ? 'Select exactly one slide to save it as a Reel' : undefined}
-                      className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] disabled:opacity-40 transition-colors">
+                      className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] disabled:opacity-40 transition-colors">
                       Save as Reel
                     </button>
                     {/* Click the Reel slide first, then the slide next to
@@ -600,13 +600,13 @@ export function CanvaImportCard({
                         (see isReelWithCaption in handleUse). */}
                     <button type="button" onClick={() => void handleUse('reel')} disabled={selected.size !== 2 || busy}
                       title={selected.size !== 2 ? 'Click the Reel slide, then the slide with your caption text' : undefined}
-                      className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] disabled:opacity-40 transition-colors">
+                      className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] disabled:opacity-40 transition-colors">
                       Save as Reel with Caption
                     </button>
                     {selected.size > 1 && (
                       <button type="button" onClick={() => void handleUseSeparate()} disabled={busy}
                         title="Instead of merging your selected slides into one piece, each becomes its own separate draft"
-                        className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] disabled:opacity-40 transition-colors">
+                        className="px-4 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] disabled:opacity-40 transition-colors">
                         Create {selected.size} separate drafts
                       </button>
                     )}
@@ -614,11 +614,11 @@ export function CanvaImportCard({
                   {(usedIndices.size > 0 || groupsCreated > 0) && (
                     <div className="flex flex-col gap-2 mt-4">
                       <button type="button" onClick={() => { setResult(null); setPickedDesignIds(new Set()) }}
-                        className="w-full sm:w-auto px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+                        className="w-full sm:w-auto px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
                         Done — pick more designs
                       </button>
                       <Link to="/dashboard/profile?tab=content"
-                        className="w-full sm:w-auto text-center px-5 py-2.5 bg-white border border-[#E8E4DD] text-[#2D2A26] text-sm font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors">
+                        className="w-full sm:w-auto text-center px-5 py-2.5 bg-white border border-[#E8E4DD] text-[#2D2A26] text-sm font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors">
                         Go to Content →
                       </Link>
                     </div>

@@ -13,7 +13,7 @@ import { getIdeaAppearsOn } from '../../utils/appearsOn'
 import type { Idea } from '../../types'
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 // ─── Idea detail pane ─────────────────────────────────────────────────────────
 
@@ -110,7 +110,7 @@ function IdeaDetailPane({ idea, onClose, onSave, onDuplicated, onDeleted }: Idea
           {saved && <span className="text-xs text-green-600">Saved ✓</span>}
           {saveError && <span className="text-xs text-red-600">{saveError}</span>}
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-2.5 py-1 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-2.5 py-1 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           <OverflowMenu
@@ -152,7 +152,7 @@ function IdeaDetailPane({ idea, onClose, onSave, onDuplicated, onDeleted }: Idea
               <p className="text-xs text-[#9CA3AF]">{draft.createdAt}</p>
             </div>
             <a href={`/ideas/${draft.slug}`} target="_blank" rel="noopener noreferrer"
-              className="text-xs text-[#C86A43] hover:underline">View on site ↗</a>
+              className="text-xs text-[#B5552E] hover:underline">View on site ↗</a>
           </div>
         )}
 
@@ -216,7 +216,7 @@ export function DashboardIdeasPage() {
 
         <div className="px-8 pb-5 shrink-0">
           <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search ideas…"
-            className="w-full max-w-sm px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+            className="w-full max-w-sm px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
           />
         </div>
 
@@ -230,7 +230,7 @@ export function DashboardIdeasPage() {
                 <div key={idea.id}
                   onClick={() => setSelectedId(selectedId === idea.id ? null : idea.id)}
                   className={`w-full text-left flex items-start gap-4 px-5 py-4 transition-colors cursor-pointer ${
-                    selectedId === idea.id ? 'bg-[#C86A43]/5 border-l-2 border-[#C86A43]' : 'hover:bg-[#FDFCFB]'
+                    selectedId === idea.id ? 'bg-[#B5552E]/5 border-l-2 border-[#B5552E]' : 'hover:bg-[#FDFCFB]'
                   }`}>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">

@@ -33,7 +33,7 @@ export function ComingSoonModal({ open, onClose, hasBilling = false }: { open: b
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-        <p className="text-[10px] font-semibold text-[#C86A43] uppercase tracking-widest mb-2">Culo Creatives</p>
+        <p className="text-[10px] font-semibold text-[#B5552E] uppercase tracking-widest mb-2">Culo Creatives</p>
         <h2 className="font-heading text-2xl font-bold text-[#2D2A26] mb-2 leading-tight">Coming Soon</h2>
         <p className="text-sm text-[#6B7280] mb-6">
           {hasBilling

@@ -78,7 +78,7 @@ export function DashboardLoginPage() {
     }
   }
 
-  const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  const inp = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
   return (
     <div
@@ -88,7 +88,7 @@ export function DashboardLoginPage() {
       <div className="w-full max-w-sm">
 
         <div className="flex items-center gap-3 mb-8 justify-center">
-          <div className="w-10 h-10 rounded-2xl bg-[#C86A43] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[#B5552E] flex items-center justify-center">
             <span className="text-white text-lg font-bold leading-none">C</span>
           </div>
           <div>
@@ -113,7 +113,7 @@ export function DashboardLoginPage() {
               <WebmailButtons />
               <button
                 onClick={() => switchMode('signin')}
-                className="w-full py-2.5 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors"
+                className="w-full py-2.5 border border-[#E8E4DD] text-[#2D2A26] text-sm font-medium rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors"
               >
                 Back to sign in
               </button>
@@ -159,7 +159,7 @@ export function DashboardLoginPage() {
                   <div className="flex items-center justify-between mb-1.5">
                     <label htmlFor="login-password" className="block text-sm font-medium text-[#2D2A26]">Password</label>
                     {mode === 'signin' && (
-                      <Link to="/dashboard/forgot-password" className="text-xs text-[#C86A43] hover:underline font-medium">
+                      <Link to="/dashboard/forgot-password" className="text-xs text-[#B5552E] hover:underline font-medium">
                         Forgot password?
                       </Link>
                     )}
@@ -201,7 +201,7 @@ export function DashboardLoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors mt-1"
+                  className="w-full py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors mt-1"
                 >
                   {loading
                     ? (mode === 'signin' ? 'Signing in…' : 'Creating account…')
@@ -213,14 +213,14 @@ export function DashboardLoginPage() {
                 {mode === 'signin' ? (
                   <p className="text-xs text-[#9CA3AF]">
                     No account?{' '}
-                    <button onClick={() => switchMode('signup')} className="text-[#C86A43] hover:underline font-medium">
+                    <button onClick={() => switchMode('signup')} className="text-[#B5552E] hover:underline font-medium">
                       Create one →
                     </button>
                   </p>
                 ) : (
                   <p className="text-xs text-[#9CA3AF]">
                     Already have an account?{' '}
-                    <button onClick={() => switchMode('signin')} className="text-[#C86A43] hover:underline font-medium">
+                    <button onClick={() => switchMode('signin')} className="text-[#B5552E] hover:underline font-medium">
                       Sign in →
                     </button>
                   </p>
@@ -231,7 +231,7 @@ export function DashboardLoginPage() {
         </div>
 
         <p className="text-center text-xs text-[#9CA3AF] mt-6">
-          <Link to="/" className="hover:text-[#C86A43] transition-colors">← Back to Piazza</Link>
+          <Link to="/" className="hover:text-[#B5552E] transition-colors">← Back to Piazza</Link>
         </p>
       </div>
     </div>

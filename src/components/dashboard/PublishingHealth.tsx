@@ -23,8 +23,8 @@ export function HealthBadge({ missing, size = 'sm' }: HealthBadgeProps) {
   }
   if (recommended > 0) {
     return (
-      <span className={`flex items-center gap-1 ${textSize} text-[#C86A43] font-medium`}>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#C86A43] inline-block shrink-0" />
+      <span className={`flex items-center gap-1 ${textSize} text-[#B5552E] font-medium`}>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#B5552E] inline-block shrink-0" />
         {recommended} recommended
       </span>
     )
@@ -46,8 +46,8 @@ interface PublishingHealthCardProps {
 
 export function PublishingHealthCard({ title, subtitle, missing, editPath }: PublishingHealthCardProps) {
   const score = getHealthScore(missing)
-  const scoreColor = score === 100 ? 'text-green-600' : score >= 60 ? 'text-amber-600' : 'text-[#C86A43]'
-  const barColor   = score === 100 ? 'bg-green-400'  : score >= 60 ? 'bg-amber-400'  : 'bg-[#C86A43]'
+  const scoreColor = score === 100 ? 'text-green-600' : score >= 60 ? 'text-amber-600' : 'text-[#B5552E]'
+  const barColor   = score === 100 ? 'bg-green-400'  : score >= 60 ? 'bg-amber-400'  : 'bg-[#B5552E]'
   const nextAction = [...missing].sort(a => (a.severity === 'critical' ? -1 : 1))[0]
 
   return (
@@ -69,7 +69,7 @@ export function PublishingHealthCard({ title, subtitle, missing, editPath }: Pub
         />
       </div>
       {editPath && nextAction && (
-        <Link to={editPath} className="text-xs text-[#C86A43] hover:underline mt-2 inline-block font-medium">
+        <Link to={editPath} className="text-xs text-[#B5552E] hover:underline mt-2 inline-block font-medium">
           {nextAction.action} →
         </Link>
       )}

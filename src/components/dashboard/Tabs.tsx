@@ -31,7 +31,7 @@ export function Tabs({ tabs, active, onChange, className = '', stackOnMobile = f
             stackOnMobile ? 'w-full md:w-auto justify-center whitespace-normal text-center md:whitespace-nowrap' : 'whitespace-nowrap'
           } ${
             active === tab.key
-              ? 'bg-[#C86A43] text-white'
+              ? 'bg-[#B5552E] text-white'
               : 'text-[#6B7280] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
           }`}
         >

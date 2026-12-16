@@ -168,8 +168,8 @@ function SubSection({ title, children }: { title: string; children: React.ReactN
 
 function LinkCard({ to, label, desc }: { to: string; label: string; desc: string }) {
   return (
-    <Link to={to} className="block bg-white rounded-xl border border-[#E8E4DD] px-5 py-4 hover:border-[#C86A43]/40 transition-colors">
-      <p className="text-sm font-semibold text-[#2D2A26]">{label} <span className="text-[#C86A43] font-normal">→</span></p>
+    <Link to={to} className="block bg-white rounded-xl border border-[#E8E4DD] px-5 py-4 hover:border-[#B5552E]/40 transition-colors">
+      <p className="text-sm font-semibold text-[#2D2A26]">{label} <span className="text-[#B5552E] font-normal">→</span></p>
       <p className="text-xs text-[#9CA3AF] mt-0.5">{desc}</p>
     </Link>
   )
@@ -243,7 +243,7 @@ export function VillageTrainingPage() {
                   href={`#${item.id}`}
                   className={`block px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
                     activeSection === item.id
-                      ? 'bg-[#C86A43] text-white'
+                      ? 'bg-[#B5552E] text-white'
                       : 'text-[#6B7280] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
                   }`}
                 >
@@ -264,7 +264,7 @@ export function VillageTrainingPage() {
                   href={`#${item.id}`}
                   className={`block px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     activeSection === item.id
-                      ? 'bg-[#C86A43] text-white'
+                      ? 'bg-[#B5552E] text-white'
                       : 'text-[#6B7280] hover:bg-[#F3EDE6] hover:text-[#2D2A26]'
                   }`}
                 >
@@ -724,7 +724,7 @@ export function VillageTrainingPage() {
           <a
             href="/templates/founder-candidates-template.xlsx"
             download
-            className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors"
+            className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
           >
             Download the template →
           </a>
@@ -759,7 +759,7 @@ export function VillageTrainingPage() {
           href="https://www.culovillage.com/culocreatives"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors mt-1"
+          className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors mt-1"
         >
           See the full "How CULO in Canva" page →
         </a>

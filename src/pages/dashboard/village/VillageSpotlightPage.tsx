@@ -32,7 +32,7 @@ function ToggleButton({
       className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
         active
           ? 'bg-[#D6A94D]/15 text-[#D6A94D] border border-[#D6A94D]/30 hover:bg-red-50 hover:text-red-500 hover:border-red-200'
-          : 'bg-[#F3EDE6] text-[#C86A43] hover:bg-[#C86A43] hover:text-white'
+          : 'bg-[#F3EDE6] text-[#B5552E] hover:bg-[#B5552E] hover:text-white'
       }`}
     >
       {active ? activeLabel : inactiveLabel}
@@ -131,7 +131,7 @@ function FeatureTogglePanel() {
             <div className="px-5 py-8 text-center"><p className="text-sm text-[#9CA3AF]">No founders yet.</p></div>
           ) : founders.map(f => (
             <div key={f.id} className="flex items-center gap-4 px-5 py-3.5">
-              <div className="w-9 h-9 rounded-full bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#C86A43] text-sm font-bold">
+              <div className="w-9 h-9 rounded-full bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#B5552E] text-sm font-bold">
                 {f.avatar ? <img src={f.avatar} alt="" className="w-full h-full rounded-full object-cover" /> : f.name[0]}
               </div>
               <div className="flex-1 min-w-0">
@@ -158,7 +158,7 @@ function FeatureTogglePanel() {
                     void handleToggle(updateFounder({ ...f, featured: !f.featured, status: !f.featured ? 'featured' : 'published' }))
                   }}
                 />
-                <Link to={`/founders/${f.slug}`} target="_blank" className="text-xs text-[#9CA3AF] hover:text-[#C86A43]">View ↗</Link>
+                <Link to={`/founders/${f.slug}`} target="_blank" className="text-xs text-[#9CA3AF] hover:text-[#B5552E]">View ↗</Link>
                 <ConfirmButton label="Delete" confirmLabel="Confirm" onConfirm={() => void handleToggle(deleteFounder(f.id))} className="text-xs text-red-500 hover:underline" />
               </div>
             </div>
@@ -172,7 +172,7 @@ function FeatureTogglePanel() {
             <div className="px-5 py-8 text-center"><p className="text-sm text-[#9CA3AF]">No businesses yet.</p></div>
           ) : businesses.map(b => (
             <div key={b.id} className="flex items-center gap-4 px-5 py-3.5">
-              <div className="w-9 h-9 rounded-lg bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#C86A43] text-sm font-bold overflow-hidden p-1">
+              <div className="w-9 h-9 rounded-lg bg-[#F3EDE6] flex-shrink-0 flex items-center justify-center text-[#B5552E] text-sm font-bold overflow-hidden p-1">
                 {b.logo ? <img src={b.logo} alt="" className="w-full h-full object-contain" /> : b.name[0]}
               </div>
               <div className="flex-1 min-w-0">
@@ -187,7 +187,7 @@ function FeatureTogglePanel() {
                   active={b.featured}
                   onToggle={() => void handleToggle(updateBusiness({ ...b, featured: !b.featured, status: !b.featured ? 'featured' : 'published' }))}
                 />
-                <Link to={`/businesses/${b.slug}`} target="_blank" className="text-xs text-[#9CA3AF] hover:text-[#C86A43]">View ↗</Link>
+                <Link to={`/businesses/${b.slug}`} target="_blank" className="text-xs text-[#9CA3AF] hover:text-[#B5552E]">View ↗</Link>
                 <ConfirmButton label="Delete" confirmLabel="Confirm" onConfirm={() => void handleToggle(deleteBusiness(b.id))} className="text-xs text-red-500 hover:underline" />
               </div>
             </div>
@@ -220,7 +220,7 @@ function FeatureTogglePanel() {
                   active={s.featured}
                   onToggle={() => void handleToggle(updateStory({ ...s, featured: !s.featured, status: !s.featured ? 'featured' : 'published' }))}
                 />
-                <Link to={`/stories/${s.slug}`} target="_blank" className="text-xs text-[#9CA3AF] hover:text-[#C86A43]">View ↗</Link>
+                <Link to={`/stories/${s.slug}`} target="_blank" className="text-xs text-[#9CA3AF] hover:text-[#B5552E]">View ↗</Link>
                 <ConfirmButton label="Delete" confirmLabel="Confirm" onConfirm={() => void handleToggle(deleteStory(s.id))} className="text-xs text-red-500 hover:underline" />
               </div>
             </div>
@@ -254,7 +254,7 @@ function FeatureTogglePanel() {
                   }}
                 />
                 {c.originalUrl && (
-                  <a href={normalizeUrl(c.originalUrl)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#9CA3AF] hover:text-[#C86A43]">Source ↗</a>
+                  <a href={normalizeUrl(c.originalUrl)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#9CA3AF] hover:text-[#B5552E]">Source ↗</a>
                 )}
                 <ConfirmButton label="Delete" confirmLabel="Confirm" onConfirm={() => void handleToggle(importedContentService.delete(c.id))} className="text-xs text-red-500 hover:underline" />
               </div>
@@ -274,7 +274,7 @@ const TEMPLATE_LABELS: Record<EditorialTemplate, string> = {
   'weekly-collection': 'Weekly Collection',
 }
 
-const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+const inputClass = 'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 function PickRow({ pick, onChange, onRemove }: { pick: EditorialPick; onChange: (p: EditorialPick) => void; onRemove: () => void }) {
   const founders = getFounders({ publicOnly: true })
@@ -365,7 +365,7 @@ function EditorialForm({ draft, onChange, onSave, onCancel }: {
       <div>
         <div className="flex items-center justify-between mb-2">
           <label className="block text-xs font-semibold text-[#2D2A26]">Picks</label>
-          <button onClick={addPick} className="text-xs font-semibold text-[#C86A43] hover:underline">+ Add pick</button>
+          <button onClick={addPick} className="text-xs font-semibold text-[#B5552E] hover:underline">+ Add pick</button>
         </div>
         <div className="flex flex-col gap-2">
           {draft.picks.map((pick, i) => (
@@ -384,7 +384,7 @@ function EditorialForm({ draft, onChange, onSave, onCancel }: {
       </div>
 
       <div className="flex items-center gap-3 pt-2 border-t border-[#E8E4DD]">
-        <button onClick={onSave} className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+        <button onClick={onSave} className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
           Save
         </button>
         <button onClick={onCancel} className="px-4 py-2.5 text-sm text-[#6B7280] hover:text-[#2D2A26] transition-colors">
@@ -435,7 +435,7 @@ function EditorialPanel() {
         {!draft && (
           <button
             onClick={() => setDraft(newEditorialFeature('founder-spotlight'))}
-            className="px-4 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors shrink-0"
+            className="px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors shrink-0"
           >
             + New Feature
           </button>
@@ -462,7 +462,7 @@ function EditorialPanel() {
                 <p className="text-sm font-semibold text-[#2D2A26] truncate">{item.title || '(untitled)'}</p>
                 <p className="text-xs text-[#9CA3AF] mt-0.5">{TEMPLATE_LABELS[item.template]} · {item.status} · {item.picks.length} pick{item.picks.length !== 1 ? 's' : ''}</p>
               </div>
-              <button onClick={() => setDraft(item)} className="text-xs text-[#6B7280] hover:text-[#C86A43] transition-colors shrink-0">Edit</button>
+              <button onClick={() => setDraft(item)} className="text-xs text-[#6B7280] hover:text-[#B5552E] transition-colors shrink-0">Edit</button>
               <ConfirmButton label="Delete" confirmLabel="Confirm" onConfirm={() => void handleDelete(item.id)} className="text-xs text-red-600 hover:underline shrink-0" />
             </div>
           ))}

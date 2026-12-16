@@ -10,7 +10,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F8F5F0] flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[#C86A43] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[#B5552E] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -23,7 +23,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
         <div className="max-w-sm text-center">
           <h1 className="text-xl font-bold text-[#2D2A26] mb-2">Account suspended</h1>
           <p className="text-sm text-[#6B7280] mb-6">Your access has been suspended. Contact the Village team if you think this is a mistake.</p>
-          <button onClick={() => void signOut()} className="text-sm text-[#C86A43] hover:underline">Sign out</button>
+          <button onClick={() => void signOut()} className="text-sm text-[#B5552E] hover:underline">Sign out</button>
         </div>
       </div>
     )

@@ -30,7 +30,7 @@ function StatCard({
   sub?: string
 }) {
   const inner = (
-    <div className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-3 hover:border-[#C86A43]/40 transition-colors">
+    <div className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-3 hover:border-[#B5552E]/40 transition-colors">
       <p className={`text-2xl font-bold ${color}`}>{value}</p>
       <p className="text-xs text-[#9CA3AF] mt-0.5">{label}</p>
       {sub && <p className="text-[10px] text-[#C8C3BC] mt-0.5">{sub}</p>}
@@ -47,7 +47,7 @@ function BarRow({ label, count, max }: { label: string; count: number; max: numb
     <div className="flex items-center gap-3">
       <p className="text-xs text-[#2D2A26] w-36 flex-shrink-0 truncate">{label}</p>
       <div className="flex-1 bg-[#F3EDE6] rounded-full h-2 overflow-hidden">
-        <div className="h-full bg-[#C86A43] rounded-full transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-[#B5552E] rounded-full transition-all" style={{ width: `${pct}%` }} />
       </div>
       <p className="text-xs font-semibold text-[#2D2A26] w-6 text-right">{count}</p>
     </div>
@@ -195,7 +195,7 @@ export function VillageHQOverviewPage() {
                   <p className="text-sm font-medium text-[#2D2A26]">{c.name}</p>
                   <p className="text-xs text-[#9CA3AF]">{PCM_OFFER_LABELS[c.offer]} · {currentStage(c).label}</p>
                 </div>
-                <span className="text-xs text-[#C86A43]">Open →</span>
+                <span className="text-xs text-[#B5552E]">Open →</span>
               </Link>
             ))}
           </section>
@@ -236,7 +236,7 @@ export function VillageHQOverviewPage() {
           different numbers depending on which page you checked. */}
       <p className="text-xs text-[#9CA3AF] -mt-4 mb-6">
         Founder counts (total, curated, claimed) live on the{' '}
-        <Link to="/dashboard/village/founders" className="text-[#C86A43] font-semibold hover:underline">Founders page</Link> now.
+        <Link to="/dashboard/village/founders" className="text-[#B5552E] font-semibold hover:underline">Founders page</Link> now.
       </p>
 
       <section className="mb-8">

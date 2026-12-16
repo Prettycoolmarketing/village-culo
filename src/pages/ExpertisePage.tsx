@@ -47,7 +47,7 @@ export function ExpertisePage() {
               <h2 className="font-heading text-xl font-semibold text-charcoal group-hover:text-primary transition-colors mb-2">
                 {expertise.name}
               </h2>
-              <p className="font-body text-sm text-founders font-medium mb-3">
+              <p className="font-body text-sm text-primary font-medium mb-3">
                 {expertise.tagline}
               </p>
               <p className="font-body text-sm text-muted leading-relaxed flex-1 mb-4 line-clamp-3">

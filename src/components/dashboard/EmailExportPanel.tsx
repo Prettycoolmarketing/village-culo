@@ -160,7 +160,7 @@ export function EmailExportPanel() {
           <div>
             <label className="block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Status</label>
             <select
-              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white"
+              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
               value={statusFilter}
               onChange={e => { setStatusFilter(e.target.value); setPreview(null) }}
             >
@@ -174,7 +174,7 @@ export function EmailExportPanel() {
           <div>
             <label className="block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Source</label>
             <select
-              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white"
+              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
               value={sourceFilter}
               onChange={e => { setSourceFilter(e.target.value); setPreview(null) }}
             >
@@ -187,7 +187,7 @@ export function EmailExportPanel() {
             <label className="block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Created from</label>
             <input
               type="date"
-              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white"
+              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
               value={dateFrom}
               onChange={e => { setDateFrom(e.target.value); setPreview(null) }}
             />
@@ -196,7 +196,7 @@ export function EmailExportPanel() {
             <label className="block text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-wide mb-1">Created to</label>
             <input
               type="date"
-              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white"
+              className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
               value={dateTo}
               onChange={e => { setDateTo(e.target.value); setPreview(null) }}
             />
@@ -230,14 +230,14 @@ export function EmailExportPanel() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => showPreview(seg.label, rows)}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#F3EDE6] text-[#C86A43] hover:bg-[#C86A43] hover:text-white transition-colors"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#F3EDE6] text-[#B5552E] hover:bg-[#B5552E] hover:text-white transition-colors"
                   >
                     Preview
                   </button>
                   <button
                     onClick={() => exportSegment(rows, seg.filename)}
                     disabled={withEmail === 0}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors disabled:opacity-40"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors disabled:opacity-40"
                   >
                     Download CSV
                   </button>

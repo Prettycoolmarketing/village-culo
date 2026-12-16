@@ -72,7 +72,7 @@ const VOICE_REWRITE_EMAILS = (import.meta.env.VITE_VOICE_REWRITE_EMAILS ?? '')
 // ─── Shared form helpers ───────────────────────────────────────────────────────
 
 const inputClass =
-  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors'
+  'w-full px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors'
 
 // Collapses stray double-spaces/line breaks a suggestion can carry from raw
 // bio/story text — used both to clean text before it's saved as a real FAQ,
@@ -195,7 +195,7 @@ function PublisherDiscoveryProfile({ founderId }: {
           </div>
           <button
             onClick={() => setP('enabled', !profile.enabled)}
-            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${profile.enabled ? 'bg-[#C86A43]' : 'bg-[#E8E4DD]'}`}
+            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${profile.enabled ? 'bg-[#B5552E]' : 'bg-[#E8E4DD]'}`}
             aria-label="Toggle discovery"
           >
             <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${profile.enabled ? 'translate-x-6' : 'translate-x-1'}`} />
@@ -231,8 +231,8 @@ function PublisherDiscoveryProfile({ founderId }: {
                 title={opt.desc}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                   (profile.availability ?? 'available') === opt.value
-                    ? 'bg-[#C86A43] text-white border-[#C86A43]'
-                    : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                    ? 'bg-[#B5552E] text-white border-[#B5552E]'
+                    : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
                 }`}
               >
                 {opt.label}
@@ -280,7 +280,7 @@ function PublisherDiscoveryProfile({ founderId }: {
                   <p className="text-xs font-medium text-[#2D2A26] w-32 shrink-0 truncate">{link.businessName || biz?.name || 'Unknown business'}</p>
                   <input type="url" value={link.affiliateUrl}
                     onChange={e => void handleUpdateAffiliateUrl(link.id, e.target.value)}
-                    className="flex-1 px-2 py-1 text-xs border border-[#E8E4DD] rounded-md focus:outline-none focus:border-[#C86A43]"
+                    className="flex-1 px-2 py-1 text-xs border border-[#E8E4DD] rounded-md focus:outline-none focus:border-[#B5552E]"
                     placeholder="https://…" />
                   <button onClick={() => void handleDeleteAffiliateLink(link.id)}
                     className="text-xs text-[#9CA3AF] hover:text-red-500 shrink-0 px-1">✕</button>
@@ -293,12 +293,12 @@ function PublisherDiscoveryProfile({ founderId }: {
         <div className="flex items-center gap-2">
           <input type="text" value={newAffiliateBusinessName} onChange={e => setNewAffiliateBusinessName(e.target.value)}
             placeholder="Business name"
-            className="w-36 shrink-0 px-2 py-2 text-xs border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#C86A43]" />
+            className="w-36 shrink-0 px-2 py-2 text-xs border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#B5552E]" />
           <input type="url" value={newAffiliateUrl} onChange={e => setNewAffiliateUrl(e.target.value)}
             placeholder="Their affiliate link"
-            className="flex-1 px-2 py-2 text-xs border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#C86A43]" />
+            className="flex-1 px-2 py-2 text-xs border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#B5552E]" />
           <button onClick={() => void handleAddAffiliateLink()} disabled={!newAffiliateBusinessName.trim() || !newAffiliateUrl.trim()}
-            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0">
+            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0">
             Add
           </button>
         </div>
@@ -306,7 +306,7 @@ function PublisherDiscoveryProfile({ founderId }: {
       </DiscoverySection>
 
       <div className="flex items-center gap-3">
-        <button onClick={handleSave} className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+        <button onClick={handleSave} className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
           Save
         </button>
         {saved && <p className="text-sm text-[#5E6B4A] font-medium">Saved ✓</p>}
@@ -471,14 +471,14 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
           return (
             <button key={b.id} onClick={() => selectBusiness(b.id)}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
-                activeId === b.id ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                activeId === b.id ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
               }`}>
               {liveName || 'Untitled business'}
             </button>
           )
         })}
         <button onClick={() => void handleAddBusiness()}
-          className="px-3 py-1.5 rounded-lg text-sm font-semibold text-[#C86A43] border border-dashed border-[#C86A43]/50 hover:bg-[#FDF6F3] transition-colors">
+          className="px-3 py-1.5 rounded-lg text-sm font-semibold text-[#B5552E] border border-dashed border-[#B5552E]/50 hover:bg-[#FDF6F3] transition-colors">
           + Add business
         </button>
       </div>
@@ -545,7 +545,7 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
                 return (
                   <button key={topic.id} onClick={() => toggleTopic(topic)}
                     className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${
-                      active ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                      active ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#4B4845] border-[#E8E4DD] hover:border-[#B5552E]/50'
                     }`}>
                     {topic.name}
                   </button>
@@ -579,7 +579,7 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
             <button
               onClick={() => set('status', draft.status === 'published' || draft.status === 'featured' ? 'draft' : 'published')}
               className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
-                draft.status === 'published' || draft.status === 'featured' ? 'bg-[#C86A43]' : 'bg-[#E8E4DD]'
+                draft.status === 'published' || draft.status === 'featured' ? 'bg-[#B5552E]' : 'bg-[#E8E4DD]'
               }`}
             >
               <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${
@@ -591,7 +591,7 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
           <div className="flex items-center justify-between pt-2 border-t border-[#E8E4DD]">
             <div className="flex items-center gap-3">
               <button onClick={() => void handleSave()} disabled={saving}
-                className="px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+                className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
                 {saving ? 'Saving…' : 'Save Changes'}
               </button>
               {saved && <p className="text-sm text-[#5E6B4A] font-medium">Saved ✓</p>}
@@ -632,7 +632,7 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
       {draft && (
         <Link
           to="/dashboard/profile?tab=discovery"
-          className="text-sm font-semibold text-[#C86A43] hover:underline"
+          className="text-sm font-semibold text-[#B5552E] hover:underline"
         >
           Manage Discovery for this business →
         </Link>
@@ -693,7 +693,7 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
       {draft && (
         <div className="flex items-center gap-3 pt-2">
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           {saved && <p className="text-sm text-[#5E6B4A] font-medium">Saved ✓</p>}
@@ -742,7 +742,7 @@ function SocialLinksEditor({ links, onChange }: { links: SocialLink[]; onChange:
           <button onClick={() => remove(i)} className="text-xs text-[#9CA3AF] hover:text-red-500 shrink-0 px-1">✕</button>
         </div>
       ))}
-      <button onClick={add} className="text-xs font-semibold text-[#C86A43] hover:underline text-left mt-1">
+      <button onClick={add} className="text-xs font-semibold text-[#B5552E] hover:underline text-left mt-1">
         + Add a link
       </button>
     </div>
@@ -783,7 +783,7 @@ function ResearchingIndicator({ requestedAt }: { requestedAt?: string }) {
 
   return (
     <div className="bg-[#F8F5F0] border border-[#E8E4DD] rounded-xl px-5 py-4 flex items-center gap-3">
-      <span className="w-2.5 h-2.5 rounded-full bg-[#C86A43] animate-pulse shrink-0" aria-hidden="true" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#B5552E] animate-pulse shrink-0" aria-hidden="true" />
       <div>
         <p className="text-sm font-semibold text-[#2D2A26]">Culo is researching and writing your bio and first article</p>
         <p className="text-xs text-[#9CA3AF] mt-0.5">
@@ -809,7 +809,7 @@ function ImportContentCTA() {
         <p className="font-heading text-xl font-semibold text-white leading-snug">
           Ready to bring your content in? Import from YouTube, podcasts, Instagram and more.
         </p>
-        <span className="flex-shrink-0 px-6 py-3 bg-[#C86A43] text-white text-base font-semibold rounded-xl">
+        <span className="flex-shrink-0 px-6 py-3 bg-[#B5552E] text-white text-base font-semibold rounded-xl">
           Import content
         </span>
       </div>
@@ -840,7 +840,7 @@ function RssFeedCard({ slug }: { slug: string }) {
             href="https://get.content360.io/lifetime-page-3411?am_id=Batchaiworkflow"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#C86A43] hover:underline"
+            className="font-semibold text-[#B5552E] hover:underline"
           >
             Content 360
           </a>
@@ -966,7 +966,7 @@ function ResumeResearchBanner({ founder, onDone }: { founder: Founder; onDone: (
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="Your full name"
-              className="w-full px-4 py-3 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+              className="w-full px-4 py-3 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
             />
           </div>
           <p className="text-xs text-[#9CA3AF]">Add at least one real link — the more you give us, the better we can find and verify you.</p>
@@ -989,7 +989,7 @@ function ResumeResearchBanner({ founder, onDone }: { founder: Founder; onDone: (
                     }
                   }}
                   placeholder={f.placeholder}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
                 />
               </div>
             ))}
@@ -998,7 +998,7 @@ function ResumeResearchBanner({ founder, onDone }: { founder: Founder; onDone: (
             <button
               onClick={() => void handleRun()}
               disabled={running}
-              className="px-6 py-3 rounded-xl bg-[#C86A43] text-white text-sm font-bold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+              className="px-6 py-3 rounded-xl bg-[#B5552E] text-white text-sm font-bold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
             >
               {running ? 'Researching…' : 'Confirm & run research'}
             </button>
@@ -1505,7 +1505,7 @@ export function DashboardProfilePage() {
   if (!draft && (authLoading || syncTick < 20)) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[#C86A43] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[#B5552E] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -1702,12 +1702,12 @@ export function DashboardProfilePage() {
             <button type="button" onClick={() => void handleGenerateBio()}
               disabled={bioGenerating || !liveVoiceBriefForBio?.trim()}
               title={!liveVoiceBriefForBio?.trim() ? 'Add your Voice & Brand Brief from Import Content first' : 'Fill in your Bio using what you’ve already written in your Voice & Brand Brief'}
-              className="mb-1.5 text-xs font-semibold text-[#C86A43] hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline">
+              className="mb-1.5 text-xs font-semibold text-[#B5552E] hover:underline disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline">
               {bioGenerating ? 'Writing from your Voice Brief…' : 'Fill in from Voice Brief'}
             </button>
           )}
           {bioAutoDrafted && (
-            <p className="text-xs text-[#C86A43] font-medium mb-1.5">CULO drafted this from your MD file — review please.</p>
+            <p className="text-xs text-[#B5552E] font-medium mb-1.5">CULO drafted this from your MD file — review please.</p>
           )}
           <div className="flex items-start gap-2">
             <textarea id="bio" value={draft.bio} onChange={e => { set('bio', e.target.value); setBioAutoDrafted(false) }} rows={6} className={inputClass + ' resize-y flex-1'} />
@@ -1736,7 +1736,7 @@ export function DashboardProfilePage() {
           </div>
           <button
             onClick={() => set('status', isPublic ? 'draft' : 'published')}
-            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${isPublic ? 'bg-[#C86A43]' : 'bg-[#E8E4DD]'}`}
+            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${isPublic ? 'bg-[#B5552E]' : 'bg-[#E8E4DD]'}`}
             aria-label="Toggle public visibility"
           >
             <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${isPublic ? 'translate-x-6' : 'translate-x-1'}`} />
@@ -1893,7 +1893,7 @@ export function DashboardProfilePage() {
           forget which founder's live content a Save or Publish is about
           to touch) and gives a one-click way back. */}
       {isManagingOther && (
-        <div className="mx-8 mt-6 px-4 py-3 bg-[#FBF1EB] border border-[#C86A43]/30 text-sm rounded-lg flex items-center justify-between gap-3">
+        <div className="mx-8 mt-6 px-4 py-3 bg-[#FBF1EB] border border-[#B5552E]/30 text-sm rounded-lg flex items-center justify-between gap-3">
           <p className="text-[#2D2A26] font-medium">
             Managing <span className="font-semibold">{managedFounder?.name}</span>'s content as staff.
           </p>
@@ -1904,13 +1904,13 @@ export function DashboardProfilePage() {
                 while managing someone else, short of hand-editing the URL.
                 Both links always shown (not just whichever tab you're not
                 on) so staff can bounce between the two freely. */}
-            <Link to={`/dashboard/profile?tab=content&manageFounderId=${managedFounder?.id}`} className="text-xs font-semibold text-[#C86A43] hover:underline">
+            <Link to={`/dashboard/profile?tab=content&manageFounderId=${managedFounder?.id}`} className="text-xs font-semibold text-[#B5552E] hover:underline">
               Content
             </Link>
-            <Link to={`/dashboard/profile?tab=businesses&manageFounderId=${managedFounder?.id}`} className="text-xs font-semibold text-[#C86A43] hover:underline">
+            <Link to={`/dashboard/profile?tab=businesses&manageFounderId=${managedFounder?.id}`} className="text-xs font-semibold text-[#B5552E] hover:underline">
               Business & audience
             </Link>
-            <Link to="/dashboard/village/emails" className="text-xs font-semibold text-[#C86A43] hover:underline">
+            <Link to="/dashboard/village/emails" className="text-xs font-semibold text-[#B5552E] hover:underline">
               ← Back to Culo Members
             </Link>
           </div>
@@ -1947,7 +1947,7 @@ export function DashboardProfilePage() {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => void handleWaitlistAnswer('yes')}
-                  className="px-4 py-2 rounded-lg border border-[#E8E4DD] text-sm font-semibold text-[#2D2A26] hover:border-[#C86A43]/50 hover:text-[#C86A43] transition-colors"
+                  className="px-4 py-2 rounded-lg border border-[#E8E4DD] text-sm font-semibold text-[#2D2A26] hover:border-[#B5552E]/50 hover:text-[#B5552E] transition-colors"
                 >
                   Yes, join the waitlist
                 </button>
@@ -1990,7 +1990,7 @@ export function DashboardProfilePage() {
               href={`/founders/${draft.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-2 text-sm text-[#6B7280] border border-[#E8E4DD] rounded-lg hover:border-[#C86A43]/50 hover:text-[#C86A43] transition-colors"
+              className="px-3 py-2 text-sm text-[#6B7280] border border-[#E8E4DD] rounded-lg hover:border-[#B5552E]/50 hover:text-[#B5552E] transition-colors"
             >
               View on site ↗
             </a>
@@ -2011,7 +2011,7 @@ export function DashboardProfilePage() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                  className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
                 >
                   {saving ? 'Saving…' : 'Save Changes'}
                 </button>
@@ -2055,7 +2055,7 @@ export function DashboardProfilePage() {
               href={`/founders/${draft.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 px-3 py-2 text-sm text-[#6B7280] border border-[#E8E4DD] rounded-lg hover:border-[#C86A43]/50 hover:text-[#C86A43] transition-colors"
+              className="shrink-0 px-3 py-2 text-sm text-[#6B7280] border border-[#E8E4DD] rounded-lg hover:border-[#B5552E]/50 hover:text-[#B5552E] transition-colors"
             >
               View on site ↗
             </a>
@@ -2100,7 +2100,7 @@ export function DashboardProfilePage() {
                 (see runOnboardingResearch), so retrying with a real link
                 doesn't still show the old failure underneath it. */}
             {draft.researchFoundNothing && !draft.bio?.trim() && draft.onboardingStatus !== 'researching' && (
-              <div className="bg-[#FBF1EB] border border-[#C86A43]/30 rounded-xl px-5 py-4">
+              <div className="bg-[#FBF1EB] border border-[#B5552E]/30 rounded-xl px-5 py-4">
                 <p className="text-sm font-semibold text-[#2D2A26]">Unable to locate you</p>
                 <p className="text-xs text-[#6B7280] mt-0.5">
                   Culo couldn't find a real match for that name/handle — please complete your profile and
@@ -2137,7 +2137,7 @@ export function DashboardProfilePage() {
                 gets published, so it's worth prompting for on its own
                 instead of leaving it buried in the Identity fields below. */}
             {draft.bio?.trim() && draft.avatar.includes('/placeholders/') && (
-              <div className="bg-[#FBF1EB] border border-[#C86A43]/30 rounded-xl px-5 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="bg-[#FBF1EB] border border-[#B5552E]/30 rounded-xl px-5 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-[#2D2A26]">Add a photo</p>
                   <p className="text-xs text-[#6B7280] mt-0.5">Used as your profile picture, and as the cover image on your articles.</p>
@@ -2180,7 +2180,7 @@ export function DashboardProfilePage() {
               href={`/founders/${draft.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="self-start text-sm font-semibold text-[#C86A43] hover:underline"
+              className="self-start text-sm font-semibold text-[#B5552E] hover:underline"
             >
               View public profile ↗
             </a>
@@ -2202,7 +2202,7 @@ export function DashboardProfilePage() {
             )}
 
             {businessAutoDrafted && (
-              <p className="hidden md:block text-xs text-[#C86A43] font-medium -mt-2">
+              <p className="hidden md:block text-xs text-[#B5552E] font-medium -mt-2">
                 CULO drafted some of your business details from your MD file — check the Businesses tab and edit anything that's off.
               </p>
             )}
@@ -2213,23 +2213,23 @@ export function DashboardProfilePage() {
             </div>
 
             <div className="hidden md:grid grid-cols-2 sm:grid-cols-5 gap-3">
-              <Link to="/dashboard/profile?tab=businesses" className="hidden sm:block bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#C86A43]/40 transition-colors">
+              <Link to="/dashboard/profile?tab=businesses" className="hidden sm:block bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#B5552E]/40 transition-colors">
                 <p className="text-2xl font-bold text-[#2D2A26]">{founderBusinesses.length}</p>
                 <p className="text-xs text-[#9CA3AF] mt-0.5">Businesses</p>
               </Link>
-              <Link to="/dashboard/profile?tab=content&contentSubTab=published" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#C86A43]/40 transition-colors">
+              <Link to="/dashboard/profile?tab=content&contentSubTab=published" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#B5552E]/40 transition-colors">
                 <p className="text-2xl font-bold text-[#2D2A26]">{founderStories.filter(s => s.status !== 'archived').length}</p>
                 <p className="text-xs text-[#9CA3AF] mt-0.5">Stories</p>
               </Link>
-              <Link to="/dashboard/ideas" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#C86A43]/40 transition-colors">
+              <Link to="/dashboard/ideas" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#B5552E]/40 transition-colors">
                 <p className="text-2xl font-bold text-[#2D2A26]">{founderIdeas.length}</p>
                 <p className="text-xs text-[#9CA3AF] mt-0.5">Ideas</p>
               </Link>
-              <Link to="/dashboard/library" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#C86A43]/40 transition-colors">
+              <Link to="/dashboard/library" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#B5552E]/40 transition-colors">
                 <p className="text-2xl font-bold text-[#2D2A26]">{founderLibrary.length}</p>
                 <p className="text-xs text-[#9CA3AF] mt-0.5">Library</p>
               </Link>
-              <Link to="/dashboard/media" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#C86A43]/40 transition-colors">
+              <Link to="/dashboard/media" className="bg-white rounded-xl border border-[#E8E4DD] px-4 py-5 sm:py-4 text-center hover:border-[#B5552E]/40 transition-colors">
                 <p className="text-2xl font-bold text-[#2D2A26]">{founderMedia.length}</p>
                 <p className="text-xs text-[#9CA3AF] mt-0.5">Media</p>
               </Link>
@@ -2247,7 +2247,7 @@ export function DashboardProfilePage() {
                   Turn your previously posted content into structured web articles, built to be found by
                   search and AI.
                 </p>
-                <span className="flex-shrink-0 px-6 py-3 bg-[#C86A43] text-white text-base font-semibold rounded-xl">
+                <span className="flex-shrink-0 px-6 py-3 bg-[#B5552E] text-white text-base font-semibold rounded-xl">
                   Import content
                 </span>
               </div>
@@ -2323,7 +2323,7 @@ export function DashboardProfilePage() {
                 with it, their first article) — at that point there's
                 already a real item in the lists below instead of nothing. */}
             {allImportedForStats.length === 0 && !liveFounderForVoice?.bio?.trim() && (
-              <div className="bg-[#FBF1EB] border border-[#C86A43]/30 rounded-xl px-5 py-4 flex items-center justify-between gap-3">
+              <div className="bg-[#FBF1EB] border border-[#B5552E]/30 rounded-xl px-5 py-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-[#2D2A26]">
                     {liveFounderForVoice?.onboardingStatus === 'researching'
@@ -2355,7 +2355,7 @@ export function DashboardProfilePage() {
                 <div className="relative rounded-2xl overflow-hidden border border-[#E8E4DD]">
                   <div className="absolute inset-0 bg-[#F8F5F0]" style={{ filter: 'blur(6px)' }} aria-hidden="true" />
                   <div className="relative px-8 py-10 text-center">
-                    <p className="text-xs font-semibold text-[#C86A43] uppercase tracking-widest mb-2">Pretty Cool Marketing</p>
+                    <p className="text-xs font-semibold text-[#B5552E] uppercase tracking-widest mb-2">Pretty Cool Marketing</p>
                     <p className="font-heading text-xl font-semibold text-[#2D2A26] mb-1">{line}</p>
                     <p className="text-sm text-[#6B7280]">We'll email you the moment it's live — no need to do anything here in the meantime.</p>
                   </div>
@@ -2372,7 +2372,7 @@ export function DashboardProfilePage() {
                     CULO Creatives helps founders turn their messy thoughts and raw footage into different formats of content, exclusively in Canva.
                   </p>
                 </div>
-                <span className="flex-shrink-0 flex flex-col items-center gap-0.5 px-6 py-3 bg-[#C86A43] text-white text-base font-semibold rounded-xl">
+                <span className="flex-shrink-0 flex flex-col items-center gap-0.5 px-6 py-3 bg-[#B5552E] text-white text-base font-semibold rounded-xl">
                   Create with CULO in Canva
                   <span className="text-[10px] font-bold uppercase tracking-widest text-white/80">Launching soon</span>
                 </span>
@@ -2402,7 +2402,7 @@ export function DashboardProfilePage() {
               <button
                 onClick={() => setContentSubTab('published')}
                 className={`shrink-0 min-w-[9rem] flex items-center justify-between gap-3 px-6 py-5 rounded-2xl border bg-white transition-colors ${
-                  contentSubTab === 'published' ? 'border-[#C86A43] ring-1 ring-[#C86A43]/30' : 'border-[#E8E4DD] hover:border-[#C86A43]/40'
+                  contentSubTab === 'published' ? 'border-[#B5552E] ring-1 ring-[#B5552E]/30' : 'border-[#E8E4DD] hover:border-[#B5552E]/40'
                 }`}
               >
                 <div className="text-left">
@@ -2418,7 +2418,7 @@ export function DashboardProfilePage() {
               <button
                 onClick={() => setContentSubTab('ready')}
                 className={`shrink-0 min-w-[9rem] flex items-center justify-between gap-3 px-6 py-5 rounded-2xl border bg-white transition-colors ${
-                  contentSubTab === 'ready' || contentSubTab === 'review' ? 'border-[#C86A43] ring-1 ring-[#C86A43]/30' : 'border-[#E8E4DD] hover:border-[#C86A43]/40'
+                  contentSubTab === 'ready' || contentSubTab === 'review' ? 'border-[#B5552E] ring-1 ring-[#B5552E]/30' : 'border-[#E8E4DD] hover:border-[#B5552E]/40'
                 }`}
               >
                 <div className="text-left">
@@ -2449,7 +2449,7 @@ export function DashboardProfilePage() {
               {(['ready', 'review', 'published', 'series'] as const).map(t => (
                 <button key={t} onClick={() => setContentSubTab(t)}
                   className={`px-4 py-2 rounded-lg text-sm sm:text-base font-semibold border text-center transition-colors ${
-                    contentSubTab === t ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                    contentSubTab === t ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
                   }`}>
                   {t === 'ready' ? 'Ready to Publish' : t === 'review' ? 'Needs More Value' : t === 'published' ? 'Published Content' : 'Series'}
                 </button>
@@ -2885,14 +2885,14 @@ export function DashboardProfilePage() {
                           type="checkbox"
                           checked={readyChecked.size > 0 && readyChecked.size === unlockedReadyItems.length}
                           onChange={toggleSelectAllReady}
-                          className="w-5 h-5 accent-[#C86A43]"
+                          className="w-5 h-5 accent-[#B5552E]"
                         />
                         Select all ({unlockedReadyItems.length})
                       </label>
                       <button
                         onClick={() => void publishItems(readyItems.filter(i => readyChecked.has(i.id)))}
                         disabled={readyChecked.size === 0 || readyBulkPublishing}
-                        className="shrink-0 px-7 py-3.5 bg-[#FBF1EB] text-[#C86A43] text-base font-semibold rounded-xl border border-[#C86A43]/20 hover:bg-[#C86A43]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        className="shrink-0 px-7 py-3.5 bg-[#FBF1EB] text-[#B5552E] text-base font-semibold rounded-xl border border-[#B5552E]/20 hover:bg-[#B5552E]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                       >
                         {readyBulkPublishing ? 'Publishing…' : `Publish ${readyChecked.size || ''} selected`}
                       </button>
@@ -2912,7 +2912,7 @@ export function DashboardProfilePage() {
                       </p>
                       <Link
                         to="/dashboard/archive-found"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
                       >
                         Publish your full archive
                       </Link>
@@ -2925,7 +2925,7 @@ export function DashboardProfilePage() {
                         type="checkbox"
                         checked={readyChecked.size > 0 && readyChecked.size === shownReady.filter(i => unlockedIds.has(i.id)).length}
                         onChange={toggleSelectAllShown}
-                        className="w-4 h-4 accent-[#C86A43]"
+                        className="w-4 h-4 accent-[#B5552E]"
                       />
                       Select all shown ({shownReady.filter(i => unlockedIds.has(i.id)).length})
                     </label>
@@ -2937,7 +2937,7 @@ export function DashboardProfilePage() {
                         <button
                           onClick={() => void handleMergeSelected()}
                           title="Combine the selected items into one — for clips posted the same day that didn't group automatically"
-                          className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors shrink-0"
+                          className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors shrink-0"
                         >
                           Merge {readyChecked.size} selected
                         </button>
@@ -2947,7 +2947,7 @@ export function DashboardProfilePage() {
                           value=""
                           onChange={e => { if (e.target.value) void handleAddToSeries(e.target.value) }}
                           title="Moves the selected drafts into a series — nothing gets published"
-                          className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] transition-colors shrink-0 cursor-pointer"
+                          className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] transition-colors shrink-0 cursor-pointer"
                         >
                           <option value="" disabled>Move {readyChecked.size} to series…</option>
                           {founderSeries.map(s => (
@@ -2966,7 +2966,7 @@ export function DashboardProfilePage() {
                           onClick={() => void handleRegenerateSelected()}
                           disabled={!liveVoiceBrief?.trim() || !!importedRegenProgress}
                           title={!liveVoiceBrief?.trim() ? 'Run research or add a bio first' : 'Rewrite the selected drafts in this founder\'s voice'}
-                          className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+                          className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
                         >
                           {importedRegenProgress
                             ? `Rewriting ${importedRegenProgress.done}/${importedRegenProgress.total}…`
@@ -2996,7 +2996,7 @@ export function DashboardProfilePage() {
                       {contentSubTab === 'ready' && (
                         <Link
                           to="/dashboard/import-content"
-                          className="inline-flex items-center gap-2 px-6 py-3 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
                         >
                           Import your content
                         </Link>
@@ -3020,7 +3020,7 @@ export function DashboardProfilePage() {
                           <button
                             onClick={() => void publishItems(visibleReady)}
                             disabled={readyBulkPublishing}
-                            className="w-full mb-3 px-6 py-3.5 bg-[#C86A43] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-40 transition-colors"
+                            className="w-full mb-3 px-6 py-3.5 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-40 transition-colors"
                           >
                             {readyBulkPublishing ? 'Publishing…' : `Publish ${visibleReady.length} in the Village`}
                           </button>
@@ -3046,7 +3046,7 @@ export function DashboardProfilePage() {
                         {hiddenReady.length > 0 && (
                           <Link
                             to="/dashboard/archive-found"
-                            className="flex items-center justify-center gap-2 my-4 px-6 py-4 rounded-xl bg-[#FBF1EB] text-[#C86A43] text-sm font-semibold border border-[#C86A43]/20 hover:bg-[#C86A43] hover:text-white transition-colors"
+                            className="flex items-center justify-center gap-2 my-4 px-6 py-4 rounded-xl bg-[#FBF1EB] text-[#B5552E] text-sm font-semibold border border-[#B5552E]/20 hover:bg-[#B5552E] hover:text-white transition-colors"
                           >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -3064,7 +3064,7 @@ export function DashboardProfilePage() {
                                   <p className="text-sm font-medium text-[#9CA3AF] truncate blur-[3px] select-none">{item.title}</p>
                                 </div>
                                 <Link to="/dashboard/archive-found"
-                                  className="shrink-0 flex items-center gap-2 text-sm font-semibold text-[#C86A43] bg-[#FBF1EB] px-4 py-2.5 rounded-lg border border-[#C86A43]/20 hover:bg-[#C86A43] hover:text-white transition-colors">
+                                  className="shrink-0 flex items-center gap-2 text-sm font-semibold text-[#B5552E] bg-[#FBF1EB] px-4 py-2.5 rounded-lg border border-[#B5552E]/20 hover:bg-[#B5552E] hover:text-white transition-colors">
                                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                                   </svg>
@@ -3349,7 +3349,7 @@ export function DashboardProfilePage() {
               return activeStories.length === 0 ? (
                 <div className="bg-white rounded-xl border border-[#E8E4DD] px-5 py-8 text-center">
                   <p className="text-sm font-semibold text-[#2D2A26]">Everyone starts with one story. Let's publish yours.</p>
-                  <Link to="/dashboard/publish" className="inline-flex mt-3 px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+                  <Link to="/dashboard/publish" className="inline-flex mt-3 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
                     Publish Story
                   </Link>
                 </div>
@@ -3361,7 +3361,7 @@ export function DashboardProfilePage() {
                         type="checkbox"
                         checked={publishedChecked.size > 0 && publishedChecked.size === sortedStories.length}
                         onChange={toggleSelectAllPublished}
-                        className="w-4 h-4 accent-[#C86A43]"
+                        className="w-4 h-4 accent-[#B5552E]"
                       />
                       Select all ({sortedStories.length})
                     </label>
@@ -3378,7 +3378,7 @@ export function DashboardProfilePage() {
                           <button
                             onClick={() => void handleBulkStatusChange('published')}
                             disabled={publishedBulkBusy}
-                            className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] disabled:opacity-40 transition-colors"
+                            className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] disabled:opacity-40 transition-colors"
                           >
                             {publishedBulkBusy ? 'Working…' : `Publish ${publishedChecked.size} selected`}
                           </button>
@@ -3387,7 +3387,7 @@ export function DashboardProfilePage() {
                               onClick={() => void handleRewriteSelectedPublished()}
                               disabled={!liveVoiceBrief?.trim() || !!publishedRegenProgress}
                               title={!liveVoiceBrief?.trim() ? 'Run research or add a bio first' : 'Rewrite the selected published articles in this founder\'s voice — already live, updates in place'}
-                              className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#C86A43]/40 hover:text-[#C86A43] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                              className="px-3 py-2 bg-white border border-[#E8E4DD] text-[#2D2A26] text-xs font-semibold rounded-lg hover:border-[#B5552E]/40 hover:text-[#B5552E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                             >
                               {publishedRegenProgress
                                 ? `Rewriting ${publishedRegenProgress.done}/${publishedRegenProgress.total}…`
@@ -3399,7 +3399,7 @@ export function DashboardProfilePage() {
                       <select
                         value={publishedSort}
                         onChange={e => setPublishedSort(e.target.value as 'newest' | 'oldest')}
-                        className="text-xs px-2 py-1.5 rounded-lg border border-[#E8E4DD] bg-white text-[#6B7280] focus:outline-none focus:border-[#C86A43]"
+                        className="text-xs px-2 py-1.5 rounded-lg border border-[#E8E4DD] bg-white text-[#6B7280] focus:outline-none focus:border-[#B5552E]"
                       >
                         <option value="newest">Newest first</option>
                         <option value="oldest">Oldest first</option>
@@ -3416,7 +3416,7 @@ export function DashboardProfilePage() {
                             type="checkbox"
                             checked={publishedChecked.has(story.id)}
                             onChange={() => togglePublishedChecked(story.id)}
-                            className="w-4 h-4 accent-[#C86A43] shrink-0"
+                            className="w-4 h-4 accent-[#B5552E] shrink-0"
                           />
                           <img src={story.coverImage} alt="" className="w-10 h-10 rounded-lg object-cover shrink-0 bg-[#F3EDE6]" />
                           <div className="flex-1 min-w-0">
@@ -3463,7 +3463,7 @@ export function DashboardProfilePage() {
                           )}
                           <button
                             onClick={() => openStoryEditor(story.id)}
-                            className="text-sm font-medium text-[#6B7280] bg-[#F3EDE6] px-4 py-2.5 rounded-lg hover:text-[#C86A43] hover:bg-[#FBF1EB] transition-colors"
+                            className="text-sm font-medium text-[#6B7280] bg-[#F3EDE6] px-4 py-2.5 rounded-lg hover:text-[#B5552E] hover:bg-[#FBF1EB] transition-colors"
                           >
                             Edit this story
                           </button>
@@ -3484,7 +3484,7 @@ export function DashboardProfilePage() {
                   {sortedStories.length > publishedVisibleCount && (
                     <button
                       onClick={() => setPublishedVisibleCount(n => n + 50)}
-                      className="w-full mt-3 py-2.5 text-sm font-semibold text-[#C86A43] bg-white border border-[#E8E4DD] rounded-lg hover:border-[#C86A43]/40 transition-colors"
+                      className="w-full mt-3 py-2.5 text-sm font-semibold text-[#B5552E] bg-white border border-[#E8E4DD] rounded-lg hover:border-[#B5552E]/40 transition-colors"
                     >
                       Load more ({sortedStories.length - publishedVisibleCount} remaining)
                     </button>
@@ -3524,7 +3524,7 @@ export function DashboardProfilePage() {
                       return (
                         <button key={s.id} onClick={() => setActiveSeriesId(s.id)}
                           className={`flex flex-col items-start gap-1 px-4 py-3.5 rounded-xl border text-left transition-colors ${
-                            isActive ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#2D2A26] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                            isActive ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#2D2A26] border-[#E8E4DD] hover:border-[#B5552E]/50'
                           }`}>
                           <span className="text-sm font-semibold truncate w-full">{s.title || 'Untitled series'}</span>
                           <span className={`text-xs ${isActive ? 'text-white/70' : 'text-[#9CA3AF]'}`}>
@@ -3534,7 +3534,7 @@ export function DashboardProfilePage() {
                       )
                     })}
                     {addingSeries ? (
-                      <div className="flex flex-col gap-2 px-4 py-3.5 rounded-xl border border-[#C86A43]/50 bg-white">
+                      <div className="flex flex-col gap-2 px-4 py-3.5 rounded-xl border border-[#B5552E]/50 bg-white">
                         <input
                           type="text"
                           autoFocus
@@ -3545,13 +3545,13 @@ export function DashboardProfilePage() {
                             if (e.key === 'Escape') { setAddingSeries(false); setNewSeriesTitle('') }
                           }}
                           placeholder="e.g. Van Life"
-                          className="px-2.5 py-1.5 rounded-lg text-sm border border-[#E8E4DD] text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 w-full"
+                          className="px-2.5 py-1.5 rounded-lg text-sm border border-[#E8E4DD] text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 w-full"
                         />
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => void handleAddSeries()}
                             disabled={!newSeriesTitle.trim()}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C86A43] text-white hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                           >
                             Create
                           </button>
@@ -3565,7 +3565,7 @@ export function DashboardProfilePage() {
                       </div>
                     ) : (
                       <button onClick={() => setAddingSeries(true)}
-                        className="flex items-center justify-center px-4 py-3.5 rounded-xl border border-dashed border-[#E8E4DD] text-[#C86A43] text-sm font-semibold hover:border-[#C86A43]/50 transition-colors">
+                        className="flex items-center justify-center px-4 py-3.5 rounded-xl border border-dashed border-[#E8E4DD] text-[#B5552E] text-sm font-semibold hover:border-[#B5552E]/50 transition-colors">
                         + New Series
                       </button>
                     )}
@@ -3664,7 +3664,7 @@ export function DashboardProfilePage() {
               </p>
               <Link
                 to="/dashboard/library"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-[#C86A43] border border-dashed border-[#C86A43]/50 hover:bg-[#FDF6F3] transition-colors"
+                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-[#B5552E] border border-dashed border-[#B5552E]/50 hover:bg-[#FDF6F3] transition-colors"
               >
                 + Add product
               </Link>
@@ -3689,7 +3689,7 @@ export function DashboardProfilePage() {
                       <p className="text-sm font-semibold text-[#2D2A26] truncate">{item.title}</p>
                       <p className="text-xs text-[#9CA3AF] truncate">{item.productType} · {item.price ?? 'Free'}</p>
                     </div>
-                    <span className="text-[10px] font-semibold text-[#C86A43] shrink-0">
+                    <span className="text-[10px] font-semibold text-[#B5552E] shrink-0">
                       Edit
                     </span>
                   </button>
@@ -3718,7 +3718,7 @@ export function DashboardProfilePage() {
                   <p className="text-[11px] text-[#9CA3AF]">Pull real questions and answers straight from your bio and published stories.</p>
                   <button type="button"
                     onClick={() => setFaqSuggestions(suggestFaqsFromFounder(draft, founderStories, founderBusinesses))}
-                    className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors">
+                    className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors">
                     Suggest FAQs
                   </button>
                 </div>
@@ -3805,7 +3805,7 @@ export function DashboardProfilePage() {
                       {founderBusinesses.map(b => (
                         <button key={b.id} onClick={() => setDiscoveryBizId(b.id)}
                           className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
-                            activeBizId === b.id ? 'bg-[#C86A43] text-white border-[#C86A43]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#C86A43]/50'
+                            activeBizId === b.id ? 'bg-[#B5552E] text-white border-[#B5552E]' : 'bg-white text-[#6B7280] border-[#E8E4DD] hover:border-[#B5552E]/50'
                           }`}>
                           {b.name || 'Untitled business'}
                         </button>
@@ -3888,14 +3888,14 @@ export function DashboardProfilePage() {
                   value={newAffiliateName}
                   onChange={e => setNewAffiliateName(e.target.value)}
                   placeholder="Exact name, e.g. Billow Beach"
-                  className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]"
+                  className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]"
                 />
                 <input
                   type="url"
                   value={newAffiliateUrl}
                   onChange={e => setNewAffiliateUrl(e.target.value)}
                   placeholder="https://..."
-                  className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]"
+                  className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-xs text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]"
                 />
                 <button
                   type="button"
@@ -3974,7 +3974,7 @@ export function DashboardProfilePage() {
                         <button
                           type="button"
                           onClick={() => setNewAffiliateName(brand)}
-                          className="shrink-0 text-xs font-semibold text-[#C86A43] hover:underline"
+                          className="shrink-0 text-xs font-semibold text-[#B5552E] hover:underline"
                         >
                           Add this affiliate link
                         </button>
@@ -4064,7 +4064,7 @@ export function DashboardProfilePage() {
                         onChange={e => setCancelAnswer(e.target.value)}
                         rows={3}
                         placeholder="Optional, but it genuinely helps us improve Culo Creatives…"
-                        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 resize-y transition-colors"
+                        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 resize-y transition-colors"
                       />
                       {cancelError && <p className="text-xs text-red-600 mt-2">{cancelError}</p>}
                       <div className="flex items-center gap-3 mt-2.5">
@@ -4118,7 +4118,7 @@ export function DashboardProfilePage() {
                     onChange={e => setDeleteAnswer(e.target.value)}
                     rows={3}
                     placeholder="Optional, but it genuinely helps us improve The Culo Village…"
-                    className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 resize-y transition-colors"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 resize-y transition-colors"
                   />
                   <div className="flex items-center gap-3 mt-2.5">
                     <button
@@ -4151,7 +4151,7 @@ export function DashboardProfilePage() {
             top Save button (in the header above) already covers this. */}
         {(tab === 'overview' || tab === 'expertise' || tab === 'settings') && (
           <div className="lg:hidden flex items-center gap-3 mt-8 pt-5 border-t border-[#E8E4DD]">
-            <button onClick={handleSave} disabled={saving} className="px-5 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            <button onClick={handleSave} disabled={saving} className="px-5 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
               {saving ? 'Saving…' : 'Save Changes'}
             </button>
             {saved && <p className="text-sm text-green-600 font-medium">Saved ✓</p>}

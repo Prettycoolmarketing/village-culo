@@ -70,7 +70,7 @@ export function PublishLimitModal({
 
         {kind === 'imported' ? (
           <>
-            <p className="text-[10px] font-semibold text-[#C86A43] uppercase tracking-widest mb-2">Archive publishing</p>
+            <p className="text-[10px] font-semibold text-[#B5552E] uppercase tracking-widest mb-2">Archive publishing</p>
             <h2 className="font-heading text-2xl font-bold text-[#2D2A26] mb-2 leading-tight">
               You've published all of your free archive pieces
             </h2>
@@ -82,21 +82,21 @@ export function PublishLimitModal({
                 href={pay(archiveTier.paymentLink)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center px-6 py-3.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                className="block w-full text-center px-6 py-3.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
               >
                 Unlock your archive — {archiveTier.priceLabel}
               </a>
             ) : (
               <a
                 href={`mailto:${SUPPORT}?subject=${encodeURIComponent('Archive unlock')}`}
-                className="block w-full text-center px-6 py-3.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                className="block w-full text-center px-6 py-3.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
               >
                 Get a quote — {archiveTier.priceLabel}
               </a>
             )}
             <p className="text-xs text-[#9CA3AF] text-center mt-3">
               Just need a few more? {isLive(pack100.paymentLink) ? (
-                <a href={pay(pack100.paymentLink)} target="_blank" rel="noopener noreferrer" className="text-[#C86A43] font-medium hover:underline">
+                <a href={pay(pack100.paymentLink)} target="_blank" rel="noopener noreferrer" className="text-[#B5552E] font-medium hover:underline">
                   Add {pack100.label} for {pack100.priceLabel}
                 </a>
               ) : <span>publishing packs coming soon</span>}
@@ -104,7 +104,7 @@ export function PublishLimitModal({
           </>
         ) : (
           <>
-            <p className="text-[10px] font-semibold text-[#C86A43] uppercase tracking-widest mb-2">Keep publishing</p>
+            <p className="text-[10px] font-semibold text-[#B5552E] uppercase tracking-widest mb-2">Keep publishing</p>
             <h2 className="font-heading text-2xl font-bold text-[#2D2A26] mb-2 leading-tight">
               You've used your {state.selfLimit} free publications
             </h2>
@@ -116,7 +116,7 @@ export function PublishLimitModal({
                 href={isLive(pack365.paymentLink) ? pay(pack365.paymentLink) : `mailto:${SUPPORT}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-xl border-2 border-[#C86A43] px-5 py-4 hover:bg-[#FDF6F3] transition-colors"
+                className="block rounded-xl border-2 border-[#B5552E] px-5 py-4 hover:bg-[#FDF6F3] transition-colors"
               >
                 <span className="inline-block text-[10px] font-bold uppercase tracking-wide text-[#2D2A26] bg-[#D6A94D] rounded px-1.5 py-0.5 mb-1">Best value</span>
                 <p className="text-sm font-bold text-[#2D2A26]">A year of publishing — 365 publications</p>
@@ -126,7 +126,7 @@ export function PublishLimitModal({
                 href={isLive(pack100.paymentLink) ? pay(pack100.paymentLink) : `mailto:${SUPPORT}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-xl border border-[#E8E4DD] px-5 py-4 hover:border-[#C86A43]/40 transition-colors"
+                className="block rounded-xl border border-[#E8E4DD] px-5 py-4 hover:border-[#B5552E]/40 transition-colors"
               >
                 <p className="text-sm font-bold text-[#2D2A26]">100 publications</p>
                 <p className="text-sm text-[#6B7280]">{pack100.priceLabel}</p>

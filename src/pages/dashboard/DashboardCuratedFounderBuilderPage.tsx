@@ -62,7 +62,7 @@ function Field({
   return (
     <div>
       <label className="block text-xs font-semibold text-[#2D2A26] mb-1">
-        {label}{required && <span className="text-[#C86A43] ml-0.5">*</span>}
+        {label}{required && <span className="text-[#B5552E] ml-0.5">*</span>}
       </label>
       {children}
       {hint && !error && <p className="text-[10px] text-[#9CA3AF] mt-1">{hint}</p>}
@@ -72,7 +72,7 @@ function Field({
 }
 
 const INPUT_CLS =
-  'w-full px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#C86A43] bg-white placeholder:text-[#9CA3AF]'
+  'w-full px-3 py-2.5 rounded-xl border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white placeholder:text-[#9CA3AF]'
 
 const INPUT_ERROR_CLS =
   'w-full px-3 py-2.5 rounded-xl border border-red-300 text-sm text-[#2D2A26] focus:outline-none focus:border-red-500 bg-white placeholder:text-[#9CA3AF]'
@@ -430,7 +430,7 @@ export function DashboardCuratedFounderBuilderPage() {
       <div className="flex items-center gap-3 mb-6">
         <Link
           to="/dashboard/curated-profiles"
-          className="text-[#9CA3AF] hover:text-[#C86A43] transition-colors"
+          className="text-[#9CA3AF] hover:text-[#B5552E] transition-colors"
           aria-label="Back to Curated Profiles"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -450,7 +450,7 @@ export function DashboardCuratedFounderBuilderPage() {
             <div key={label} className="flex items-center">
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 i === step
-                  ? 'bg-[#C86A43] text-white'
+                  ? 'bg-[#B5552E] text-white'
                   : i < step
                     ? 'bg-[#5E6B4A]/15 text-[#5E6B4A]'
                     : 'bg-[#F3EDE6] text-[#9CA3AF]'
@@ -558,7 +558,7 @@ export function DashboardCuratedFounderBuilderPage() {
                   className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
                     selectedTopicIds.includes(t.id)
                       ? 'bg-[#5E6B4A] border-[#5E6B4A] text-white'
-                      : 'bg-white border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43] hover:text-[#C86A43]'
+                      : 'bg-white border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E] hover:text-[#B5552E]'
                   }`}
                 >
                   {t.name}
@@ -640,8 +640,8 @@ export function DashboardCuratedFounderBuilderPage() {
                 key={mode}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors ${
                   bizMode === mode
-                    ? 'border-[#C86A43] bg-[#C86A43]/5'
-                    : 'border-[#E8E4DD] bg-white hover:border-[#C86A43]/40'
+                    ? 'border-[#B5552E] bg-[#B5552E]/5'
+                    : 'border-[#E8E4DD] bg-white hover:border-[#B5552E]/40'
                 }`}
               >
                 <input
@@ -650,7 +650,7 @@ export function DashboardCuratedFounderBuilderPage() {
                   value={mode}
                   checked={bizMode === mode}
                   onChange={() => setBizMode(mode)}
-                  className="accent-[#C86A43]"
+                  className="accent-[#B5552E]"
                 />
                 <span className="text-sm font-medium text-[#2D2A26]">
                   {mode === 'none' && 'Skip — no business linked yet'}
@@ -814,7 +814,7 @@ export function DashboardCuratedFounderBuilderPage() {
             <button
               type="button"
               onClick={addLink}
-              className="w-full py-3 border-2 border-dashed border-[#E8E4DD] rounded-xl text-sm font-medium text-[#9CA3AF] hover:border-[#C86A43] hover:text-[#C86A43] transition-colors"
+              className="w-full py-3 border-2 border-dashed border-[#E8E4DD] rounded-xl text-sm font-medium text-[#9CA3AF] hover:border-[#B5552E] hover:text-[#B5552E] transition-colors"
             >
               + Add another link
             </button>
@@ -872,7 +872,7 @@ export function DashboardCuratedFounderBuilderPage() {
                   className={`flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
                     copied === 'profile'
                       ? 'bg-[#5E6B4A] text-white'
-                      : 'bg-[#F3EDE6] text-[#C86A43] hover:bg-[#C86A43] hover:text-white'
+                      : 'bg-[#F3EDE6] text-[#B5552E] hover:bg-[#B5552E] hover:text-white'
                   }`}
                 >
                   {copied === 'profile' ? '✓ Copied' : 'Copy'}
@@ -881,7 +881,7 @@ export function DashboardCuratedFounderBuilderPage() {
                   href={profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-shrink-0 text-xs text-[#9CA3AF] hover:text-[#C86A43] transition-colors"
+                  className="flex-shrink-0 text-xs text-[#9CA3AF] hover:text-[#B5552E] transition-colors"
                 >
                   Open ↗
                 </a>
@@ -900,7 +900,7 @@ export function DashboardCuratedFounderBuilderPage() {
                   className={`flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
                     copied === 'claim'
                       ? 'bg-[#5E6B4A] text-white'
-                      : 'bg-[#F3EDE6] text-[#C86A43] hover:bg-[#C86A43] hover:text-white'
+                      : 'bg-[#F3EDE6] text-[#B5552E] hover:bg-[#B5552E] hover:text-white'
                   }`}
                 >
                   {copied === 'claim' ? '✓ Copied' : 'Copy'}
@@ -917,7 +917,7 @@ export function DashboardCuratedFounderBuilderPage() {
                   className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
                     copied === 'outreach'
                       ? 'bg-[#5E6B4A] text-white'
-                      : 'bg-[#F3EDE6] text-[#C86A43] hover:bg-[#C86A43] hover:text-white'
+                      : 'bg-[#F3EDE6] text-[#B5552E] hover:bg-[#B5552E] hover:text-white'
                   }`}
                 >
                   {copied === 'outreach' ? '✓ Copied' : 'Copy message'}
@@ -945,7 +945,7 @@ export function DashboardCuratedFounderBuilderPage() {
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
             >
               View public profile ↗
             </a>
@@ -962,7 +962,7 @@ export function DashboardCuratedFounderBuilderPage() {
                 setResult(null); setErrors({})
                 setStep(0)
               }}
-              className="px-5 py-2.5 bg-[#F3EDE6] text-[#C86A43] text-sm font-semibold rounded-xl hover:bg-[#C86A43] hover:text-white transition-colors"
+              className="px-5 py-2.5 bg-[#F3EDE6] text-[#B5552E] text-sm font-semibold rounded-xl hover:bg-[#B5552E] hover:text-white transition-colors"
             >
               Add another founder
             </button>
@@ -993,7 +993,7 @@ export function DashboardCuratedFounderBuilderPage() {
               type="button"
               onClick={() => void handleNext()}
               disabled={saving}
-              className="px-6 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
             >
               {saving ? 'Saving…' : step === 2 ? 'Save & Publish ✓' : 'Next →'}
             </button>

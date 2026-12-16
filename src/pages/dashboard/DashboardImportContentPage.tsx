@@ -137,7 +137,7 @@ function PodcastFeedConnectForm({ founderId, isHighVolume, onConnected }: { foun
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs font-semibold text-[#C86A43] hover:underline mt-3"
+        className="text-xs font-semibold text-[#B5552E] hover:underline mt-3"
       >
         Have a full back-catalogue? Connect your podcast's RSS feed →
       </button>
@@ -156,12 +156,12 @@ function PodcastFeedConnectForm({ founderId, isHighVolume, onConnected }: { foun
           value={value}
           onChange={e => setValue(e.target.value)}
           placeholder="Paste your podcast's RSS feed URL"
-          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
         />
         <button
           onClick={() => void handleConnect()}
           disabled={busy}
-          className="px-4 py-2.5 rounded-lg bg-[#C86A43] text-white text-sm font-semibold hover:bg-[#b05a35] disabled:opacity-50 transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] disabled:opacity-50 transition-colors shrink-0"
         >
           {busy ? 'Connecting…' : 'Connect feed'}
         </button>
@@ -244,11 +244,11 @@ function PodcastConnectPanel({ founderId, isHighVolume, sources, onConnected }: 
               value={value}
               onChange={e => setValue(e.target.value)}
               placeholder="Paste the direct episode URL"
-              className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+              className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
             />
             <button
               onClick={() => void handleImportEpisode()}
-              className="px-4 py-2.5 rounded-lg bg-[#C86A43] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
+              className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
             >
               {busy ? 'Writing…' : 'Write this up'}
             </button>
@@ -333,9 +333,9 @@ function EpisodeEmbedPanel({ founderId, onImported }: { founderId: string; onImp
         <div className="flex flex-col sm:flex-row gap-2">
           <input type="url" value={url} onChange={e => setUrl(e.target.value)}
             placeholder="https://open.spotify.com/episode/... or https://podcasts.apple.com/.../id...?i=..."
-            className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors" />
+            className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors" />
           <button onClick={() => void handleResolve()}
-            className="px-4 py-2.5 rounded-lg bg-[#C86A43] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0">
+            className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0">
             Add episode
           </button>
         </div>
@@ -352,10 +352,10 @@ function EpisodeEmbedPanel({ founderId, onImported }: { founderId: string; onImp
           </div>
           <label className="text-[10px] text-[#9CA3AF] uppercase tracking-wide block mb-1">Title</label>
           <input type="text" value={editableTitle} onChange={e => setEditableTitle(e.target.value)}
-            className="w-full mb-3 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43]" />
+            className="w-full mb-3 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]" />
           <div className="flex items-center gap-3">
             <button onClick={() => void handleSave()}
-              className="px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
               Save to Import Content
             </button>
             <button onClick={reset} className="text-xs text-[#9CA3AF] hover:text-[#6B7280] transition-colors">
@@ -368,7 +368,7 @@ function EpisodeEmbedPanel({ founderId, onImported }: { founderId: string; onImp
       {saved && (
         <div className="flex items-center justify-between">
           <p className="text-xs text-[#5E6B4A] font-medium">Added to Imported Content — private until you review and publish.</p>
-          <button onClick={reset} className="text-xs font-semibold text-[#C86A43] hover:underline shrink-0">
+          <button onClick={reset} className="text-xs font-semibold text-[#B5552E] hover:underline shrink-0">
             Add another episode
           </button>
         </div>
@@ -388,7 +388,7 @@ function ConnectedSourcesSection({ sources, isHighVolume, onChanged }: { sources
       <button
         type="button"
         onClick={() => setExpanded(e => !e)}
-        className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#C86A43] transition-colors"
+        className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#B5552E] transition-colors"
       >
         {sources.length} connected source{sources.length === 1 ? '' : 's'}
         <svg className={`w-3 h-3 transition-transform ${expanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -500,11 +500,11 @@ function YouTubeConnectForm({ founderId, isHighVolume, sources, onConnected }: {
           value={value}
           onChange={e => setValue(e.target.value)}
           placeholder={mode === 'channel' ? SOURCE_TYPE_HINTS.youtube : 'Paste the direct episode URL'}
-          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
         />
         <button
           onClick={() => void (mode === 'channel' ? handleConnect() : handleImportEpisode())}
-          className="px-4 py-2.5 rounded-lg bg-[#C86A43] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
         >
           {busy ? (mode === 'channel' ? 'Connecting…' : 'Writing…') : (mode === 'channel' ? 'Connect channel' : 'Write this up')}
         </button>
@@ -652,11 +652,11 @@ function WebsiteConnectForm({ founderId, isHighVolume, onConnected }: { founderI
           value={value}
           onChange={e => setValue(e.target.value)}
           placeholder={mode === 'mention' ? 'Paste the direct article URL' : 'Paste your website URL'}
-          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C86A43]/30 focus:border-[#C86A43] transition-colors"
+          className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
         />
         <button
           onClick={() => void (mode === 'mention' ? handleImportMention() : handleConnectBlog())}
-          className="px-4 py-2.5 rounded-lg bg-[#C86A43] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
         >
           {busy ? (mode === 'mention' ? 'Writing…' : 'Connecting…') : (mode === 'mention' ? 'Write this up' : 'Connect website')}
         </button>
@@ -776,7 +776,7 @@ function ConnectedSourceRow({ source, isHighVolume, onChanged }: { source: Conne
       <button
         onClick={() => void handleScan()}
         disabled={busy}
-        className="text-xs font-semibold text-[#C86A43] hover:underline disabled:opacity-50 shrink-0"
+        className="text-xs font-semibold text-[#B5552E] hover:underline disabled:opacity-50 shrink-0"
       >
         {busy ? 'Scanning…' : 'Scan now'}
       </button>
@@ -829,7 +829,7 @@ function EmbedPreview({ content }: { content: ImportedContent }) {
       <PlatformBadge platform={content.sourcePlatform} />
       <span className="text-xs text-[#6B7280] truncate flex-1">{content.originalUrl}</span>
       <a href={normalizeUrl(content.originalUrl)} target="_blank" rel="noopener noreferrer"
-         className="text-xs text-[#C86A43] hover:underline shrink-0">
+         className="text-xs text-[#B5552E] hover:underline shrink-0">
         View ↗
       </a>
     </div>
@@ -939,7 +939,7 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
                 className={`text-[10px] px-2.5 py-1 rounded-full border transition-colors ${
                   isAdded
                     ? 'border-[#5E6B4A]/40 bg-[#5E6B4A]/10 text-[#5E6B4A] cursor-default'
-                    : 'border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43] hover:text-[#C86A43]'
+                    : 'border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E] hover:text-[#B5552E]'
                 }`}>
                 {isAdded ? '✓ ' : '+ '}{item}
               </button>
@@ -964,7 +964,7 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
                 className={`text-[10px] px-2.5 py-1 rounded-full border transition-colors ${
                   isAdded
                     ? 'border-[#5E6B4A]/40 bg-[#5E6B4A]/10 text-[#5E6B4A] hover:border-red-300 hover:text-red-500'
-                    : 'border-[#E8E4DD] text-[#6B7280] hover:border-[#C86A43] hover:text-[#C86A43]'
+                    : 'border-[#E8E4DD] text-[#6B7280] hover:border-[#B5552E] hover:text-[#B5552E]'
                 }`}>
                 {isAdded ? '✓ ' : '+ '}{item}
               </button>
@@ -992,7 +992,7 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
           type="button"
           onClick={handleAnalyse}
           disabled={analysing}
-          className="px-3 py-1.5 text-[10px] font-semibold border border-[#E8E4DD] text-[#6B7280] rounded-lg hover:border-[#C86A43] hover:text-[#C86A43] transition-colors disabled:opacity-50"
+          className="px-3 py-1.5 text-[10px] font-semibold border border-[#E8E4DD] text-[#6B7280] rounded-lg hover:border-[#B5552E] hover:text-[#B5552E] transition-colors disabled:opacity-50"
         >
           {analysing ? 'Analysing…' : intel ? 'Re-analyse' : 'Analyse Content'}
         </button>
@@ -1004,7 +1004,7 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
               couldn't confidently classify the content */}
           {(intel.intent || intel.contentStage || intel.emotionalTone) && (
             <div className="flex flex-wrap gap-2 mb-3">
-              {intel.intent && <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#C86A43]/15 text-[#C86A43]">{intel.intent}</span>}
+              {intel.intent && <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#B5552E]/15 text-[#B5552E]">{intel.intent}</span>}
               {intel.contentStage && <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#2D2A26]/10 text-[#2D2A26]">{intel.contentStage}</span>}
               {intel.emotionalTone && <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#D6A94D]/20 text-amber-700">{intel.emotionalTone}</span>}
             </div>
@@ -1053,7 +1053,7 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
 
           {shapingQa && (
             <p className="text-[10px] text-[#9CA3AF] mb-3 flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-full border-2 border-[#E8E4DD] border-t-[#C86A43] animate-spin shrink-0" aria-hidden="true" />
+              <span className="w-3 h-3 rounded-full border-2 border-[#E8E4DD] border-t-[#B5552E] animate-spin shrink-0" aria-hidden="true" />
               Working out what your audience would actually ask…
             </p>
           )}
@@ -1098,7 +1098,7 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
                               value={answerDrafts[pair.question] ?? pair.answer}
                               onChange={e => setAnswerDrafts(prev => ({ ...prev, [pair.question]: e.target.value }))}
                               placeholder="Write the answer…"
-                              className="flex-1 px-2 py-1.5 text-[11px] border border-[#E8E4DD] rounded-md resize-none focus:outline-none focus:border-[#C86A43]" />
+                              className="flex-1 px-2 py-1.5 text-[11px] border border-[#E8E4DD] rounded-md resize-none focus:outline-none focus:border-[#B5552E]" />
                             <DictationMicButton
                               size="sm"
                               value={answerDrafts[pair.question] ?? pair.answer}
@@ -1124,11 +1124,11 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
                 <p className="text-[10px] text-[#9CA3AF] uppercase tracking-wide mb-1.5">Add your own</p>
                 <input type="text" value={customQuestion} onChange={e => setCustomQuestion(e.target.value)}
                   placeholder="A question you want to answer…"
-                  className="w-full mb-1.5 px-2 py-1.5 text-[11px] border border-[#E8E4DD] rounded-md focus:outline-none focus:border-[#C86A43]" />
+                  className="w-full mb-1.5 px-2 py-1.5 text-[11px] border border-[#E8E4DD] rounded-md focus:outline-none focus:border-[#B5552E]" />
                 <div className="flex items-start gap-1.5 mb-1.5">
                   <textarea rows={2} value={customAnswer} onChange={e => setCustomAnswer(e.target.value)}
                     placeholder="Your answer…"
-                    className="flex-1 px-2 py-1.5 text-[11px] border border-[#E8E4DD] rounded-md resize-none focus:outline-none focus:border-[#C86A43]" />
+                    className="flex-1 px-2 py-1.5 text-[11px] border border-[#E8E4DD] rounded-md resize-none focus:outline-none focus:border-[#B5552E]" />
                   <DictationMicButton size="sm" value={customAnswer} onChange={setCustomAnswer} />
                 </div>
                 <button type="button"
@@ -1581,7 +1581,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
     void updateFounder({ ...founder, faqs: [...(founder.faqs ?? []), faq] })
   }
 
-  const INPUT = 'w-full px-3 py-2 text-sm border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#C86A43]'
+  const INPUT = 'w-full px-3 py-2 text-sm border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#B5552E]'
   const TEXTAREA = `${INPUT} resize-none`
   const SELECT = `${INPUT} bg-white`
 
@@ -1597,12 +1597,12 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
           href={draft.relatedStoryId ? `/stories/${getStory(draft.relatedStoryId)?.slug ?? ''}` : `/dashboard/preview/${draft.id}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-auto shrink-0 text-xs font-semibold text-[#C86A43] hover:underline"
+          className="ml-auto shrink-0 text-xs font-semibold text-[#B5552E] hover:underline"
         >
           {draft.relatedStoryId ? 'View published story →' : 'Preview →'}
         </a>
         <button onClick={onSave} disabled={saving}
-          className="shrink-0 px-4 py-2 bg-[#C86A43] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-wait transition-colors">
+          className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-wait transition-colors">
           {saving ? 'Saving…' : 'Save Changes'}
         </button>
         {savedFlash && <span className="shrink-0 text-xs font-semibold text-[#5E6B4A]">Saved ✓</span>}
@@ -1673,7 +1673,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
               type="button"
               onClick={() => void handleRewriteBlog()}
               disabled={rewriting}
-              className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#C86A43] hover:bg-[#C86A43]/10 disabled:opacity-50 transition-colors"
+              className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#FBF1EB] text-[#B5552E] hover:bg-[#B5552E]/10 disabled:opacity-50 transition-colors"
             >
               {rewriting ? 'Rewriting…' : '✨ Rewrite with CULO — Voice Brief'}
             </button>
@@ -1735,7 +1735,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
         {listening && <span className="text-xs text-red-500 font-medium">Listening…</span>}
         {(draft.description ?? '').trim().length > 0 && (
           <button type="button" onClick={() => setShapeTrigger(t => t + 1)}
-            className="px-4 py-2 text-sm font-semibold text-white bg-[#C86A43] rounded-lg hover:bg-[#b05a35] transition-colors">
+            className="px-4 py-2 text-sm font-semibold text-white bg-[#B5552E] rounded-lg hover:bg-[#b05a35] transition-colors">
             Shape these as Q&A to boost your online presence
           </button>
         )}
@@ -1797,7 +1797,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
               <div key={i} className="flex items-center gap-2 bg-[#F8F5F0] rounded-lg border border-[#E8E4DD] p-2 min-w-0">
                 <img src={url} alt="" className="w-9 h-9 rounded object-cover shrink-0 bg-[#F3EDE6]" />
                 <a href={url} target="_blank" rel="noopener noreferrer" title={url}
-                  className="text-xs text-[#9CA3AF] hover:text-[#C86A43] hover:underline truncate min-w-0 flex-1">{url}</a>
+                  className="text-xs text-[#9CA3AF] hover:text-[#B5552E] hover:underline truncate min-w-0 flex-1">{url}</a>
                 <button
                   onClick={() => field('imageUrls', (draft.imageUrls ?? []).filter((_, j) => j !== i))}
                   className="shrink-0 text-xs text-[#9CA3AF] hover:text-red-500 px-1">✕</button>
@@ -1842,7 +1842,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
         <div className="mt-3 flex flex-col gap-2">
           <button
             onClick={() => field('additionalVideoUrls', [...(draft.additionalVideoUrls ?? []), ''])}
-            className="text-xs text-[#C86A43] hover:underline text-left w-fit">
+            className="text-xs text-[#B5552E] hover:underline text-left w-fit">
             + Add another reel/video (by URL)
           </button>
           {/* One dropzone for both — a mixed batch (a carousel plus a video
@@ -1923,7 +1923,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
         {/* Save / Cancel */}
         <div className="flex items-center gap-3">
           <button onClick={onSave} disabled={saving}
-            className="px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-wait transition-colors">
+            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-wait transition-colors">
             {saving ? 'Saving…' : 'Save Changes'}
           </button>
           <button onClick={onCancel}
@@ -2033,7 +2033,7 @@ export function SavedRow({
         type="checkbox"
         checked={checked}
         onChange={onToggleCheck}
-        className="shrink-0 w-4 h-4 accent-[#C86A43]"
+        className="shrink-0 w-4 h-4 accent-[#B5552E]"
         aria-label={`Select "${item.title}"`}
       />
       {/* Real external source wins when there is one. Once a real Story
@@ -2068,7 +2068,7 @@ export function SavedRow({
               <div className="flex items-center gap-2 flex-wrap">
                 <PlatformBadge platform={item.sourcePlatform} />
                 <a href={viewHref} {...linkProps}
-                  className="text-base font-semibold text-[#2D2A26] truncate hover:text-[#C86A43] transition-colors">
+                  className="text-base font-semibold text-[#2D2A26] truncate hover:text-[#B5552E] transition-colors">
                   {item.title}{item.flaggedForReview && (
                     <span className="text-amber-600" title={item.flagReason ?? 'Flagged for review — excluded from bulk actions'}>*</span>
                   )}
@@ -2112,13 +2112,13 @@ export function SavedRow({
         {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       {thinBlocked && (
-        <div className="bg-[#FBF1EB] border border-[#C86A43]/30 rounded-lg px-3 py-2 text-xs text-[#2D2A26] flex items-center gap-2 shrink-0">
+        <div className="bg-[#FBF1EB] border border-[#B5552E]/30 rounded-lg px-3 py-2 text-xs text-[#2D2A26] flex items-center gap-2 shrink-0">
           <span>This is still too thin to publish as a real article.</span>
-          <button onClick={() => { setThinBlocked(false); onAdvancedEdit() }} className="font-semibold text-[#C86A43] hover:underline">
+          <button onClick={() => { setThinBlocked(false); onAdvancedEdit() }} className="font-semibold text-[#B5552E] hover:underline">
             Write more
           </button>
           <span className="text-[#9CA3AF]">or</span>
-          <Link to="/dashboard/archive-found" className="font-semibold text-[#C86A43] hover:underline">
+          <Link to="/dashboard/archive-found" className="font-semibold text-[#B5552E] hover:underline">
             Unlock — Rewrite with CULO →
           </Link>
           <button onClick={() => setThinBlocked(false)} className="text-[#9CA3AF] hover:text-[#6B7280]" aria-label="Dismiss">✕</button>
@@ -2138,7 +2138,7 @@ export function SavedRow({
           )
         )}
         <button onClick={onAdvancedEdit}
-          className="text-sm font-medium text-[#6B7280] bg-[#F3EDE6] px-4 py-2.5 rounded-lg hover:text-[#C86A43] hover:bg-[#FBF1EB] transition-colors">
+          className="text-sm font-medium text-[#6B7280] bg-[#F3EDE6] px-4 py-2.5 rounded-lg hover:text-[#B5552E] hover:bg-[#FBF1EB] transition-colors">
           Edit your story
         </button>
         {confirmDelete ? (
@@ -2330,8 +2330,8 @@ export function DashboardImportContentPage() {
           submit?" for up to a minute. Clears itself the moment
           onboardingStatus moves on, via the same poll. */}
       {founder?.onboardingStatus === 'researching' && (
-        <div className="flex items-center gap-3 bg-[#FBF1EB] border border-[#C86A43]/30 rounded-xl px-5 py-4 mb-8">
-          <svg className="w-5 h-5 text-[#C86A43] animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+        <div className="flex items-center gap-3 bg-[#FBF1EB] border border-[#B5552E]/30 rounded-xl px-5 py-4 mb-8">
+          <svg className="w-5 h-5 text-[#B5552E] animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
           </svg>
@@ -2368,7 +2368,7 @@ export function DashboardImportContentPage() {
                 <p className="text-xs text-[#9CA3AF]">Sources connected</p>
                 <p className="text-2xl font-bold text-[#2D2A26]">{sources.length}</p>
               </div>
-              <div className="w-10 h-10 rounded-full bg-[#FBF1EB] text-[#C86A43] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#FBF1EB] text-[#B5552E] flex items-center justify-center shrink-0">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.9A5.5 5.5 0 0117.9 8.5 4.5 4.5 0 0117 16H7z" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 12v6m0-6l-2.5 2.5M12 12l2.5 2.5" /></svg>
               </div>
             </div>
@@ -2417,7 +2417,7 @@ export function DashboardImportContentPage() {
                 ? '/dashboard/archive-found'
                 : '/dashboard/profile?tab=content&contentSubTab=ready'
             })()}
-            className="shrink-0 px-4 py-2 bg-[#C86A43] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
           >
             Go to Content →
           </Link>
@@ -2524,7 +2524,7 @@ export function DashboardImportContentPage() {
               straight to Ready to Publish — what's actually actionable —
               not the raw list itself. */}
           <div className="mt-6 pt-6 pb-6 border-t border-[#E8E4DD]">
-            <Link to="/dashboard/profile?tab=content&contentSubTab=ready" className="hidden md:inline text-2xl font-bold text-[#C86A43] hover:underline">
+            <Link to="/dashboard/profile?tab=content&contentSubTab=ready" className="hidden md:inline text-2xl font-bold text-[#B5552E] hover:underline">
               View everything you've imported so far
             </Link>
             {/* That Content tab (ready to publish / needs more value /
@@ -2549,7 +2549,7 @@ export function DashboardImportContentPage() {
             </Link>
             <Link
               to="/dashboard/creatives"
-              className="flex justify-center sm:inline-flex text-base font-semibold px-6 py-5 rounded-xl bg-[#C86A43] text-white hover:bg-[#b05a35] transition-colors w-full sm:w-auto"
+              className="flex justify-center sm:inline-flex text-base font-semibold px-6 py-5 rounded-xl bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors w-full sm:w-auto"
             >
               Edit your raw footage with Culo Creatives
             </Link>

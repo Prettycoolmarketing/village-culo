@@ -29,7 +29,7 @@ export function PublicationMeter({
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
-        out ? 'bg-[#FBF1EB] text-[#B85C3A]' : 'bg-[#F8F5F0] text-[#C86A43]'
+        out ? 'bg-[#FBF1EB] text-[#B85C3A]' : 'bg-[#F8F5F0] text-[#B5552E]'
       } ${className}`}
       style={{ fontFamily: "'DM Sans', sans-serif" }}
     >

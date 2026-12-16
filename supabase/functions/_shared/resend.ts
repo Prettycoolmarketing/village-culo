@@ -76,5 +76,5 @@ export function emailLayout(preheader: string, bodyHtml: string, unsubscribeUrl?
 }
 
 export function emailButton(label: string, url: string): string {
-  return `<a href="${url}" style="display:inline-block;margin-top:16px;padding:12px 22px;background:#C86A43;color:#FFFFFF;text-decoration:none;border-radius:10px;font-weight:bold;font-family:Arial,sans-serif;font-size:14px;">${label}</a>`
+  return `<a href="${url}" style="display:inline-block;margin-top:16px;padding:12px 22px;background:#B5552E;color:#FFFFFF;text-decoration:none;border-radius:10px;font-weight:bold;font-family:Arial,sans-serif;font-size:14px;">${label}</a>`
 }

@@ -15,7 +15,7 @@ export function AccessDeniedPage() {
         </p>
         <Link
           to="/dashboard/home"
-          className="inline-flex items-center px-5 py-2.5 bg-[#C86A43] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="inline-flex items-center px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
         >
           Back to my dashboard
         </Link>

@@ -40,7 +40,7 @@ export function RelationshipsPanel({ groups, className = '' }: RelationshipsPane
                 href={item.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 px-3 py-2.5 bg-white rounded-lg border border-[#E8E4DD] hover:border-[#C86A43]/40 transition-all group"
+                className="flex items-center gap-3 px-3 py-2.5 bg-white rounded-lg border border-[#E8E4DD] hover:border-[#B5552E]/40 transition-all group"
               >
                 {item.image && (
                   <img
@@ -50,7 +50,7 @@ export function RelationshipsPanel({ groups, className = '' }: RelationshipsPane
                   />
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-[#2D2A26] group-hover:text-[#C86A43] transition-colors truncate">
+                  <p className="text-sm font-medium text-[#2D2A26] group-hover:text-[#B5552E] transition-colors truncate">
                     {item.label}
                   </p>
                   {item.sublabel && (
