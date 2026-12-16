@@ -212,7 +212,7 @@ export function LibraryDetailPage() {
                   </div>
 
                   {item.deliveryMethod && (
-                    <p className="font-body text-xs text-white/40 mt-3 text-center">
+                    <p className="font-body text-xs text-white/60 mt-3 text-center">
                       {item.deliveryMethod === 'digital' ? '📥 Digital delivery' : ''}
                       {item.deliveryMethod === 'physical' ? '📦 Physical delivery' : ''}
                       {item.deliveryMethod === 'digital-and-physical' ? '📥📦 Digital + Physical' : ''}

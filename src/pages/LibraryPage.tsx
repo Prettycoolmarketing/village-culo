@@ -92,7 +92,7 @@ export function LibraryPage() {
               ].map(stat => (
                 <div key={stat.label} className="flex flex-col">
                   <span className="font-heading text-3xl font-bold text-white">{stat.count}</span>
-                  <span className="font-body text-xs text-white/40 uppercase tracking-wide">{stat.label}</span>
+                  <span className="font-body text-xs text-white/60 uppercase tracking-wide">{stat.label}</span>
                 </div>
               ))}
             </div>

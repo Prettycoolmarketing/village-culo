@@ -322,12 +322,12 @@ export function JoinVillagePage() {
                 </button>
               </form>
               {error && <p className="font-body text-sm text-red-400 text-center lg:text-left mt-3">{error}</p>}
-              <p className="font-body text-xs text-white/40 mt-4">
+              <p className="font-body text-xs text-white/60 mt-4">
                 The Culo Village is free, forever · No spam emails
               </p>
               {!isCanva && (
                 <div className="mt-5 inline-block text-left bg-white/5 border border-white/10 rounded-xl px-4 py-3 max-w-xl">
-                  <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-1">Bonus</p>
+                  <p className="font-body text-xs font-semibold text-primaryOnDark uppercase tracking-widest mb-1">Bonus</p>
                   <p className="font-body text-sm text-white/80 leading-relaxed">
                     Join now and you'll be first in line to try Culo Creatives in Canva once it launches —{' '}
                     <Link to="/join?source=canva" className="font-semibold text-white hover:text-primary transition-colors underline underline-offset-4 decoration-white/30 hover:decoration-primary">

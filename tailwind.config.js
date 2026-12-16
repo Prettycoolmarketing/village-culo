@@ -23,6 +23,12 @@ export default {
         // #6B6660 clears all the real backgrounds it sits on (5.68 white,
         // 4.89 cream, 5.23 #F8F5F0) in the same warm-gray hue.
         muted:      '#6B6660',
+        // Lightened variant of `primary` for use as text on dark backgrounds
+        // (e.g. the charcoal footer) — the base #B5552E only clears WCAG AA
+        // against light backgrounds (4.88:1 on white); against #2D2A26
+        // charcoal it drops to 2.92:1. #E0966C clears both normal (5.95:1)
+        // and large text on charcoal.
+        primaryOnDark: '#E0966C',
         border:     '#E8E2D9',
         stories:     '#C86A43',
         ideas:       '#5E6B4A',

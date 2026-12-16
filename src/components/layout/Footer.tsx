@@ -76,7 +76,7 @@ export function Footer() {
           {/* Brand column */}
           <div className="md:col-span-1">
             <Link to="/" aria-label="CULO Village — Home">
-              <span className="font-heading text-3xl font-bold text-primary">CULO</span>
+              <span className="font-heading text-3xl font-bold text-primaryOnDark">CULO</span>
               <span className="block font-body text-sm text-white/50 mt-1">Village</span>
             </Link>
             <Link to="/culocreatives" target="_blank" rel="noopener noreferrer" className="mt-4 block text-sm text-white/60 leading-relaxed hover:text-white transition-colors">
@@ -131,7 +131,7 @@ export function Footer() {
                   </li>
                 ))}
                 <li>
-                  <Link to="/speaker" className="text-sm text-primary font-semibold hover:underline">
+                  <Link to="/speaker" className="text-sm text-primaryOnDark font-semibold hover:underline">
                     Speaker &amp; Press →
                   </Link>
                 </li>
@@ -165,7 +165,7 @@ export function Footer() {
             <span className="text-white/30">✕</span>{' '}
             <Link to="/culocreatives" className="text-white/70 hover:text-white transition-colors">Culo Creatives in Canva</Link>
           </p>
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/60">
             © {new Date().getFullYear()} · <Link to="/terms" className="hover:text-white/70 transition-colors">Terms</Link>{' '}
             · <Link to="/privacy" className="hover:text-white/70 transition-colors">Privacy</Link>{' '}
             · <a href="https://www.prettycoolmarketing.com" target="_blank" rel="noopener noreferrer" className="hover:text-white/70 transition-colors">Pretty Cool Marketing</a>{' '}
