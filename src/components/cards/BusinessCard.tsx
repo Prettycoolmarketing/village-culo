@@ -96,7 +96,7 @@ export function BusinessCard({ business, founder, variant = 'default', className
           {/* Topics */}
           <div className="flex flex-wrap gap-1.5 mb-4" role="list" aria-label="Topics">
             {business.topics.slice(0, 3).map(t => (
-              <Badge key={t.id} label={t.name} variant="mercato" />
+              <Badge key={t.id} label={t.name} variant="mercato" role="listitem" />
             ))}
           </div>
 
@@ -195,7 +195,7 @@ export function BusinessCard({ business, founder, variant = 'default', className
 
         <div className="flex flex-wrap gap-1.5 mb-4" role="list" aria-label="Topics">
           {business.topics.slice(0, 3).map(t => (
-            <Badge key={t.id} label={t.name} variant="mercato" />
+            <Badge key={t.id} label={t.name} variant="mercato" role="listitem" />
           ))}
         </div>
 

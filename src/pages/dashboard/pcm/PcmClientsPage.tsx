@@ -138,7 +138,7 @@ export function PcmClientsPage() {
                 </span>
                 <span className={`text-xs font-medium px-2.5 py-1 rounded-full shrink-0 ${
                   stage.id === 'live' ? 'bg-[#E7F0E5] text-[#5E6B4A]'
-                  : stage.id === 'new' ? 'bg-[#F3EDE6] text-[#7A7570]'
+                  : stage.id === 'new' ? 'bg-[#F3EDE6] text-[#6B6660]'
                   : 'bg-[#FBF1EB] text-[#B5552E]'
                 }`}>
                   {stage.label}

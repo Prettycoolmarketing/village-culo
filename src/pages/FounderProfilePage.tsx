@@ -591,7 +591,7 @@ export function FounderProfilePage() {
             {founder.topics.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-2" role="list" aria-label="Topics">
                 {founder.topics.map(topic => (
-                  <Badge key={topic.id} label={topic.name} variant="secondary" />
+                  <Badge key={topic.id} label={topic.name} variant="secondary" role="listitem" />
                 ))}
               </div>
             )}

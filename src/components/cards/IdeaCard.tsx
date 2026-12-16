@@ -58,7 +58,7 @@ export function IdeaCard({ idea, variant = 'default', className = '' }: IdeaCard
 
         <div className="flex flex-wrap gap-1.5 mb-5" role="list" aria-label="Topics">
           {idea.topics.map(t => (
-            <Badge key={t.id} label={t.name} variant="ideas" />
+            <Badge key={t.id} label={t.name} variant="ideas" role="listitem" />
           ))}
         </div>
 
@@ -131,7 +131,7 @@ export function IdeaCard({ idea, variant = 'default', className = '' }: IdeaCard
 
       <div className="flex flex-wrap gap-1.5 mb-4" role="list" aria-label="Topics">
         {idea.topics.slice(0, 3).map(t => (
-          <Badge key={t.id} label={t.name} variant="ideas" />
+          <Badge key={t.id} label={t.name} variant="ideas" role="listitem" />
         ))}
       </div>
 

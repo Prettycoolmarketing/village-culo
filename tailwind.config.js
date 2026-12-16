@@ -17,7 +17,12 @@ export default {
         background: '#F3F7FA',
         surface:    '#FFFFFF',
         charcoal:   '#2D2A26',
-        muted:      '#7A7570',
+        // Darkened from #7A7570 — passed on white (4.56:1) but failed WCAG
+        // AA on the app's own cream background (#F3EDE6, 3.92:1), where
+        // text-muted is used constantly for subtitles/descriptions.
+        // #6B6660 clears all the real backgrounds it sits on (5.68 white,
+        // 4.89 cream, 5.23 #F8F5F0) in the same warm-gray hue.
+        muted:      '#6B6660',
         border:     '#E8E2D9',
         stories:     '#C86A43',
         ideas:       '#5E6B4A',

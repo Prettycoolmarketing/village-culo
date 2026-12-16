@@ -221,7 +221,7 @@ export function FounderCard({ founder, business, variant = 'default', className 
         {/* Topic tags */}
         <div className="flex flex-wrap gap-1.5 mb-4" role="list" aria-label="Topics">
           {founder.topics.slice(0, 4).map(topic => (
-            <Badge key={topic.id} label={topic.name} variant="secondary" />
+            <Badge key={topic.id} label={topic.name} variant="secondary" role="listitem" />
           ))}
         </div>
 

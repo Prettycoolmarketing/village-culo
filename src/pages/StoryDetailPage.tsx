@@ -605,7 +605,7 @@ export function StoryDetailPage() {
               {/* Topic badges */}
               <div className="flex flex-wrap gap-2 mb-6" role="list" aria-label="Topics">
                 {story.topics.map(t => (
-                  <Link key={t.id} to={`/topics/${t.slug}`}>
+                  <Link key={t.id} to={`/topics/${t.slug}`} role="listitem">
                     <Badge label={t.name} variant="secondary" />
                   </Link>
                 ))}

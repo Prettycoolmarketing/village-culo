@@ -329,7 +329,7 @@ export function BusinessProfilePage() {
 
             <div className="flex flex-wrap gap-2 mb-6" role="list" aria-label="Topics">
               {business.topics.map(t => (
-                <Badge key={t.id} label={t.name} variant="mercato" />
+                <Badge key={t.id} label={t.name} variant="mercato" role="listitem" />
               ))}
             </div>
 

@@ -5,6 +5,11 @@ interface BadgeProps {
   label: string
   variant?: BadgeVariant
   className?: string
+  // Set to "listitem" when this Badge is a direct child of a role="list"
+  // container (e.g. a "Topics" pill row) — ARIA requires list items to be
+  // explicitly marked, or axe's aria-required-children flags the parent
+  // list as missing them even though the pills are right there visually.
+  role?: string
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
@@ -27,9 +32,10 @@ const variantClasses: Record<BadgeVariant, string> = {
   neutral:     'bg-border text-muted',
 }
 
-export function Badge({ label, variant = 'neutral', className = '' }: BadgeProps) {
+export function Badge({ label, variant = 'neutral', className = '', role }: BadgeProps) {
   return (
     <span
+      role={role}
       className={`
         inline-flex items-center px-2.5 py-0.5 rounded-full
         text-xs font-medium font-body tracking-wide

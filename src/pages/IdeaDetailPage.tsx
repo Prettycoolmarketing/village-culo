@@ -164,7 +164,7 @@ export function IdeaDetailPage() {
             {idea.topics.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-8" role="list" aria-label="Topics">
                 {idea.topics.map(t => (
-                  <Badge key={t.id} label={t.name} variant="secondary" />
+                  <Badge key={t.id} label={t.name} variant="secondary" role="listitem" />
                 ))}
               </div>
             )}
