@@ -143,7 +143,7 @@ export function FeaturedWidget({
                       {featuredFounder.name}
                     </Link>
                   </h3>
-                  <p className="font-body text-xs text-primary font-medium">{featuredFounder.industry.name}</p>
+                  <p className="font-body text-xs text-founders font-medium">{featuredFounder.industry.name}</p>
                   <p className="font-body text-xs text-muted">{featuredFounder.location.name}</p>
                 </div>
               </div>
@@ -234,7 +234,7 @@ export function FeaturedWidget({
               {featuredEvent.title}
             </h3>
             {featuredEvent.date && (
-              <time dateTime={featuredEvent.date} className="font-body text-sm text-primary font-medium block mb-2">
+              <time dateTime={featuredEvent.date} className="font-body text-sm text-founders font-medium block mb-2">
                 {formatDate(featuredEvent.date)}
               </time>
             )}

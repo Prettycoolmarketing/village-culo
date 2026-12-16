@@ -533,7 +533,7 @@ export function FounderProfilePage() {
                         className="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0" />
                     )}
                   </h1>
-                  <p className="font-body text-base text-primary font-medium mt-1" aria-label="Industry">
+                  <p className="font-body text-base text-founders font-medium mt-1" aria-label="Industry">
                     {founder.industry.name}
                   </p>
                   <p className="font-body text-sm text-muted mt-0.5 flex items-center gap-1.5" aria-label="Location">

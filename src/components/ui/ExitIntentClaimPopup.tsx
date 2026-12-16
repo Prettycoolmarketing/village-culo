@@ -68,7 +68,7 @@ export function ExitIntentClaimPopup({ founder }: { founder: Founder }) {
       >
         <button
           onClick={() => setShow(false)}
-          className="absolute top-4 right-4 text-[#9CA3AF] hover:text-[#2D2A26] transition-colors text-xl leading-none"
+          className="absolute top-4 right-4 text-[#6B7280] hover:text-[#2D2A26] transition-colors text-xl leading-none"
           aria-label="Close"
         >
           ×

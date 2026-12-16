@@ -115,7 +115,7 @@ export function SourceIcon({ platform, size = 'md' }: { platform: SourcePlatform
   }
   return (
     <div className={`${common} bg-[#F3EDE6]`}>
-      <svg className={`${icon} text-[#9CA3AF]`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75}>
+      <svg className={`${icon} text-[#6B7280]`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 6h16M4 6a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2H4z" />
       </svg>
     </div>

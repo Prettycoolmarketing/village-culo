@@ -131,7 +131,7 @@ export function Footer() {
                   </li>
                 ))}
                 <li>
-                  <Link to="/speaker" className="text-sm text-primary font-semibold hover:underline">
+                  <Link to="/speaker" className="text-sm text-founders font-semibold hover:underline">
                     Speaker &amp; Press →
                   </Link>
                 </li>
