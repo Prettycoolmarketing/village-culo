@@ -1,6 +1,7 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase'
 import type { ConnectedSource } from '../../types/connectedSource'
 import type { NormalizedImportItem } from './types'
+import { normalizeBlogSpacing } from '../../utils/blogFormatting'
 
 export interface FeedItem {
   title: string
@@ -44,7 +45,15 @@ export async function fetchRssItems(source: ConnectedSource): Promise<Normalized
   return items.map(item => ({
     originalUrl: item.link,
     title: item.title,
-    description: item.description,
+    // fetch-feed only joins paragraphs with a single newline — every other
+    // path that ends up in a blog body (AI writer, manual paste, Instagram
+    // captions) goes through normalizeBlogSpacing before it's stored, but
+    // this raw website/podcast RSS import never did. Confirmed real: a
+    // founder's own multi-paragraph WordPress posts rendered as one dense
+    // wall of text with no visible spacing between paragraphs, since
+    // BlogContent needs a blank line, not just a single \n, to tell them
+    // apart.
+    description: item.description ? normalizeBlogSpacing(item.description) : item.description,
     thumbnailUrl: item.imageUrl,
     publishedAt: item.publishedAt,
   }))

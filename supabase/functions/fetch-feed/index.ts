@@ -51,6 +51,16 @@ function htmlBlockToText(block: string, tag: string): string | undefined {
     .replace(/<\/(p|div|h[1-6]|li|blockquote)>/gi, '\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/gi, ' ')
+    // WordPress's wptexturize rewrites plain quotes/dashes/ellipses into
+    // numeric HTML entities before they ever hit the feed — confirmed
+    // real on a live import: &#8220;/&#8221; (curly quotes), &#8216;/&#8217;
+    // (curly apostrophes), &#8211;/&#8212; (en/em dash) and &#8230;
+    // (ellipsis) all showed up completely undecoded, verbatim, inside a
+    // published article body. The decimal numeric form covers any of
+    // those (and anything else wptexturize throws in) generically rather
+    // than listing each one by name.
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
     .replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
     .replace(/&quot;/gi, '"').replace(/&#0?39;/gi, '\'')
     .split('\n')
