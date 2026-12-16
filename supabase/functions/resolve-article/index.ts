@@ -44,6 +44,12 @@ function metaContent(html: string, attr: 'property' | 'name', key: string): stri
 
 function decodeEntities(text: string): string {
   return text
+    // Same gap confirmed in fetch-feed's own decoder: WordPress's
+    // wptexturize turns plain quotes/dashes into numeric entities
+    // (&#8220; etc.) before they ever reach a feed or page — this only
+    // handled the handful of named entities, so those showed up raw.
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ')
 }

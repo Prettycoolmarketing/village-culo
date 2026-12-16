@@ -66,7 +66,17 @@ function htmlBlockToText(block: string, tag: string): string | undefined {
     .split('\n')
     .map(line => line.replace(/[ \t]+/g, ' ').trim())
     .filter(Boolean)
-    .join('\n')
+    // Confirmed real, live, on the owner's own published articles: joining
+    // with a single '\n' here looked fine in this function's own output,
+    // but BlogContent (see StoryDetailPage) only puts visible space between
+    // paragraphs that are separated by a BLANK line, same as
+    // normalizeBlogSpacing expects everywhere else a blog body comes from.
+    // A single '\n' between each extracted paragraph rendered as one dense
+    // unreadable wall of text on the live site. Blank-line-join here is
+    // the actual fix; normalizeBlogSpacing (applied client-side when this
+    // gets stored) only tidies existing blank lines, it never inserts new
+    // ones between plain paragraphs.
+    .join('\n\n')
     .trim()
 }
 
