@@ -87,6 +87,15 @@ function ConnectForm({ founderId, onConnected }: { founderId: string; onConnecte
           {busy ? 'Connecting…' : 'Connect'}
         </button>
       </div>
+      {/* A founder's own blog post copied verbatim is live at two URLs —
+          this is also what the rewrite-on-import in connectedSources.ts
+          (rewriteOwnWebsiteDraft) actually does, so this isn't setting an
+          expectation the pipeline doesn't follow through on. */}
+      {type === 'website-rss' && (
+        <p className="text-xs text-[#6B7280] mt-2">
+          Your blog posts will be rewritten for your audience here — you can edit everything before it goes live.
+        </p>
+      )}
       {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
     </div>
   )

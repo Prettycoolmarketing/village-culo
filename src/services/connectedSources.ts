@@ -10,6 +10,8 @@ import type { NormalizedImportItem } from './connectors/types'
 import { villageContentIntelligenceService, importedContentToInput } from './villageIntelligence'
 import { getFounder } from './founders'
 import { runOnboardingResearch } from './onboardingResearch'
+import { generateBlogFromVoiceBrief } from './blogWriter'
+import { buildFallbackBrief } from '../utils/voiceBriefFallback'
 
 const KEY = 'connected_sources'
 const TABLE = 'connected_sources'
@@ -194,6 +196,55 @@ function draftFrom(founderId: string, sourceId: string, platform: ImportedConten
   }
 }
 
+// A founder's own blog, copied verbatim into their Village profile, is the
+// same text live at two URLs — a duplicate-content problem for both sites'
+// search rankings, on top of it just not being written for this audience.
+// Every other import path (Instagram captions, podcast show notes) stays
+// untouched here — a blog post is the one case where the source is itself
+// a competing public webpage. Mutates the draft in place before it's ever
+// upserted, so a rewritten post is what gets stored, not the raw scrape —
+// same output shape (title/description/descriptionRewrittenAt) as the
+// founder's own "Rewrite with CULO — Voice Brief" button in
+// DashboardImportContentPage, reusing the exact same writer call rather
+// than inventing a second rewrite path. Only ever upgrades text that's
+// actually there; never invents one that is, so a thin/empty caption is
+// just left as whatever it already was.
+async function rewriteOwnWebsiteDraft(founderId: string, draft: ImportedContent): Promise<void> {
+  if (draft.sourcePlatform !== 'website' || draft.thirdPartyAuthored) return
+  if (!draft.description?.trim()) return
+
+  const founder = getFounder(founderId)
+  const fallback = buildFallbackBrief(founder)
+  const voiceBrief = founder?.voiceBrief?.trim() || fallback.voiceBrief
+  // No bio yet to write a voice from (e.g. a founder who connected their
+  // blog before writing anything else) — leave the raw import as today's
+  // behaviour. They (or staff) can still use the per-item Rewrite button
+  // once a bio exists; this just can't happen automatically yet.
+  if (!founder || !voiceBrief) return
+
+  try {
+    const result = await generateBlogFromVoiceBrief({
+      voiceBrief,
+      insightBrief: founder.insightBrief?.trim() || fallback.insightBrief,
+      founderName: founder.name,
+      caption: draft.description,
+      postedAt: draft.publishedAt,
+      platform: draft.sourcePlatform,
+    })
+    if (result.error || !result.blog?.blog || result.blog.status === 'insufficient_source') return
+
+    const hasNoRealTitle = !draft.title?.trim() || /^Imported from /i.test(draft.title.trim())
+    if (hasNoRealTitle && result.blog.title) draft.title = result.blog.title
+    draft.description = result.blog.blog
+    draft.descriptionRewrittenAt = now()
+    if (result.blog.subtitle && !draft.subtitle?.trim()) draft.subtitle = result.blog.subtitle
+  } catch {
+    // Best-effort — a rewrite failure here must never block the import
+    // itself (same reasoning as scanSource's own per-source try/catch);
+    // the raw text just stays as the fallback, same as "no bio yet" above.
+  }
+}
+
 // Same hang risk found and fixed across the archive importers and the VIF
 // bulk importer (see src/utils/withTimeout.ts) — the connector fetch and
 // every upsert below ran as a bare await/Promise.all with no timeout, so a
@@ -226,6 +277,9 @@ export async function scanSource(source: ConnectedSource): Promise<ScanResult> {
     const unseen = items.filter(item => !itemKeys(item).some(k => seen.has(k)))
     const toImport = unseen.slice(0, remainingToday)
     const drafts = toImport.map(item => draftFrom(source.founderId, source.id, platform, item, source.ownContent))
+    if (source.sourceType === 'website-rss') {
+      await withTimeout(Promise.all(drafts.map(d => rewriteOwnWebsiteDraft(source.founderId, d))), UPSERT_BATCH_TIMEOUT_MS, 'website rewrite batch')
+    }
 
     await withTimeout(Promise.all(drafts.map(d => importedContentService.upsert(d))), UPSERT_BATCH_TIMEOUT_MS, 'content upsert batch')
     // Village does the work first — analyse every connector-discovered draft
