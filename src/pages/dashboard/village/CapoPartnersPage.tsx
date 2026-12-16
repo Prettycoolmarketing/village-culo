@@ -101,7 +101,7 @@ function PartnerForm({ draft, onChange, onSave, onCancel, requireAffiliateUrl }:
         <button
           onClick={onSave}
           disabled={!canSave}
-          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
         >
           {draft.status === 'pending' && requireAffiliateUrl ? 'Approve Partner' : 'Save'}
         </button>
@@ -352,7 +352,7 @@ function RecordConversionForm({ onSaved }: { onSaved: () => void }) {
         <input type="text" value={notes} onChange={e => setNotes(e.target.value)} placeholder="e.g. Order #1029 from their dashboard" className={inputClass} />
       </div>
       {error && <p className="text-xs text-red-600 mb-3">{error}</p>}
-      <button onClick={() => void handleSave()} className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+      <button onClick={() => void handleSave()} className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors">
         Record conversion
       </button>
     </div>

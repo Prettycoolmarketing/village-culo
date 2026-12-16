@@ -155,7 +155,7 @@ function LocationCard({ location, stats, isMostActive, featured = false }: Locat
           className={`
             inline-flex items-center gap-1.5 text-sm font-medium transition-colors
             ${hasContent
-              ? 'text-primary hover:text-[#b05a35]'
+              ? 'text-primary hover:text-[#9C4624]'
               : 'text-muted cursor-default pointer-events-none'
             }
           `}
@@ -293,7 +293,7 @@ export function MapPage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/onboarding"
-              className="px-6 py-3 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="px-6 py-3 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Become a Publisher
             </Link>

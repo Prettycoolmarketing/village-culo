@@ -255,7 +255,7 @@ export function JoinConfirmPage() {
                 <button
                   type="submit"
                   disabled={resending}
-                  className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                  className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
                 >
                   {resending ? 'Sending…' : 'Send a new link'}
                 </button>
@@ -275,7 +275,7 @@ export function JoinConfirmPage() {
           <p className="font-body text-sm text-muted mb-6">Your email's confirmed — this was just a connection hiccup. Try again.</p>
           <button
             onClick={() => window.location.reload()}
-            className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#b05a35] transition-colors"
+            className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors"
           >
             Try again
           </button>
@@ -354,7 +354,7 @@ export function JoinConfirmPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="mt-2 rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
             >
               {submitting ? 'Saving…' : 'Continue'}
             </button>

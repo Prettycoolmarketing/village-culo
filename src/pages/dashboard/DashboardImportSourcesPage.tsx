@@ -82,7 +82,7 @@ function ConnectForm({ founderId, onConnected }: { founderId: string; onConnecte
         <button
           onClick={() => void handleConnect()}
           disabled={busy || !value.trim()}
-          className="px-4 py-2 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
+          className="px-4 py-2 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#9C4624] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
         >
           {busy ? 'Connecting…' : 'Connect'}
         </button>

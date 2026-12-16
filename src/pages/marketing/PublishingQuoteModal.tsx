@@ -129,7 +129,7 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
             </p>
             {errorMsg && <p className="text-sm text-red-600 mt-3">{errorMsg}</p>}
             <button onClick={() => void runQuote()}
-              className="mt-5 w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+              className="mt-5 w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
               See my quote →
             </button>
           </>
@@ -170,7 +170,7 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
               <button
                 onClick={() => void checkout('upfront')}
                 disabled={!!checkingOut}
-                className="w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+                className="w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
               >
                 {checkingOut === 'upfront' ? 'Starting…' : `Pay upfront — $${upfrontTotal.toLocaleString()} AUD →`}
               </button>

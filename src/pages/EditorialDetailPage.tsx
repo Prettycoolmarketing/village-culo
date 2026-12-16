@@ -11,7 +11,7 @@ function NotFound() {
     <main className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="text-center max-w-md">
         <h1 className="font-heading text-2xl font-semibold text-charcoal mb-3">Feature not found</h1>
-        <Link to="/stories" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors">
+        <Link to="/stories" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors">
           Browse Stories
         </Link>
       </div>

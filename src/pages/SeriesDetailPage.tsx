@@ -10,7 +10,7 @@ function NotFound() {
       <div className="text-center max-w-md">
         <h1 className="font-heading text-2xl font-semibold text-charcoal mb-3">Series not found</h1>
         <p className="font-body text-muted mb-8">This series doesn't exist, or isn't published yet.</p>
-        <Link to="/" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors">
+        <Link to="/" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors">
           Back to Village
         </Link>
       </div>

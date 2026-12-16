@@ -152,7 +152,7 @@ export function FeaturedWidget({
               </p>
               <Link
                 to="/onboarding"
-                className="inline-block text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-[#b05a35] transition-colors mb-3"
+                className="inline-block text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-[#9C4624] transition-colors mb-3"
               >
                 Publish in the Village
               </Link>
@@ -215,7 +215,7 @@ export function FeaturedWidget({
                 href={normalizeUrl(featuredBusiness.offers[0].ctaUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+                className="text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
                 aria-label={`${featuredBusiness.offers[0].ctaLabel} — ${featuredBusiness.name}`}
               >
                 {featuredBusiness.offers[0].ctaLabel} →
@@ -251,7 +251,7 @@ export function FeaturedWidget({
               href={normalizeUrl(featuredEvent.ctaUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+              className="text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
             >
               {featuredEvent.ctaLabel} →
             </a>

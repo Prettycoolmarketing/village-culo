@@ -141,7 +141,7 @@ export function LibraryCard({ item, variant = 'default' }: LibraryCardProps) {
           {item.status === 'coming-soon' && item.purchaseLinks.length === 1 ? (
             <Link
               to={`/library/${item.slug}`}
-              className="block w-full text-center px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="block w-full text-center px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
               aria-label={`${item.purchaseLinks[0].label} — ${item.title}`}
             >
               {item.purchaseLinks[0].label}
@@ -151,7 +151,7 @@ export function LibraryCard({ item, variant = 'default' }: LibraryCardProps) {
               href={normalizeUrl(item.purchaseLinks[0].url)}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full text-center px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="block w-full text-center px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
               aria-label={`${item.purchaseLinks[0].label} — ${item.title}`}
             >
               {item.purchaseLinks[0].label}
@@ -166,7 +166,7 @@ export function LibraryCard({ item, variant = 'default' }: LibraryCardProps) {
                   rel="noopener noreferrer"
                   className={`flex-1 text-center px-3 py-2 text-xs font-semibold rounded-xl transition-colors ${
                     i === 0
-                      ? 'bg-primary text-white hover:bg-[#b05a35]'
+                      ? 'bg-primary text-white hover:bg-[#9C4624]'
                       : 'border border-border text-charcoal hover:border-primary hover:text-primary'
                   }`}
                   aria-label={`${link.label} — ${item.title}`}

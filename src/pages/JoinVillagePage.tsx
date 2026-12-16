@@ -224,7 +224,7 @@ export function JoinVillagePage() {
               Sign in to pick up where you left off.
             </p>
             <div className="flex flex-col gap-3">
-              <Link to="/dashboard/login" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors">
+              <Link to="/dashboard/login" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors">
                 Sign in
               </Link>
               <Link to="/dashboard/forgot-password" className="text-sm font-semibold text-primary hover:underline">
@@ -316,7 +316,7 @@ export function JoinVillagePage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="shrink-0 rounded-xl px-8 py-4 text-base font-semibold bg-primary text-white hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                  className="shrink-0 rounded-xl px-8 py-4 text-base font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
                 >
                   {submitting ? 'Joining…' : 'Join the Village'}
                 </button>
@@ -441,7 +441,7 @@ export function JoinVillagePage() {
                 the editing tool inside Canva covered next, is a separate optional add-on with a 14-day free
                 trial, then $25 AUD/month, (currently in review with Canva).
               </p>
-              <a href="#join-heading" className="inline-flex items-center gap-2 text-primary font-body text-sm font-semibold hover:text-[#b05a35] transition-colors">
+              <a href="#join-heading" className="inline-flex items-center gap-2 text-primary font-body text-sm font-semibold hover:text-[#9C4624] transition-colors">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
                 </svg>
@@ -579,7 +579,7 @@ export function JoinVillagePage() {
         <InnerContainer className="max-w-4xl text-center">
           <a
             href="#join-heading"
-            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors mb-14"
+            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors mb-14"
           >
             Join The Culo Village
           </a>
@@ -756,7 +756,7 @@ export function JoinVillagePage() {
           </p>
           <a
             href="#join-heading"
-            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
           >
             Join The Culo Village
           </a>
@@ -892,7 +892,7 @@ export function JoinVillagePage() {
           </p>
           <Link
             to="/marketing"
-            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
           >
             See our services →
           </Link>

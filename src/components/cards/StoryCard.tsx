@@ -158,7 +158,7 @@ export function StoryCard({
           {showCTA && (
             <Link
               to={storyUrl}
-              className="mt-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="mt-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors"
               aria-label={`Read ${story.title}`}
             >
               Read the story
@@ -282,7 +282,7 @@ export function StoryCard({
           {showCTA && (
             <Link
               to={storyUrl}
-              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
             >
               Read the story →
             </Link>

@@ -133,7 +133,7 @@ export function EditorialResearchPanel({ founder, onSaved }: { founder: Founder;
         <button
           onClick={() => void handleRun()}
           disabled={running || status === 'researching'}
-          className="px-6 py-3 rounded-xl bg-[#B5552E] text-white text-base font-bold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="px-6 py-3 rounded-xl bg-[#B5552E] text-white text-base font-bold hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
         >
           {running || status === 'researching' ? 'Researching…' : '🔍 Research this founder'}
         </button>
@@ -605,7 +605,7 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
             <button
               onClick={() => void handleSaveEdit()}
               disabled={busy}
-              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
             >
               {busy ? 'Saving…' : 'Save'}
             </button>
@@ -1069,7 +1069,7 @@ const ProfileTab = forwardRef<ProfileTabHandle, { founder: Founder; onSaved: (f:
         <button
           onClick={() => void handleSave()}
           disabled={saving}
-          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
         >
           {saving ? 'Saving…' : 'Save changes'}
         </button>
@@ -1239,7 +1239,7 @@ export function FounderEditModal({ founder, onClose, onChanged }: {
             <Link
               to={`/founders/${current.slug}`}
               target="_blank"
-              className="text-sm font-semibold px-4 py-2 rounded-xl bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
+              className="text-sm font-semibold px-4 py-2 rounded-xl bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors"
             >
               Preview ↗
             </Link>

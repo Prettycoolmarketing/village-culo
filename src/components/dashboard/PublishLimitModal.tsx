@@ -82,14 +82,14 @@ export function PublishLimitModal({
                 href={pay(archiveTier.paymentLink)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center px-6 py-3.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                className="block w-full text-center px-6 py-3.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
               >
                 Unlock your archive — {archiveTier.priceLabel}
               </a>
             ) : (
               <a
                 href={`mailto:${SUPPORT}?subject=${encodeURIComponent('Archive unlock')}`}
-                className="block w-full text-center px-6 py-3.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                className="block w-full text-center px-6 py-3.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
               >
                 Get a quote — {archiveTier.priceLabel}
               </a>

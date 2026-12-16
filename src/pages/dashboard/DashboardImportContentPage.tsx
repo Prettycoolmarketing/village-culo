@@ -161,7 +161,7 @@ function PodcastFeedConnectForm({ founderId, isHighVolume, onConnected }: { foun
         <button
           onClick={() => void handleConnect()}
           disabled={busy}
-          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] disabled:opacity-50 transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#9C4624] disabled:opacity-50 transition-colors shrink-0"
         >
           {busy ? 'Connecting…' : 'Connect feed'}
         </button>
@@ -248,7 +248,7 @@ function PodcastConnectPanel({ founderId, isHighVolume, sources, onConnected }: 
             />
             <button
               onClick={() => void handleImportEpisode()}
-              className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
+              className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors shrink-0"
             >
               {busy ? 'Writing…' : 'Write this up'}
             </button>
@@ -335,7 +335,7 @@ function EpisodeEmbedPanel({ founderId, onImported }: { founderId: string; onImp
             placeholder="https://open.spotify.com/episode/... or https://podcasts.apple.com/.../id...?i=..."
             className="flex-1 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors" />
           <button onClick={() => void handleResolve()}
-            className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0">
+            className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors shrink-0">
             Add episode
           </button>
         </div>
@@ -355,7 +355,7 @@ function EpisodeEmbedPanel({ founderId, onImported }: { founderId: string; onImp
             className="w-full mb-3 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E]" />
           <div className="flex items-center gap-3">
             <button onClick={() => void handleSave()}
-              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors">
               Save to Import Content
             </button>
             <button onClick={reset} className="text-xs text-[#9CA3AF] hover:text-[#6B7280] transition-colors">
@@ -504,7 +504,7 @@ function YouTubeConnectForm({ founderId, isHighVolume, sources, onConnected }: {
         />
         <button
           onClick={() => void (mode === 'channel' ? handleConnect() : handleImportEpisode())}
-          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors shrink-0"
         >
           {busy ? (mode === 'channel' ? 'Connecting…' : 'Writing…') : (mode === 'channel' ? 'Connect channel' : 'Write this up')}
         </button>
@@ -656,7 +656,7 @@ function WebsiteConnectForm({ founderId, isHighVolume, onConnected }: { founderI
         />
         <button
           onClick={() => void (mode === 'mention' ? handleImportMention() : handleConnectBlog())}
-          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors shrink-0"
+          className="px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors shrink-0"
         >
           {busy ? (mode === 'mention' ? 'Writing…' : 'Connecting…') : (mode === 'mention' ? 'Write this up' : 'Connect website')}
         </button>
@@ -1602,7 +1602,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
           {draft.relatedStoryId ? 'View published story →' : 'Preview →'}
         </a>
         <button onClick={onSave} disabled={saving}
-          className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-wait transition-colors">
+          className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-50 disabled:cursor-wait transition-colors">
           {saving ? 'Saving…' : 'Save Changes'}
         </button>
         {savedFlash && <span className="shrink-0 text-xs font-semibold text-[#5E6B4A]">Saved ✓</span>}
@@ -1735,7 +1735,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
         {listening && <span className="text-xs text-red-500 font-medium">Listening…</span>}
         {(draft.description ?? '').trim().length > 0 && (
           <button type="button" onClick={() => setShapeTrigger(t => t + 1)}
-            className="px-4 py-2 text-sm font-semibold text-white bg-[#B5552E] rounded-lg hover:bg-[#b05a35] transition-colors">
+            className="px-4 py-2 text-sm font-semibold text-white bg-[#B5552E] rounded-lg hover:bg-[#9C4624] transition-colors">
             Shape these as Q&A to boost your online presence
           </button>
         )}
@@ -1923,7 +1923,7 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
         {/* Save / Cancel */}
         <div className="flex items-center gap-3">
           <button onClick={onSave} disabled={saving}
-            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-wait transition-colors">
+            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-50 disabled:cursor-wait transition-colors">
             {saving ? 'Saving…' : 'Save Changes'}
           </button>
           <button onClick={onCancel}
@@ -2417,7 +2417,7 @@ export function DashboardImportContentPage() {
                 ? '/dashboard/archive-found'
                 : '/dashboard/profile?tab=content&contentSubTab=ready'
             })()}
-            className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
           >
             Go to Content →
           </Link>
@@ -2549,7 +2549,7 @@ export function DashboardImportContentPage() {
             </Link>
             <Link
               to="/dashboard/creatives"
-              className="flex justify-center sm:inline-flex text-base font-semibold px-6 py-5 rounded-xl bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors w-full sm:w-auto"
+              className="flex justify-center sm:inline-flex text-base font-semibold px-6 py-5 rounded-xl bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors w-full sm:w-auto"
             >
               Edit your raw footage with Culo Creatives
             </Link>

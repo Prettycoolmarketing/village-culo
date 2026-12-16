@@ -38,7 +38,7 @@ function SpeakerContactForm() {
         className="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/40 text-sm resize-y focus:outline-none focus:border-primary" />
       {status === 'error' && <p className="text-xs text-red-300">Something went wrong — try emailing directly instead.</p>}
       <button type="submit" disabled={status === 'busy'}
-        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
         {status === 'busy' ? 'Sending…' : 'Send enquiry'}
       </button>
     </form>
@@ -271,7 +271,7 @@ export function SpeakerPage() {
               <div className="flex flex-wrap gap-3">
                 {founder.linkedin && (
                   <a href={normalizeUrl(founder.linkedin)} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
                     Connect on LinkedIn ↗
                   </a>
                 )}

@@ -35,7 +35,7 @@ export function AreYouThisFounderCTA({ founder, initialLabel, initialClassName }
       <div className="flex flex-wrap gap-3">
         <Link
           to={`/claim/${founder.slug}`}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           Yes, claim my free profile
         </Link>
@@ -120,7 +120,7 @@ export function ClaimPitchBox({ founder }: { founder: Founder }) {
         <AreYouThisFounderCTA
           founder={founder}
           initialLabel="Claim your profile to publish instantly"
-          initialClassName="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          initialClassName="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         />
       </div>
     </div>
@@ -149,7 +149,7 @@ export function JoinCuloPitchBox() {
       <div className="flex justify-center">
         <Link
           to="/onboarding"
-          className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           Publish your story free →
         </Link>
@@ -192,7 +192,7 @@ export function PublishPitchBox({ totalImported, publishedCount }: {
       <div className="flex justify-center">
         <Link
           to="/dashboard/import-content"
-          className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           Go to your dashboard →
         </Link>

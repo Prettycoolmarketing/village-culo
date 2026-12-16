@@ -68,7 +68,7 @@ export function SectionHeading({ title, subtitle, action, as: Tag = 'h2' }: Sect
       {action && (
         <a
           href={action.href}
-          className="flex-shrink-0 text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+          className="flex-shrink-0 text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
         >
           {action.label} →
         </a>

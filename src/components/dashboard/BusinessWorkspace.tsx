@@ -123,7 +123,7 @@ function BecomePartnerCard({ businessId, business }: { businessId: string; busin
           <div className="flex items-center gap-3">
             <button
               onClick={() => void handleApply()}
-              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
             >
               Submit request
             </button>
@@ -181,7 +181,7 @@ export function BusinessDiscoveryProfile({ businessId, business, onBusinessUpdat
       <div className="flex items-center gap-3 pt-2">
         <button
           onClick={() => void handleSave()}
-          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           Save
         </button>
@@ -574,7 +574,7 @@ function ProgramForm({ initial, onSave, onCancel }: {
           <button
             onClick={() => void handleSave()}
             disabled={!p.name.trim()}
-            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Save Program
           </button>
@@ -685,7 +685,7 @@ export function BusinessProgramsTab({ businessId, partnerEnabled }: {
         </div>
         <button
           onClick={() => setView('new')}
-          className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors shrink-0"
+          className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors shrink-0"
         >
           + New Program
         </button>
@@ -699,7 +699,7 @@ export function BusinessProgramsTab({ businessId, partnerEnabled }: {
           </p>
           <button
             onClick={() => setView('new')}
-            className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
           >
             Create First Program
           </button>

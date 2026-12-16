@@ -75,7 +75,7 @@ function MediaDetailPanel({ item, onClose, onSave, onDuplicated, onDeleted }: Me
         <div className="flex items-center gap-2 shrink-0 ml-2">
           {saved && <span className="text-xs text-green-600">Saved ✓</span>}
           <button onClick={handleSave}
-            className="px-2.5 py-1 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+            className="px-2.5 py-1 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors">
             Save
           </button>
           <OverflowMenu onDuplicate={handleDuplicate} onDelete={handleDelete} />

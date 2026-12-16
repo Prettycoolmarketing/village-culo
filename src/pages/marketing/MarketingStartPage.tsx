@@ -106,7 +106,7 @@ export function MarketingStartPage() {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={copyPrompt}
-                className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
               >
                 {copied ? 'Copied ✓' : 'Copy the prompt'}
               </button>
@@ -139,7 +139,7 @@ export function MarketingStartPage() {
             <p className="font-heading text-xl font-bold text-white mb-5">{PCM_SUPPORT_EMAIL}</p>
             <a
               href={mailto}
-              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Open a pre-filled email →
             </a>

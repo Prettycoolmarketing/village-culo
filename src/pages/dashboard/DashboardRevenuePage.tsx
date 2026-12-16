@@ -635,7 +635,7 @@ export function DashboardRevenuePage() {
           </div>
           <Link
             to="/dashboard/opportunities"
-            className="text-xs text-[#B5552E] hover:text-[#b05a35] transition-colors font-medium"
+            className="text-xs text-[#B5552E] hover:text-[#9C4624] transition-colors font-medium"
           >
             View My Picks →
           </Link>
@@ -662,7 +662,7 @@ export function DashboardRevenuePage() {
             </p>
             <Link
               to="/dashboard/opportunities"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5552E] text-white text-xs font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B5552E] text-white text-xs font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Go to My Picks
               <Icon path={icons.arrow} className="w-3.5 h-3.5" />

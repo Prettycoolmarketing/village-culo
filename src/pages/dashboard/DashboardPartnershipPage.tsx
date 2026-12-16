@@ -63,7 +63,7 @@ function EmptyState({ title, description, action }: { title: string; description
       {action && (
         <button
           onClick={action.onClick}
-          className="mt-6 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="mt-6 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           {action.label}
         </button>
@@ -138,7 +138,7 @@ function OverviewSection({ founderId, onNavigate }: { founderId: string; onNavig
           </div>
           <Link
             to="/dashboard/settings"
-            className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
           >
             Enable in Settings
           </Link>
@@ -291,7 +291,7 @@ function AffiliateLinksOverview({ founderId }: { founderId: string }) {
           <div className="flex items-center gap-3">
             <button
               onClick={() => void handleAdd()}
-              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+              className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
             >
               Save Link
             </button>
@@ -776,7 +776,7 @@ function OppCard({ opp, onAction }: {
           <div className="flex items-center gap-2 mt-1">
             <button
               onClick={() => onAction(opp.id, 'interested')}
-              className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+              className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
             >
               I'm interested
             </button>
@@ -801,7 +801,7 @@ function OppCard({ opp, onAction }: {
             {opp.status === 'saved' && (
               <button
                 onClick={() => onAction(opp.id, 'interested')}
-                className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+                className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
               >
                 I'm interested
               </button>
@@ -809,7 +809,7 @@ function OppCard({ opp, onAction }: {
             {opp.status === 'interested' && opp.businessId && (
               <button
                 onClick={() => window.open(`/dashboard/publish?aboutBusinessId=${encodeURIComponent(opp.businessId!)}`, '_blank', 'noopener,noreferrer')}
-                className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+                className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
               >
                 Write a blog about them
               </button>
@@ -1019,7 +1019,7 @@ function PartnerCard({ partner, onWrite }: { partner: Partner; onWrite: (partner
         <div className="flex items-center gap-2">
           <button
             onClick={() => onWrite(partner)}
-            className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
           >
             Write about this partner
           </button>

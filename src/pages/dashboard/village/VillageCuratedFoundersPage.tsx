@@ -190,7 +190,7 @@ function BulkBar({
         <button
           onClick={onFindEmails}
           disabled={researching || findingEmails || writingBio}
-          className="text-xs px-3 py-1.5 bg-[#B5552E] text-white rounded-lg font-semibold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="text-xs px-3 py-1.5 bg-[#B5552E] text-white rounded-lg font-semibold hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
         >
           {findingEmails ? 'Finding emails…' : 'Find emails'}
         </button>
@@ -798,7 +798,7 @@ export function VillageCuratedFoundersPage() {
         {pageTab === 'founders' && (
           <Link
             to="/dashboard/curated-profiles/new"
-            className="flex-shrink-0 px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="flex-shrink-0 px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
           >
             + Add Founder
           </Link>

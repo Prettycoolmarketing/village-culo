@@ -71,7 +71,7 @@ function StoryNotFound({ slug }: { slug: string }) {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             to="/stories"
-            className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors"
           >
             Browse All Stories
           </Link>
@@ -456,7 +456,7 @@ export function StoryDetailPage() {
           {isOwner && (
             <Link
               to={`/dashboard/profile?tab=content&contentSubTab=published&storyId=${story.id}`}
-              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-[#b05a35] transition-colors"
+              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-[#9C4624] transition-colors"
             >
               ✎ Edit this story
             </Link>
@@ -596,7 +596,7 @@ export function StoryDetailPage() {
                 )}
                 <Link
                   to="/join"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors"
                 >
                   Feature in The Culo Village →
                 </Link>
@@ -676,7 +676,7 @@ export function StoryDetailPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleCtaClick}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-xl hover:bg-[#b05a35] transition-colors shadow-sm"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-xl hover:bg-[#9C4624] transition-colors shadow-sm"
                     aria-label={`${story.ctaLabel} — related to ${story.title}`}
                   >
                     {story.ctaLabel}
@@ -825,7 +825,7 @@ export function StoryDetailPage() {
                       ) : url ? (
                         <div className="py-2">
                           <a href={url} target="_blank" rel="noopener noreferrer"
-                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-medium rounded-xl hover:bg-[#b05a35] transition-colors text-sm">
+                             className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-medium rounded-xl hover:bg-[#9C4624] transition-colors text-sm">
                             View {contentTypeLabel(type)} ↗
                           </a>
                         </div>
@@ -865,12 +865,12 @@ export function StoryDetailPage() {
                     )}
                     {nextEpisode ? (
                       <Link to={`/stories/${nextEpisode.slug}`}
-                        className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+                        className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
                         Next Episode →
                       </Link>
                     ) : (
                       <Link to={`/series/${series.slug}`}
-                        className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+                        className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
                         View Series →
                       </Link>
                     )}
@@ -945,7 +945,7 @@ export function StoryDetailPage() {
                               storyId={story.id}
                               businessWebsite={getBusiness(rec.businessId)?.website}
                               sourcePage="story"
-                              className="font-body text-xs font-semibold text-primary hover:text-[#b05a35] transition-colors"
+                              className="font-body text-xs font-semibold text-primary hover:text-[#9C4624] transition-colors"
                             />
                           </div>
                         )}
@@ -1050,7 +1050,7 @@ export function StoryDetailPage() {
                   <div className="mt-6">
                     <Link
                       to="/stories"
-                      className="text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+                      className="text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
                     >
                       Browse all stories →
                     </Link>
@@ -1192,7 +1192,7 @@ export function StoryDetailPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={handleCtaClick}
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-[#b05a35] transition-colors"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-[#9C4624] transition-colors"
                         aria-label={`${story.ctaLabel} — ${story.title}`}
                       >
                         {story.ctaLabel} →

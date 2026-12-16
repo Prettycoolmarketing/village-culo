@@ -154,7 +154,7 @@ export function JoinCanvaPaidPage() {
               account. Sign in and we'll link your new subscription to it.
             </p>
             <div className="flex flex-col gap-3">
-              <a href="/dashboard/login" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors">
+              <a href="/dashboard/login" className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors">
                 Sign in
               </a>
             </div>
@@ -245,7 +245,7 @@ export function JoinCanvaPaidPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="rounded-xl px-8 py-4 text-base font-semibold bg-primary text-white hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                      className="rounded-xl px-8 py-4 text-base font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
                     >
                       {submitting ? 'Setting up…' : 'Enter The Culo Village'}
                     </button>

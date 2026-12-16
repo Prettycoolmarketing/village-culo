@@ -123,7 +123,7 @@ export function MarketingLeadModal({
           <button
             type="submit"
             disabled={status === 'busy'}
-            className="mt-1 inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+            className="mt-1 inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
           >
             {status === 'busy' ? 'One moment…' : 'See rates'}
           </button>

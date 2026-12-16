@@ -63,7 +63,7 @@ function IdeaAnnouncementCard({ idea, founder, story, tabIndex }: {
         <Link
           to={`/stories/${story.slug}`}
           tabIndex={tabIndex}
-          className="font-body text-xs font-semibold text-primary hover:text-[#b05a35] transition-colors mt-auto"
+          className="font-body text-xs font-semibold text-primary hover:text-[#9C4624] transition-colors mt-auto"
         >
           Read the article →
         </Link>

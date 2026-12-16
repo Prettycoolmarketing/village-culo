@@ -298,7 +298,7 @@ function PublisherDiscoveryProfile({ founderId }: {
             placeholder="Their affiliate link"
             className="flex-1 px-2 py-2 text-xs border border-[#E8E4DD] rounded-lg focus:outline-none focus:border-[#B5552E]" />
           <button onClick={() => void handleAddAffiliateLink()} disabled={!newAffiliateBusinessName.trim() || !newAffiliateUrl.trim()}
-            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0">
+            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] disabled:opacity-40 transition-colors shrink-0">
             Add
           </button>
         </div>
@@ -306,7 +306,7 @@ function PublisherDiscoveryProfile({ founderId }: {
       </DiscoverySection>
 
       <div className="flex items-center gap-3">
-        <button onClick={handleSave} className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+        <button onClick={handleSave} className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
           Save
         </button>
         {saved && <p className="text-sm text-[#5E6B4A] font-medium">Saved ✓</p>}
@@ -591,7 +591,7 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
           <div className="flex items-center justify-between pt-2 border-t border-[#E8E4DD]">
             <div className="flex items-center gap-3">
               <button onClick={() => void handleSave()} disabled={saving}
-                className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+                className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
                 {saving ? 'Saving…' : 'Save Changes'}
               </button>
               {saved && <p className="text-sm text-[#5E6B4A] font-medium">Saved ✓</p>}
@@ -693,7 +693,7 @@ function BusinessesTab({ founderId, founderLocation, founderIndustry }: {
       {draft && (
         <div className="flex items-center gap-3 pt-2">
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           {saved && <p className="text-sm text-[#5E6B4A] font-medium">Saved ✓</p>}
@@ -998,7 +998,7 @@ function ResumeResearchBanner({ founder, onDone }: { founder: Founder; onDone: (
             <button
               onClick={() => void handleRun()}
               disabled={running}
-              className="px-6 py-3 rounded-xl bg-[#B5552E] text-white text-sm font-bold hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+              className="px-6 py-3 rounded-xl bg-[#B5552E] text-white text-sm font-bold hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
             >
               {running ? 'Researching…' : 'Confirm & run research'}
             </button>
@@ -1515,7 +1515,7 @@ export function DashboardProfilePage() {
       <div className="min-h-[60vh] flex items-center justify-center p-8">
         <a
           href="/onboarding"
-          className="inline-flex items-center px-10 py-5 bg-primary text-white text-xl font-semibold rounded-2xl hover:bg-[#b05a35] transition-colors"
+          className="inline-flex items-center px-10 py-5 bg-primary text-white text-xl font-semibold rounded-2xl hover:bg-[#9C4624] transition-colors"
         >
           Build your profile
         </a>
@@ -2011,7 +2011,7 @@ export function DashboardProfilePage() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                  className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
                 >
                   {saving ? 'Saving…' : 'Save Changes'}
                 </button>
@@ -2912,7 +2912,7 @@ export function DashboardProfilePage() {
                       </p>
                       <Link
                         to="/dashboard/archive-found"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
                       >
                         Publish your full archive
                       </Link>
@@ -2996,7 +2996,7 @@ export function DashboardProfilePage() {
                       {contentSubTab === 'ready' && (
                         <Link
                           to="/dashboard/import-content"
-                          className="inline-flex items-center gap-2 px-6 py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
                         >
                           Import your content
                         </Link>
@@ -3020,7 +3020,7 @@ export function DashboardProfilePage() {
                           <button
                             onClick={() => void publishItems(visibleReady)}
                             disabled={readyBulkPublishing}
-                            className="w-full mb-3 px-6 py-3.5 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-40 transition-colors"
+                            className="w-full mb-3 px-6 py-3.5 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-40 transition-colors"
                           >
                             {readyBulkPublishing ? 'Publishing…' : `Publish ${visibleReady.length} in the Village`}
                           </button>
@@ -3349,7 +3349,7 @@ export function DashboardProfilePage() {
               return activeStories.length === 0 ? (
                 <div className="bg-white rounded-xl border border-[#E8E4DD] px-5 py-8 text-center">
                   <p className="text-sm font-semibold text-[#2D2A26]">Everyone starts with one story. Let's publish yours.</p>
-                  <Link to="/dashboard/publish" className="inline-flex mt-3 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+                  <Link to="/dashboard/publish" className="inline-flex mt-3 px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors">
                     Publish Story
                   </Link>
                 </div>
@@ -3551,7 +3551,7 @@ export function DashboardProfilePage() {
                           <button
                             onClick={() => void handleAddSeries()}
                             disabled={!newSeriesTitle.trim()}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#B5552E] text-white hover:bg-[#9C4624] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                           >
                             Create
                           </button>
@@ -3718,7 +3718,7 @@ export function DashboardProfilePage() {
                   <p className="text-[11px] text-[#9CA3AF]">Pull real questions and answers straight from your bio and published stories.</p>
                   <button type="button"
                     onClick={() => setFaqSuggestions(suggestFaqsFromFounder(draft, founderStories, founderBusinesses))}
-                    className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors">
+                    className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors">
                     Suggest FAQs
                   </button>
                 </div>
@@ -4151,7 +4151,7 @@ export function DashboardProfilePage() {
             top Save button (in the header above) already covers this. */}
         {(tab === 'overview' || tab === 'expertise' || tab === 'settings') && (
           <div className="lg:hidden flex items-center gap-3 mt-8 pt-5 border-t border-[#E8E4DD]">
-            <button onClick={handleSave} disabled={saving} className="px-5 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            <button onClick={handleSave} disabled={saving} className="px-5 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
               {saving ? 'Saving…' : 'Save Changes'}
             </button>
             {saved && <p className="text-sm text-green-600 font-medium">Saved ✓</p>}

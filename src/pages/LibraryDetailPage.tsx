@@ -59,7 +59,7 @@ function LibraryNotFound({ slug }: { slug: string }) {
         <p className="font-body text-muted mb-8">
           No Library item exists for <code className="text-sm bg-border px-1.5 py-0.5 rounded">{slug}</code>.
         </p>
-        <Link to="/library" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors">
+        <Link to="/library" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors">
           Browse the Library
         </Link>
       </div>
@@ -200,7 +200,7 @@ export function LibraryDetailPage() {
                         style={i === 0 && item.brandColor ? { backgroundColor: item.brandColor } : undefined}
                         className={`flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-colors ${
                           i === 0
-                            ? `text-white ${item.brandColor ? 'hover:opacity-90' : 'bg-primary hover:bg-[#b05a35]'}`
+                            ? `text-white ${item.brandColor ? 'hover:opacity-90' : 'bg-primary hover:bg-[#9C4624]'}`
                             : 'bg-white/10 text-white hover:bg-white/20 border border-white/20'
                         }`}
                         aria-label={`${link.label} — ${item.title}`}
@@ -389,7 +389,7 @@ export function LibraryDetailPage() {
                       </div>
                     </Link>
                     <p className="font-body text-sm text-muted leading-relaxed line-clamp-3">{founder.bio}</p>
-                    <Link to={`/founders/${founder.slug}`} className="mt-3 block text-sm font-medium text-primary hover:text-[#b05a35] transition-colors">
+                    <Link to={`/founders/${founder.slug}`} className="mt-3 block text-sm font-medium text-primary hover:text-[#9C4624] transition-colors">
                       View full profile →
                     </Link>
                   </div>
@@ -481,7 +481,7 @@ export function LibraryDetailPage() {
                       <LibraryCard key={rel.id} item={rel} variant="compact" />
                     ))}
                   </div>
-                  <Link to="/library" className="mt-4 block text-sm font-medium text-primary hover:text-[#b05a35] transition-colors">
+                  <Link to="/library" className="mt-4 block text-sm font-medium text-primary hover:text-[#9C4624] transition-colors">
                     Browse all Library →
                   </Link>
                 </section>

@@ -87,7 +87,7 @@ export function MarketingLandingPage() {
             <p className="font-heading text-2xl md:text-3xl font-bold text-charcoal text-center mb-2">See our rates</p>
             <button
               onClick={() => go(PUBLISHING)}
-              className="px-5 py-3 bg-primary text-white text-sm font-semibold rounded-xl text-center hover:bg-[#b05a35] transition-colors"
+              className="px-5 py-3 bg-primary text-white text-sm font-semibold rounded-xl text-center hover:bg-[#9C4624] transition-colors"
             >
               Publishing Service pricing
             </button>
@@ -211,7 +211,7 @@ export function MarketingLandingPage() {
             <div className="md:justify-self-end w-full md:max-w-xs flex flex-col gap-3">
               <button
                 onClick={() => go(PUBLISHING)}
-                className="px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                className="px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
               >
                 See Publishing Service rates
               </button>
@@ -242,7 +242,7 @@ export function MarketingLandingPage() {
             </p>
             <a
               href="https://www.culovillage.com/join"
-              className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Join The Culo Village →
             </a>
@@ -284,7 +284,7 @@ function OfferCard({
       <button
         onClick={onClick}
         className={`inline-flex justify-center px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-colors ${
-          dark ? 'bg-charcoal hover:bg-[#1a1815]' : 'bg-primary hover:bg-[#b05a35]'
+          dark ? 'bg-charcoal hover:bg-[#1a1815]' : 'bg-primary hover:bg-[#9C4624]'
         }`}
       >
         {cta}

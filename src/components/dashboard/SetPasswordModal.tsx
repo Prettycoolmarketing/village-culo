@@ -71,7 +71,7 @@ export function SetPasswordModal({ onClose }: { onClose: () => void }) {
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
             >
               {submitting ? 'Saving…' : 'Set password'}
             </button>

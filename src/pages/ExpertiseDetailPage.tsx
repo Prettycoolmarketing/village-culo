@@ -34,7 +34,7 @@ function ExpertiseNotFound({ slug }: { slug: string }) {
         <p className="font-body text-muted mb-8">
           No expertise page exists for <code className="text-sm bg-border px-1.5 py-0.5 rounded">{slug}</code>.
         </p>
-        <Link to="/expertise" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors">
+        <Link to="/expertise" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors">
           Browse All Expertise
         </Link>
       </div>
@@ -240,7 +240,7 @@ export function ExpertiseDetailPage() {
                             href={talk.videoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 inline-block text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+                            className="mt-3 inline-block text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
                           >
                             Watch recording →
                           </a>
@@ -288,7 +288,7 @@ export function ExpertiseDetailPage() {
                       </Link>
                     ))}
                   </div>
-                  <Link to="/founders" className="mt-3 block text-sm font-medium text-primary hover:text-[#b05a35] transition-colors">
+                  <Link to="/founders" className="mt-3 block text-sm font-medium text-primary hover:text-[#9C4624] transition-colors">
                     All founders →
                   </Link>
                 </section>
@@ -344,7 +344,7 @@ export function ExpertiseDetailPage() {
                           href={service.ctaUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-medium text-primary hover:text-[#b05a35] transition-colors"
+                          className="text-xs font-medium text-primary hover:text-[#9C4624] transition-colors"
                         >
                           {service.ctaLabel} →
                         </a>
@@ -399,7 +399,7 @@ export function ExpertiseDetailPage() {
                 </h2>
                 <Link
                   to="/expertise"
-                  className="text-sm font-medium text-primary hover:text-[#b05a35] transition-colors block"
+                  className="text-sm font-medium text-primary hover:text-[#9C4624] transition-colors block"
                 >
                   Browse all expertise →
                 </Link>

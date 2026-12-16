@@ -167,7 +167,7 @@ export function LibraryItemEditModal({ item, onClose, onSaved }: {
             <button
               onClick={() => void handleSave()}
               disabled={saving}
-              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
             >
               {saving ? 'Saving…' : 'Save changes'}
             </button>

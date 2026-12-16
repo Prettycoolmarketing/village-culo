@@ -582,7 +582,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
             View ↗
           </a>
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-3 py-1.5 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           <ConfirmButton
@@ -918,7 +918,7 @@ export function StoryEditor({ story, onSave, onDelete, onClose, canRewrite = fal
             View story ↗
           </a>
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
         </div>

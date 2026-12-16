@@ -359,7 +359,7 @@ function FormatStep({ draft, onChange, onNext }: {
             <p className="text-sm text-[#5E6B4A] font-medium">
               {justImportedCount} {justImportedCount === 1 ? 'item' : 'items'} imported. Review and publish it from Content.
             </p>
-            <Link to="/dashboard/profile?tab=content" className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+            <Link to="/dashboard/profile?tab=content" className="shrink-0 px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] transition-colors">
               Go to Content →
             </Link>
           </div>
@@ -402,7 +402,7 @@ function FormatStep({ draft, onChange, onNext }: {
         <button
           onClick={onNext}
           disabled={draft.contentTypes.length === 0}
-          className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           {draft.contentTypes.length === 0 ? 'Select at least one format' : 'Continue'}
         </button>
@@ -802,7 +802,7 @@ function MediaStep({ draft, onChange, onNext, onBack }: {
 
         <button
           onClick={onNext}
-          className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           Continue
         </button>
@@ -928,7 +928,7 @@ function TellYourStoryStep({ draft, onChange, onNext, onBack }: {
         </Field>
         <button
           onClick={onNext}
-          className="py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors mt-2"
+          className="py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#9C4624] disabled:opacity-50 transition-colors mt-2"
         >
           Continue to Village Intelligence →
         </button>
@@ -1484,7 +1484,7 @@ function StoryBuilderStep({ draft, onChange, onBack, onNext }: {
         <button
           onClick={onNext}
           disabled={!draft.founderId}
-          className="w-full py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+          className="w-full py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
         >
           Continue to Preview →
         </button>
@@ -1680,7 +1680,7 @@ function PreviewStep({ draft, onChange, onBack, onPublish, publishing, publishEr
           <button
             onClick={() => onPublish('publish')}
             disabled={publishing || !draft.founderId}
-            className="flex-1 py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+            className="flex-1 py-3.5 bg-[#B5552E] text-white text-base font-bold rounded-2xl hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
           >
             {publishing ? 'Publishing…' : 'Publish to Village'}
           </button>
@@ -1781,7 +1781,7 @@ function DoneStep({ draft, publishedSlug, action, summary, onContinuePublishing 
               href={`/stories/${publishedSlug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors block"
+              className="w-full py-3 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors block"
             >
               View Story ↗
             </a>

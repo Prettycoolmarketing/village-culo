@@ -116,7 +116,7 @@ function SearchTab({ onSaved }: { onSaved: () => void }) {
         <button
           onClick={() => void handleTest()}
           disabled={loading}
-          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors shrink-0"
+          className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors shrink-0"
         >
           {loading ? 'Importing…' : 'Test Comment Import'}
         </button>

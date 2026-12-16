@@ -142,7 +142,7 @@ export function SnapchatArchiveImportCard({ founderId, onImported }: {
             href="https://accounts.snapchat.com/accounts/downloadmydata"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#b05a35] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#B5552E] text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors"
           >
             Open Snapchat export page ↗
           </a>

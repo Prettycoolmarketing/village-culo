@@ -62,7 +62,7 @@ export function PcmClientsPage() {
         </div>
         <button
           onClick={() => setAdding(a => !a)}
-          className="text-sm font-semibold px-4 py-2.5 rounded-xl bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
+          className="text-sm font-semibold px-4 py-2.5 rounded-xl bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors"
         >
           {adding ? 'Cancel' : 'Add client'}
         </button>

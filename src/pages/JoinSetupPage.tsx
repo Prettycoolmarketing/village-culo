@@ -155,7 +155,7 @@ export function JoinSetupPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 rounded-xl px-6 py-3 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="mt-2 rounded-xl px-6 py-3 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
             >
               {submitting ? 'Saving…' : 'Build my profile'}
             </button>

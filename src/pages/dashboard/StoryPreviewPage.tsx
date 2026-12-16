@@ -194,7 +194,7 @@ export function StoryPreviewPage() {
                     href={normalizeUrl(story.ctaUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-xl hover:bg-[#b05a35] transition-colors shadow-sm"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-xl hover:bg-[#9C4624] transition-colors shadow-sm"
                   >
                     {story.ctaLabel}
                   </a>
@@ -254,7 +254,7 @@ export function StoryPreviewPage() {
                     <audio src={story.audioUrl} controls className="w-full" />
                   ) : (
                     <a href={normalizeUrl(story.audioUrl)} target="_blank" rel="noopener noreferrer"
-                       className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-medium rounded-xl hover:bg-[#b05a35] transition-colors text-sm">
+                       className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-medium rounded-xl hover:bg-[#9C4624] transition-colors text-sm">
                       View Podcast ↗
                     </a>
                   )}

@@ -21,7 +21,7 @@ export function EmptyState({ title, message, action }: EmptyStateProps) {
       {action && (
         <a
           href={action.href}
-          className="mt-6 inline-flex items-center px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="mt-6 inline-flex items-center px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           {action.label}
         </a>

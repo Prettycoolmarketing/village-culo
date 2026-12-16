@@ -33,7 +33,7 @@ export function MarketingCheckoutButton({
   const btn =
     tone === 'light'
       ? 'bg-surface text-charcoal hover:bg-white'
-      : 'bg-primary text-white hover:bg-[#b05a35]'
+      : 'bg-primary text-white hover:bg-[#9C4624]'
   const noteText = tone === 'light' ? 'text-white/80' : 'text-muted'
   const noteLink = tone === 'light' ? 'text-white underline' : 'text-primary hover:underline'
 

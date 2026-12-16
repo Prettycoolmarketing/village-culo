@@ -102,7 +102,7 @@ export function ImportedContentCard({ content, compact = false, intel, size = 'd
             {content.title}
           </h3>
           {articleLink ? (
-            <Link to={articleLink} className="font-body text-xs font-semibold text-primary hover:text-[#b05a35] transition-colors mt-auto pt-1">
+            <Link to={articleLink} className="font-body text-xs font-semibold text-primary hover:text-[#9C4624] transition-colors mt-auto pt-1">
               See this story →
             </Link>
           ) : (
@@ -237,12 +237,12 @@ export function ImportedContentCard({ content, compact = false, intel, size = 'd
               <AreYouThisFounderCTA
                 founder={founder!}
                 initialLabel="Publish your story, Free!"
-                initialClassName="font-body text-sm font-semibold text-primary hover:text-[#b05a35] transition-colors flex items-center gap-1.5"
+                initialClassName="font-body text-sm font-semibold text-primary hover:text-[#9C4624] transition-colors flex items-center gap-1.5"
               />
             ) : (
               <Link
                 to="/dashboard/publish"
-                className="font-body text-[10px] font-semibold text-primary hover:text-[#b05a35] transition-colors flex items-center gap-1"
+                className="font-body text-[10px] font-semibold text-primary hover:text-[#9C4624] transition-colors flex items-center gap-1"
               >
                 <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />

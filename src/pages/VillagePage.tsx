@@ -250,7 +250,7 @@ export function VillagePage() {
           <div className="flex justify-center">
             <Link
               to="/join"
-              className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Join The Culo Village →
             </Link>

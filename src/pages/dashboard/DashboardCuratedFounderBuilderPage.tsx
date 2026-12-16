@@ -945,7 +945,7 @@ export function DashboardCuratedFounderBuilderPage() {
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               View public profile ↗
             </a>
@@ -993,7 +993,7 @@ export function DashboardCuratedFounderBuilderPage() {
               type="button"
               onClick={() => void handleNext()}
               disabled={saving}
-              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
             >
               {saving ? 'Saving…' : step === 2 ? 'Save & Publish ✓' : 'Next →'}
             </button>

@@ -36,7 +36,7 @@ function NotFound() {
         <p className="font-body text-muted mb-8">
           This collection doesn't have enough published stories yet to be worth a page of its own.
         </p>
-        <Link to="/stories" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors">
+        <Link to="/stories" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors">
           Browse All Stories
         </Link>
       </div>

@@ -104,7 +104,7 @@ function GroupHeading({
       {count > 4 && (
         <button
           onClick={() => onViewAll(tabKey)}
-          className="font-body text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+          className="font-body text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
         >
           View all {count} →
         </button>
@@ -602,7 +602,7 @@ export function ArchivePage() {
             </p>
             <Link
               to="/join"
-              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Start with The Culo Village →
             </Link>

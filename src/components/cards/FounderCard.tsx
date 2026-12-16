@@ -134,7 +134,7 @@ export function FounderCard({ founder, business, variant = 'default', className 
 
           <Link
             to={founderUrl}
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
           >
             View Profile →
           </Link>
@@ -229,7 +229,7 @@ export function FounderCard({ founder, business, variant = 'default', className 
 
         <Link
           to={founderUrl}
-          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-[#b05a35] transition-colors"
+          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
         >
           View Profile →
         </Link>

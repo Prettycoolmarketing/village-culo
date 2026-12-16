@@ -49,7 +49,7 @@ function BusinessNotFound({ slug }: { slug: string }) {
         </p>
         <p className="font-body text-sm text-muted mb-8">It may not have been published yet, or the URL may have changed.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link to="/businesses" className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+          <Link to="/businesses" className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
             Browse Businesses
           </Link>
           <Link to="/" className="px-5 py-2.5 border border-border text-charcoal text-sm font-medium rounded-xl hover:border-primary hover:text-primary transition-colors">
@@ -72,7 +72,7 @@ function OfferCard({ offer, businessName }: { offer: Business['offers'][number];
         href={normalizeUrl(offer.ctaUrl)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors self-start"
+        className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors self-start"
         aria-label={`${offer.ctaLabel} — ${businessName}`}
       >
         {offer.ctaLabel}
@@ -255,7 +255,7 @@ export function BusinessProfilePage() {
           {isOwner && (
             <Link
               to={`/dashboard/profile?tab=businesses&businessId=${business.id}`}
-              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-[#b05a35] transition-colors"
+              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-[#9C4624] transition-colors"
             >
               ✎ Edit this business
             </Link>
@@ -457,7 +457,7 @@ export function BusinessProfilePage() {
                             href={normalizeUrl(service.ctaUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                            className="inline-flex items-center gap-1 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
                             aria-label={`${service.ctaLabel} — ${service.name}`}
                           >
                             {service.ctaLabel}
@@ -569,7 +569,7 @@ export function BusinessProfilePage() {
                                 href={prog.applicationUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
                               >
                                 Apply ↗
                               </a>
@@ -612,7 +612,7 @@ export function BusinessProfilePage() {
                                 storyId={rec.storyId}
                                 businessWebsite={business.website}
                                 sourcePage="business"
-                                className="font-body text-xs font-semibold text-primary hover:text-[#b05a35] transition-colors mt-2 block"
+                                className="font-body text-xs font-semibold text-primary hover:text-[#9C4624] transition-colors mt-2 block"
                               />
                             )}
                           </div>
@@ -716,7 +716,7 @@ export function BusinessProfilePage() {
                 <div className="flex justify-center">
                   <Link
                     to="/onboarding"
-                    className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                    className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
                   >
                     Join The Culo Village →
                   </Link>
@@ -752,7 +752,7 @@ export function BusinessProfilePage() {
                       href={normalizeUrl(business.offers[0].ctaUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block text-center px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                      className="block text-center px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
                       aria-label={`${business.offers[0].ctaLabel} — ${business.name}`}
                     >
                       {business.offers[0].ctaLabel}
@@ -876,19 +876,19 @@ export function BusinessProfilePage() {
                         <dd className="flex flex-col gap-1.5">
                           {business.website && (
                             <a href={normalizeUrl(business.website)} target="_blank" rel="noopener noreferrer"
-                              className="text-primary hover:text-[#b05a35] transition-colors text-sm font-medium">
+                              className="text-primary hover:text-[#9C4624] transition-colors text-sm font-medium">
                               {websiteHostname} ↗
                             </a>
                           )}
                           {business.instagram && (
                             <a href={normalizeUrl(business.instagram)} target="_blank" rel="noopener noreferrer"
-                              className="text-primary hover:text-[#b05a35] transition-colors text-sm">
+                              className="text-primary hover:text-[#9C4624] transition-colors text-sm">
                               Instagram ↗
                             </a>
                           )}
                           {business.linkedin && (
                             <a href={normalizeUrl(business.linkedin)} target="_blank" rel="noopener noreferrer"
-                              className="text-primary hover:text-[#b05a35] transition-colors text-sm">
+                              className="text-primary hover:text-[#9C4624] transition-colors text-sm">
                               LinkedIn ↗
                             </a>
                           )}

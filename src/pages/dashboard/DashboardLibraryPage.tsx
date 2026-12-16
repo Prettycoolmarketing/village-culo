@@ -136,7 +136,7 @@ function LibraryDetailPane({ item, onClose, onSave, onDuplicated, onDeleted }: L
           {saved && <span className="text-xs text-green-600">Saved ✓</span>}
           {saveError && <span className="text-xs text-red-600">{saveError}</span>}
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-2.5 py-1 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-2.5 py-1 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           <OverflowMenu

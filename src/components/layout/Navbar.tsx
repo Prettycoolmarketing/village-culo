@@ -169,7 +169,7 @@ export function Navbar({ dark = false }: { dark?: boolean }) {
             <div className="hidden lg:flex items-center gap-4">
               <Link
                 to="/culocreatives"
-                className="whitespace-nowrap px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors"
+                className="whitespace-nowrap px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors"
               >
                 CULO in Canva
               </Link>
@@ -248,7 +248,7 @@ export function Navbar({ dark = false }: { dark?: boolean }) {
               <Link
                 to="/culocreatives"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2.5 bg-primary text-white text-sm font-medium rounded-xl text-center hover:bg-[#b05a35] transition-colors"
+                className="block px-3 py-2.5 bg-primary text-white text-sm font-medium rounded-xl text-center hover:bg-[#9C4624] transition-colors"
               >
                 CULO in Canva
               </Link>

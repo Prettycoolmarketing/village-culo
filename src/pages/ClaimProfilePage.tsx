@@ -455,7 +455,7 @@ function InstantClaimForm({ founder, skipVerification, claimKey }: { founder: Re
             <button
               type="submit"
               disabled={submitting}
-              className="px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+              className="px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
             >
               {submitting ? 'Creating your account…' : 'Claim my profile'}
             </button>

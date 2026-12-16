@@ -175,7 +175,7 @@ export function LibraryPage() {
                 </p>
                 <button
                   onClick={() => { setQuery(''); setProductType(''); setStatus('') }}
-                  className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors"
+                  className="px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors"
                 >
                   Clear filters
                 </button>

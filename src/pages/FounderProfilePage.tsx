@@ -55,7 +55,7 @@ function FounderNotFound({ slug }: { slug: string }) {
         </p>
         <p className="font-body text-sm text-muted mb-8">They may not have published yet, or the URL may have changed.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link to="/founders" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors">Browse All Founders</Link>
+          <Link to="/founders" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors">Browse All Founders</Link>
           <Link to="/" className="px-5 py-2.5 border border-border text-charcoal text-sm font-medium rounded-xl hover:border-primary hover:text-primary transition-colors">Back to Village</Link>
         </div>
       </div>
@@ -620,7 +620,7 @@ export function FounderProfilePage() {
                 <AreYouThisFounderCTA
                   founder={founder}
                   initialLabel="Claim your profile to publish instantly"
-                  initialClassName="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                  initialClassName="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
                 />
               ) : (
                 <CreateWithCuloCTA variant="button" size="lg" label="Publish your content in The Culo Village" />
@@ -807,7 +807,7 @@ export function FounderProfilePage() {
                             storyId={rec.storyId}
                             businessWebsite={getBusiness(rec.businessId)?.website}
                             sourcePage="founder"
-                            className="font-body text-xs font-semibold text-primary hover:text-[#b05a35] transition-colors mt-2 block"
+                            className="font-body text-xs font-semibold text-primary hover:text-[#9C4624] transition-colors mt-2 block"
                           />
                         )}
                       </li>
@@ -833,7 +833,7 @@ export function FounderProfilePage() {
                         <p className="font-body text-sm text-muted leading-relaxed">{entry.description}</p>
                         {entry.linkUrl && (
                           <a href={normalizeUrl(entry.linkUrl)} target="_blank" rel="noopener noreferrer"
-                            className="mt-1.5 inline-block text-sm font-medium text-primary hover:text-[#b05a35] transition-colors">
+                            className="mt-1.5 inline-block text-sm font-medium text-primary hover:text-[#9C4624] transition-colors">
                             {entry.linkLabel ?? 'Learn more'} →
                           </a>
                         )}
@@ -921,7 +921,7 @@ export function FounderProfilePage() {
                           </Link>
                           <p className="font-body text-sm text-muted mt-0.5">{episodes.length} episode{episodes.length === 1 ? '' : 's'}</p>
                         </div>
-                        <Link to={`/series/${series.slug}`} className="font-body text-sm font-medium text-primary hover:text-[#b05a35] transition-colors shrink-0">
+                        <Link to={`/series/${series.slug}`} className="font-body text-sm font-medium text-primary hover:text-[#9C4624] transition-colors shrink-0">
                           See All →
                         </Link>
                       </div>

@@ -276,7 +276,7 @@ export function PcmClientDetailPage() {
           placeholder="Anything the team needs to know about this client…"
         />
         <div className="mt-3 flex items-center gap-3">
-          <button onClick={saveNotes} className="text-sm font-semibold px-4 py-2 rounded-xl bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors">
+          <button onClick={saveNotes} className="text-sm font-semibold px-4 py-2 rounded-xl bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors">
             Save notes
           </button>
           {notesSaved && <span className="text-xs text-[#5E6B4A]">Saved</span>}

@@ -503,7 +503,7 @@ export function DashboardBulkImportPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+                  className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
                 >
                   Choose a file
                 </button>
@@ -937,7 +937,7 @@ export function DashboardBulkImportPage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               onClick={reset}
-              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Import another batch
             </button>
@@ -968,7 +968,7 @@ export function DashboardBulkImportPage() {
               type="button"
               onClick={handleValidate}
               disabled={!raw.trim()}
-              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors disabled:opacity-40"
+              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors disabled:opacity-40"
             >
               Validate JSON →
             </button>
@@ -979,7 +979,7 @@ export function DashboardBulkImportPage() {
               type="button"
               onClick={() => setStep(2)}
               disabled={!validation?.isValid}
-              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Configure Import →
             </button>
@@ -992,7 +992,7 @@ export function DashboardBulkImportPage() {
                 type="button"
                 onClick={() => void handleImport()}
                 disabled={importing}
-                className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                className="px-6 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
               >
                 {importing ? `Importing ${validation?.founderCount ?? ''} founders…` : `Import ${validation?.founderCount ?? ''} Founders ✓`}
               </button>

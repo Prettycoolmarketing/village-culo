@@ -40,7 +40,7 @@ function WelcomeTab() {
           href={CULO_CANVA_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex justify-center sm:inline-flex items-center gap-2 px-6 py-4 sm:py-3 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors w-full sm:w-auto sm:shrink-0"
+          className="flex justify-center sm:inline-flex items-center gap-2 px-6 py-4 sm:py-3 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors w-full sm:w-auto sm:shrink-0"
         >
           What to expect…
         </a>
@@ -98,7 +98,7 @@ function FeedbackTab({
           </p>
           <button
             onClick={() => setShowComingSoon(true)}
-            className="inline-flex px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors"
+            className="inline-flex px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] transition-colors"
           >
             Join the Culo Creatives waitlist
           </button>
@@ -143,7 +143,7 @@ function FeedbackTab({
               <button
                 onClick={() => void handleSubmit()}
                 disabled={!answer.trim() || submitting}
-                className="mt-4 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="mt-4 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {submitting ? 'Submitting…' : 'Submit feedback'}
               </button>

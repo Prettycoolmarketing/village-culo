@@ -127,7 +127,7 @@ export function FounderSocialLinks({ founder, bookingUrl }: { founder: Founder; 
     <div className="flex items-center gap-2 flex-wrap">
       {bookingUrl && (
         <a href={normalizeUrl(bookingUrl)} target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-white text-sm font-medium hover:bg-[#b05a35] transition-colors"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-white text-sm font-medium hover:bg-[#9C4624] transition-colors"
           aria-label={`Book a call with ${founder.name}`}>
           <CalendarIcon /><span>Book a call</span>
         </a>

@@ -37,7 +37,7 @@ const SITUATIONS = [
 const ARCHETYPES = ['Talking Head', 'Quick Rhythm', 'Voice over', 'Static Posts', 'Ai Generated', 'Carousels & Captions']
 
 const btnPrimary =
-  'inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors'
+  'inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors'
 const btnDark =
   'inline-flex items-center justify-center px-7 py-3.5 bg-charcoal text-white text-sm font-semibold rounded-xl hover:bg-[#1a1815] transition-colors'
 

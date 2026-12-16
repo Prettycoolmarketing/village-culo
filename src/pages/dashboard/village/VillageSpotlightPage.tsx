@@ -384,7 +384,7 @@ function EditorialForm({ draft, onChange, onSave, onCancel }: {
       </div>
 
       <div className="flex items-center gap-3 pt-2 border-t border-[#E8E4DD]">
-        <button onClick={onSave} className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors">
+        <button onClick={onSave} className="px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] transition-colors">
           Save
         </button>
         <button onClick={onCancel} className="px-4 py-2.5 text-sm text-[#6B7280] hover:text-[#2D2A26] transition-colors">
@@ -435,7 +435,7 @@ function EditorialPanel() {
         {!draft && (
           <button
             onClick={() => setDraft(newEditorialFeature('founder-spotlight'))}
-            className="px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] transition-colors shrink-0"
+            className="px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] transition-colors shrink-0"
           >
             + New Feature
           </button>

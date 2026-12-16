@@ -179,7 +179,7 @@ export function CapoTeamPage() {
               {ASSIGNABLE_ROLES.filter(r => r !== 'founder').map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
             </select>
             <button onClick={() => void handleAdd()} disabled={adding || !addEmail.trim()}
-              className="px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors shrink-0">
+              className="px-4 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-50 transition-colors shrink-0">
               {adding ? 'Adding…' : 'Add'}
             </button>
           </div>

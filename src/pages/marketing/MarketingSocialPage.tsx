@@ -250,7 +250,7 @@ export function MarketingSocialPage() {
               <p className="font-heading text-xl font-bold text-charcoal">Village Creatives</p>
               <p className="font-body text-muted text-sm mt-1 mb-2">Archive published + socials run.</p>
               <p className="font-heading text-lg font-bold text-charcoal mb-4">$3,900 AUD / month</p>
-              <button onClick={() => setQuote('creatives')} className="mt-auto inline-flex w-full items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+              <button onClick={() => setQuote('creatives')} className="mt-auto inline-flex w-full items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
                 Get your quote →
               </button>
             </div>
@@ -258,7 +258,7 @@ export function MarketingSocialPage() {
               <p className="font-heading text-xl font-bold text-charcoal">Full Service</p>
               <p className="font-body text-muted text-sm mt-1 mb-2">Everything, plus a shoot every 4 weeks.</p>
               <p className="font-heading text-lg font-bold text-charcoal mb-4">$4,788 AUD / month</p>
-              <button onClick={() => setQuote('full')} className="mt-auto inline-flex w-full items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors">
+              <button onClick={() => setQuote('full')} className="mt-auto inline-flex w-full items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
                 Get your quote →
               </button>
             </div>

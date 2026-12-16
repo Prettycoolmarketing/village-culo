@@ -173,7 +173,7 @@ export function SeriesDetail({ series, founderId, onBack, onChanged, onDeleted }
 
         <div className="flex items-center gap-3">
           <button onClick={() => void handleSave()} disabled={saving}
-            className="px-5 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors">
+            className="px-5 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors">
             {saving ? 'Saving…' : 'Save'}
           </button>
           {saved && <p className="text-sm text-green-600 font-medium">Saved ✓</p>}

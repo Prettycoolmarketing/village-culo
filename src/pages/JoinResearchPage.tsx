@@ -113,7 +113,7 @@ export function JoinResearchPage() {
               <button
                 onClick={() => void handleRunResearch()}
                 disabled={phase === 'researching'}
-                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
               >
                 {phase === 'researching' ? 'Researching…' : 'Run research'}
               </button>
@@ -135,7 +135,7 @@ export function JoinResearchPage() {
                 </button>
                 <button
                   onClick={() => navigate('/dashboard/import-content', { replace: true })}
-                  className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#b05a35] transition-colors"
+                  className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors"
                 >
                   Skip for now
                 </button>
@@ -152,7 +152,7 @@ export function JoinResearchPage() {
               <button
                 onClick={() => void handleWrite()}
                 disabled={phase === 'writing'}
-                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#b05a35] disabled:opacity-60 transition-colors"
+                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
               >
                 {phase === 'writing' ? 'Writing…' : 'Write article and bio'}
               </button>
@@ -177,7 +177,7 @@ export function JoinResearchPage() {
               </p>
               <button
                 onClick={() => navigate('/dashboard/import-content', { replace: true })}
-                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#b05a35] transition-colors"
+                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors"
               >
                 Next: Import your posts →
               </button>
@@ -189,7 +189,7 @@ export function JoinResearchPage() {
               {error && <p className="font-body text-sm text-red-600 mb-4">{error}</p>}
               <button
                 onClick={() => void handleRunResearch()}
-                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#b05a35] transition-colors"
+                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors"
               >
                 Try again
               </button>

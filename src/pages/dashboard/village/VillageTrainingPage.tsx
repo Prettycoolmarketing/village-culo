@@ -724,7 +724,7 @@ export function VillageTrainingPage() {
           <a
             href="/templates/founder-candidates-template.xlsx"
             download
-            className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
+            className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors"
           >
             Download the template →
           </a>
@@ -759,7 +759,7 @@ export function VillageTrainingPage() {
           href="https://www.culovillage.com/culocreatives"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors mt-1"
+          className="inline-flex text-xs font-semibold px-4 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors mt-1"
         >
           See the full "How CULO in Canva" page →
         </a>

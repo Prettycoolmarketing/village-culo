@@ -201,7 +201,7 @@ export function DashboardLoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-60 transition-colors mt-1"
+                  className="w-full py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors mt-1"
                 >
                   {loading
                     ? (mode === 'signin' ? 'Signing in…' : 'Creating account…')

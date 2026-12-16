@@ -496,7 +496,7 @@ export function IdeaDetailPage() {
                   <div className="flex flex-col gap-2">
                     <Link
                       to="/stories"
-                      className="block text-center px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors"
+                      className="block text-center px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors"
                     >
                       Browse all Stories
                     </Link>

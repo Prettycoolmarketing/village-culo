@@ -87,7 +87,7 @@ export function ArticlePage() {
         <div className="text-center max-w-md">
           <h1 className="font-heading text-2xl font-semibold text-charcoal mb-3">Article not found</h1>
           <p className="font-body text-muted mb-8">This article may not be published yet, or the link may have changed.</p>
-          <Link to="/founders" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors">
+          <Link to="/founders" className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors">
             Browse Founders
           </Link>
         </div>

@@ -80,7 +80,7 @@ export function VillageBulkImportPage({ embedded = false }: { embedded?: boolean
         </div>
         <Link
           to="/dashboard/bulk-import"
-          className="flex-shrink-0 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+          className="flex-shrink-0 px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           + New Import
         </Link>
@@ -119,7 +119,7 @@ export function VillageBulkImportPage({ embedded = false }: { embedded?: boolean
             </p>
             <Link
               to="/dashboard/bulk-import"
-              className="inline-flex px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="inline-flex px-5 py-2.5 bg-[#B5552E] text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Start first import
             </Link>

@@ -149,7 +149,7 @@ function CuratedEmailsList() {
         </p>
         <button
           onClick={handleCopy}
-          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors"
+          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors"
         >
           {copied ? 'Copied ✓' : 'Copy all emails'}
         </button>
@@ -272,7 +272,7 @@ function MembersPanel({ curatedOnly = false }: { curatedOnly?: boolean }) {
         <button
           onClick={handleExport}
           disabled={sorted.length === 0}
-          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors"
+          className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] disabled:opacity-40 transition-colors"
         >
           Export CSV
         </button>
@@ -622,7 +622,7 @@ function SubscribersPanel() {
             placeholder="Add a subscriber by email"
             className="flex-1 px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E]"
           />
-          <button onClick={() => void handleAdd()} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors shrink-0">
+          <button onClick={() => void handleAdd()} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors shrink-0">
             Add
           </button>
         </div>
@@ -896,7 +896,7 @@ function CampaignsPanel() {
           <button
             onClick={() => void handleSaveDraft()}
             disabled={!subject.trim() || !body.trim()}
-            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-40 transition-colors shrink-0"
+            className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] disabled:opacity-40 transition-colors shrink-0"
           >
             Save draft
           </button>
@@ -940,7 +940,7 @@ function CampaignsPanel() {
                         message={`Send to ${recipientCount ?? 'your entire list of'} people now?`}
                         disabled={sendingId === c.id}
                         onConfirm={() => void handleSend(c.id)}
-                        className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+                        className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
                       />
                     </span>
                   ) : (
@@ -1122,7 +1122,7 @@ function SequencesPanel() {
                 className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#B5552E]"
               />
               <div className="flex items-center gap-2 mt-3">
-                <button onClick={saveStep} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors">Save step</button>
+                <button onClick={saveStep} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors">Save step</button>
                 <button onClick={() => setEditingStep(null)} className="text-xs font-semibold px-3 py-2 rounded-lg text-[#6B7280] bg-[#F3EDE6] hover:bg-[#E8E4DD] transition-colors">Cancel</button>
               </div>
             </div>
@@ -1270,7 +1270,7 @@ function NudgesPanel() {
             className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] resize-y focus:outline-none focus:border-[#B5552E]"
           />
           <div className="flex items-center gap-2 mt-3">
-            <button onClick={saveTemplate} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors">Save</button>
+            <button onClick={saveTemplate} className="text-xs font-semibold px-3 py-2 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors">Save</button>
             <button onClick={() => setEditingTemplate(null)} className="text-xs font-semibold px-3 py-2 rounded-lg text-[#6B7280] bg-[#F3EDE6] hover:bg-[#E8E4DD] transition-colors">Cancel</button>
           </div>
         </div>

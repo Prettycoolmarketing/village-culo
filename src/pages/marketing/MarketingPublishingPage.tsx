@@ -155,7 +155,7 @@ export function MarketingPublishingPage() {
             </p>
             <button
               onClick={openQuote}
-              className="block w-full text-center px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="block w-full text-center px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Get your quote →
             </button>
@@ -265,7 +265,7 @@ export function MarketingPublishingPage() {
             <p className="font-body text-sm text-muted mt-1 mb-6">Plus your one-off Archive Transfer.</p>
             <button
               onClick={openQuote}
-              className="w-full inline-flex justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+              className="w-full inline-flex justify-center px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
               Get your quote →
             </button>

@@ -237,7 +237,7 @@ export function EmailExportPanel() {
                   <button
                     onClick={() => exportSegment(rows, seg.filename)}
                     disabled={withEmail === 0}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#b05a35] transition-colors disabled:opacity-40"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#B5552E] text-white hover:bg-[#9C4624] transition-colors disabled:opacity-40"
                   >
                     Download CSV
                   </button>

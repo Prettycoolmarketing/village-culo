@@ -182,7 +182,7 @@ export function CapoSourcesPage() {
           <button
             onClick={() => void createSource()}
             disabled={!newName.trim() || creatingSource}
-            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
           >
             {creatingSource ? 'Creating…' : 'Create Source'}
           </button>
@@ -233,7 +233,7 @@ export function CapoSourcesPage() {
           <button
             onClick={() => void attachFeaturedIn()}
             disabled={!selected || !selectedSourceId || attaching}
-            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#b05a35] disabled:opacity-50 transition-colors"
+            className="px-4 py-2 bg-[#B5552E] text-white text-sm font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
           >
             {attaching ? 'Attaching…' : 'Attach'}
           </button>

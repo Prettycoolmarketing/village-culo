@@ -76,7 +76,7 @@ export function HeroWidget({ className = '' }: HeroWidgetProps) {
 
           <Link
             to="/join"
-            className="inline-flex items-center justify-center px-6 py-3 mb-10 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 mb-10 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
           >
             Join the Village
           </Link>
@@ -124,7 +124,7 @@ export function HeroWidget({ className = '' }: HeroWidgetProps) {
                 type="submit"
                 className="
                   px-6 py-4 bg-primary text-white font-medium rounded-2xl
-                  hover:bg-[#b05a35] active:bg-[#9a4d2d]
+                  hover:bg-[#9C4624] active:bg-[#9a4d2d]
                   transition-colors flex-shrink-0 shadow-card
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
                 "
@@ -163,7 +163,7 @@ export function HeroWidget({ className = '' }: HeroWidgetProps) {
 
           <Link
             to="/founders"
-            className="inline-flex items-center justify-center px-6 py-3 mt-8 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 mt-8 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
           >
             Explore the Village
           </Link>

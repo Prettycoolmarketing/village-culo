@@ -91,7 +91,7 @@ export function DashboardArchiveFoundPage() {
 
       <Link
         to="/dashboard/profile?tab=content&contentSubTab=ready"
-        className="inline-flex items-center px-6 py-3.5 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#b05a35] transition-colors mb-4"
+        className="inline-flex items-center px-6 py-3.5 bg-[#B5552E] text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors mb-4"
       >
         Your {ARCHIVE_UNLOCK_FREE_COUNT} strongest posts are free, forever
       </Link>

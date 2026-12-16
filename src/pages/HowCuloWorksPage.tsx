@@ -185,7 +185,7 @@ export function HowCuloWorksPage() {
           </p>
           <Link
             to="/join"
-            className="inline-block px-6 py-3 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#b05a35] transition-colors"
+            className="inline-block px-6 py-3 bg-primary text-white text-sm font-medium rounded-xl hover:bg-[#9C4624] transition-colors"
           >
             Claim your profile
           </Link>
