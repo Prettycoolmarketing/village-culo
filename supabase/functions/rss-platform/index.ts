@@ -42,6 +42,18 @@ function escapeXml(s: string): string {
     .replace(/'/g, '&apos;')
 }
 
+// Content360 (the RSS -> LinkedIn auto-poster founders connect from their
+// Profile tab) posts this feed's <title> and <description> back-to-back
+// with no separator of its own, so "TitleBody text" reads as one smashed
+// word on LinkedIn. Ending the title with ": " fixes that at the source,
+// for every platform reading this feed, without relying on Content360 ever
+// adding a separator itself.
+function titleWithSeparator(title: string): string {
+  const trimmed = title.trim()
+  if (!trimmed) return trimmed
+  return /[:?!.]$/.test(trimmed) ? `${trimmed} ` : `${trimmed}: `
+}
+
 function toRfc822(iso: string): string {
   return new Date(iso).toUTCString()
 }
@@ -98,7 +110,7 @@ serve(async () => {
       ? `<media:content url="${escapeXml(absImage)}" medium="image" />`
       : ''
     return `    <item>
-      <title>${escapeXml(s.title)}</title>
+      <title>${escapeXml(titleWithSeparator(s.title))}</title>
       <link>${escapeXml(link)}</link>
       <guid isPermaLink="false">${guid}</guid>
       <pubDate>${pubDate}</pubDate>
