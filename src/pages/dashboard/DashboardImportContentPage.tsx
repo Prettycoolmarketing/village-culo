@@ -879,8 +879,13 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
   // asks the AI for real Q&A pairs inferred from the Blog/transcript text —
   // genuine reader questions the content implies, not a keyword-templated
   // question with a sentence bolted on as the "answer."
-  useEffect(() => {
-    if (shapeTrigger === 0) return
+  // Shared by the "Shape these as Q&A" button (under the Blog field, via
+  // shapeTrigger bumping) and the Village Intelligence panel's own "Re-
+  // analyse Q&A" button below — previously only the former could ever run
+  // this, so a founder re-analysing from the panel after editing the Blog
+  // had no way to also refresh the Q&A without scrolling back down to a
+  // different button.
+  function runShapeQa() {
     const result = villageContentIntelligenceService.analyse(importedContentToInput(draft))
     void villageContentIntelligenceService.upsert(result)
     setIntel(result)
@@ -888,8 +893,14 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
     for (const t of [...result.primaryTopics, ...result.secondaryTopics]) onAddTopic(t)
     const combinedText = [draft.description, draft.transcriptText].filter(Boolean).join(' ')
     setShapingQa(true)
-    const founderName = getFounder(draft.founderId)?.name
-    void extractFaqsAI({ title: draft.title, text: combinedText, founderName }).then(({ pairs }) => {
+    const founder = getFounder(draft.founderId)
+    // The founder's own Voice & Brand Brief — e.g. Shakas's asks to be
+    // positioned as an authority on what she writes about while also
+    // building Pretty Cool Marketing — passed through so Q&A generation
+    // follows the same brief every other AI writer on this page already
+    // respects, instead of being the one that ignores it.
+    const positioningNote = [founder?.insightBrief, founder?.voiceBrief].filter(Boolean).join('\n\n') || undefined
+    void extractFaqsAI({ title: draft.title, text: combinedText, founderName: founder?.name, positioningNote }).then(({ pairs }) => {
       setShapingQa(false)
       if (!pairs) return
       setBlogQaPairs(pairs)
@@ -899,6 +910,11 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
         return next
       })
     })
+  }
+
+  useEffect(() => {
+    if (shapeTrigger === 0) return
+    runShapeQa()
     requestAnimationFrame(() => containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shapeTrigger])
@@ -988,14 +1004,29 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
             {intel && <span className="font-normal text-[#9CA3AF] ml-1">— {intel.primaryTopics.length} topics{intel.intent ? ` · ${intel.intent}` : ''}</span>}
           </button>
         </div>
-        <button
-          type="button"
-          onClick={handleAnalyse}
-          disabled={analysing}
-          className="px-3 py-1.5 text-[10px] font-semibold border border-[#E8E4DD] text-[#6B7280] rounded-lg hover:border-[#B5552E] hover:text-[#B5552E] transition-colors disabled:opacity-50"
-        >
-          {analysing ? 'Analysing…' : intel ? 'Re-analyse topics' : 'Analyse Content'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAnalyse}
+            disabled={analysing}
+            className="px-3 py-1.5 text-[10px] font-semibold border border-[#E8E4DD] text-[#6B7280] rounded-lg hover:border-[#B5552E] hover:text-[#B5552E] transition-colors disabled:opacity-50"
+          >
+            {analysing ? 'Analysing…' : intel ? 'Re-analyse topics' : 'Analyse Content'}
+          </button>
+          {/* Lets Q&A be refreshed right here too — before this, the only
+              way to re-run it was the separate "Shape these as Q&A" button
+              under the Blog field, which read as unrelated to this panel
+              (confirmed live: a founder expected "Re-analyse" here to also
+              cover the Q&A). */}
+          <button
+            type="button"
+            onClick={runShapeQa}
+            disabled={shapingQa}
+            className="px-3 py-1.5 text-[10px] font-semibold border border-[#E8E4DD] text-[#6B7280] rounded-lg hover:border-[#B5552E] hover:text-[#B5552E] transition-colors disabled:opacity-50"
+          >
+            {shapingQa ? 'Re-analysing Q&A…' : 'Re-analyse Q&A'}
+          </button>
+        </div>
       </div>
 
       {open && intel && (

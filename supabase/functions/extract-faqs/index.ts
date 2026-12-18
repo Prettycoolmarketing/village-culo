@@ -28,6 +28,11 @@ interface RequestBody {
   // "the founder" — clearer for a reader and better for AI/search discovery
   // (the founder's own name appearing next to the topic they're known for).
   founderName?: string
+  // The founder's own voiceBrief/insightBrief (Profile → Voice & Brand
+  // Brief), passed through verbatim. May ask for things like "position me
+  // as an authority on this topic" or "mention my business" — advisory
+  // only, never license to invent a fact the source text doesn't support.
+  positioningNote?: string
 }
 
 interface FaqPair {
@@ -48,6 +53,7 @@ Rules:
 - Exactly one pair is the exception to that: pick the single question this piece's target audience is most likely to actually search for or ask an AI assistant, and answer it in 3 to 5 sentences that synthesize the founder's fuller thinking from across the whole piece, not just one line of it. This is the pair a reader (or an AI answer engine) should come away from actually understanding, not just a quick fact — it also has to read as a complete, standalone answer with no reference to "this piece"/"this post," since these FAQs also surface unscoped on the founder's own profile page, not only next to the content they came from. Mark this one pair with "cornerstone": true.
 - When the founder's name is supplied and a question/answer needs to refer to them in the third person, use their actual name (e.g. "What editing app does Shakas use?" / "Shakas edits on CULO.") instead of a vague "they," "the founder," or "the creator" — it reads more specifically and gives search engines/AI assistants a real name to connect to the topic. Don't force the name into every single sentence if it reads awkwardly repeated; once naturally per pair is enough.
 - Never use a gendered pronoun ("he," "his," "him," "she," "her," "hers") for the founder — their gender is never supplied here, and guessing from a name has produced a confirmed wrong guess in production. When a second reference is needed instead of repeating the name, use "they"/"their" rather than guessing a gendered pronoun.
+- When a POSITIONING NOTE is supplied, let it bias *which* questions you pick and how you frame the answers — e.g. favoring the angle that shows the founder's expertise on this topic, or naming their business where the source text genuinely supports doing so — but it never licenses inventing a fact, a credential, or a business detail the source text doesn't actually support. If the note asks for something the text gives you nothing to back up, ignore that part rather than fabricating it.
 
 If the text is too thin to honestly support any real FAQ (a single generic sentence, nothing specific), return an empty pairs array rather than inventing filler.
 
@@ -67,6 +73,7 @@ serve(async (req) => {
     const userContent = [
       body.founderName ? `FOUNDER NAME: ${body.founderName}` : '',
       body.title ? `TITLE: ${body.title}` : '',
+      body.positioningNote?.trim() ? `POSITIONING NOTE:\n${body.positioningNote.trim()}` : '',
       `CONTENT:\n${body.text}`,
     ].filter(Boolean).join('\n\n')
 

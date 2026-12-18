@@ -1386,7 +1386,17 @@ export interface FaqPair {
 // category matching) — see extract-faqs's own notes for why: a keyword
 // matcher can never infer "what editing app do founders use?" from a
 // caption that only ever says "I'm editing this on CULO."
-export async function extractFaqsAI(input: { title?: string; text: string; founderName?: string }): Promise<{ pairs?: FaqPair[]; error?: string }> {
+export async function extractFaqsAI(input: {
+  title?: string
+  text: string
+  founderName?: string
+  // The founder's own voiceBrief/insightBrief, passed through as-is — lets
+  // a founder who's told CULO (via Voice & Brand Brief) to position them as
+  // a topic authority and/or promote a specific business have that same
+  // intent shape the Q&A it writes, instead of Q&A generation being the one
+  // AI writer on this page that ignores the brief entirely.
+  positioningNote?: string
+}): Promise<{ pairs?: FaqPair[]; error?: string }> {
   if (!isSupabaseConfigured || !supabase) return { error: 'Not available in this environment' }
   const { data, error } = await supabase.functions.invoke<{ pairs?: FaqPair[]; error?: string }>('extract-faqs', { body: input })
   if (error) return { error: await functionErrorMessage(error, 'AI request failed.') }
