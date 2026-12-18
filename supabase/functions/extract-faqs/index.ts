@@ -29,11 +29,18 @@ interface RequestBody {
   // (the founder's own name appearing next to the topic they're known for).
   founderName?: string
   // The founder's own voiceBrief/insightBrief (Profile → Voice & Brand
-  // Brief), passed through verbatim. May ask for things like "position me
-  // as an authority on this topic" or "mention my business" — advisory
-  // only, never license to invent a fact the source text doesn't support.
+  // Brief). May ask for things like "position me as an authority on this
+  // topic" or "mention my business" — advisory only, never license to
+  // invent a fact the source text doesn't support. Truncated below: a full
+  // brief can run 100k+ characters (confirmed live for one founder, ~130k
+  // combined), which drowned out the actual CONTENT in the prompt and made
+  // the model return an empty pairs array even for content that clearly
+  // supported real FAQs — this only needs the positioning intent, not the
+  // whole document.
   positioningNote?: string
 }
+
+const MAX_POSITIONING_NOTE_CHARS = 2000
 
 interface FaqPair {
   question: string
@@ -73,7 +80,7 @@ serve(async (req) => {
     const userContent = [
       body.founderName ? `FOUNDER NAME: ${body.founderName}` : '',
       body.title ? `TITLE: ${body.title}` : '',
-      body.positioningNote?.trim() ? `POSITIONING NOTE:\n${body.positioningNote.trim()}` : '',
+      body.positioningNote?.trim() ? `POSITIONING NOTE:\n${body.positioningNote.trim().slice(0, MAX_POSITIONING_NOTE_CHARS)}` : '',
       `CONTENT:\n${body.text}`,
     ].filter(Boolean).join('\n\n')
 
