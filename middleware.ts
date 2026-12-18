@@ -216,12 +216,35 @@ function notFoundResponse(path) {
   return new Response(html, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } })
 }
 
+// Mirrors src/utils/affiliateLinks.tsx's applyInlineLinks — this file can't
+// import from src/, so the [text](url) parsing is duplicated here. Without
+// this, a deliberate editorial link (e.g. a story linking to a related
+// article or a business profile) rendered as real text here before — now
+// that blog bodies can contain [text](url) syntax, every crawler reading
+// this snapshot would otherwise see the literal bracket syntax as plain
+// text instead of a link.
+const INLINE_LINK_PATTERN = /\[([^\]]+)\]\((\/[^\s)]+|https?:\/\/[^\s)]+)\)/g
+function textToHtmlWithLinks(text) {
+  const parts = String(text ?? '').split(INLINE_LINK_PATTERN)
+  if (parts.length === 1) return escapeHtml(text)
+  let html = ''
+  for (let i = 0; i < parts.length; i += 3) {
+    html += escapeHtml(parts[i] ?? '')
+    const anchorText = parts[i + 1]
+    const href = parts[i + 2]
+    if (anchorText === undefined || href === undefined) continue
+    const isInternal = href.startsWith('/')
+    html += `<a href="${escapeHtml(href)}"${isInternal ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escapeHtml(anchorText)}</a>`
+  }
+  return html
+}
+
 function textToParagraphs(text) {
   return (text || '')
     .split(/\n{2,}/)
     .map(p => p.trim())
     .filter(Boolean)
-    .map(p => `<p>${escapeHtml(p)}</p>`)
+    .map(p => `<p>${textToHtmlWithLinks(p)}</p>`)
     .join('\n')
 }
 
