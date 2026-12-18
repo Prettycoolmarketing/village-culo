@@ -994,7 +994,7 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
           disabled={analysing}
           className="px-3 py-1.5 text-[10px] font-semibold border border-[#E8E4DD] text-[#6B7280] rounded-lg hover:border-[#B5552E] hover:text-[#B5552E] transition-colors disabled:opacity-50"
         >
-          {analysing ? 'Analysing…' : intel ? 'Re-analyse' : 'Analyse Content'}
+          {analysing ? 'Analysing…' : intel ? 'Re-analyse topics' : 'Analyse Content'}
         </button>
       </div>
 
