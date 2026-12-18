@@ -383,9 +383,9 @@ ${items.length > 0 ? `<ul>\n${items.map((i: any) => `<li><a href="/library/${esc
       const description = 'How CULO finds, verifies and publishes founder stories — the research, the editorial standard, and how to get listed.'
       const faqs = [
         { q: 'What is CULO Village?', a: 'CULO Village is a directory of Australian founders, their stories and the work they’ve already made, brought together in one place built to be found by search engines and AI tools.' },
-        { q: 'How are founder profiles researched?', a: 'CULO finds what’s genuinely public and verifiable about a founder, then writes only from what that research confirmed — every piece is audited a second time and reviewed by a real person before it publishes.' },
+        { q: 'How are founder profiles researched?', a: 'CULO finds what’s genuinely public and verifiable about a founder, then writes only from what that research confirmed — every piece is audited a second time. A clean audit can publish automatically; anything the audit flags waits for a real person to review first.' },
         { q: 'Can I edit or remove my profile?', a: 'Yes — full control, any time, free.' },
-        { q: 'Does CULO ever publish anything I didn’t say or do?', a: 'No — every piece is sourced, reviewed, and attributed; nothing is invented.' },
+        { q: 'Does CULO ever publish anything I didn’t say or do?', a: 'No — every piece is sourced and attributed to the founder, never stated as flat fact; nothing is invented.' },
       ]
       const jsonLd = {
         '@context': 'https://schema.org', '@type': 'FAQPage',
