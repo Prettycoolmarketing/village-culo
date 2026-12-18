@@ -958,6 +958,10 @@ export function OnboardingPage() {
       slug: founderSlugVal,
       name: draft.name,
       bio: draft.bio,
+      // Required to get past the Profile step (see the review-step guard
+      // below), so this is always a real, founder-written bio — protect it
+      // from being overwritten if staff later run research on this record.
+      bioManuallySet: true,
       avatar: draft.avatar || '/placeholders/village-founder.svg',
       coverImage: draft.coverImage || undefined,
       location,

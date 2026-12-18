@@ -390,6 +390,13 @@ export interface Founder {
   // carries none of the same entity-resolution weight.
   alternateName?: string
   bio: string
+  // True once a human (the founder or staff) has deliberately typed or
+  // changed this bio — including clearing it to blank on purpose. Every
+  // automatic AI writer must check this before overwriting bio; it's set
+  // only when the bio itself actually changed, never just because some
+  // other profile field was saved, and a blank initial bio (skipped during
+  // signup) leaves this unset so AI can still write one later.
+  bioManuallySet?: boolean
   avatar: string
   coverImage?: string
   location: Location

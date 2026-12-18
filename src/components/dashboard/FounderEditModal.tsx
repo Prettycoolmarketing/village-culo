@@ -799,8 +799,18 @@ function BioDraftBlock({ founder, onUseBio, onSaved, onDeleted, items, itemsLoad
     // textarea itself instead, same as a pass, just not saved to the
     // database yet: it only actually goes live once Save Changes is
     // clicked, same as any other hand-edit to that field.
-    if (result.item.auto_publish_allowed) {
+    // A manually-set bio (founder or staff deliberately wrote or cleared
+    // it) only gets replaced on explicit confirmation — and even then, the
+    // result lands in the textarea as a draft the way a blocked run always
+    // has, not straight into the real record, so a confirm-then-regret
+    // can't happen silently. An unset bio keeps the original auto-persist
+    // behavior.
+    if (result.item.auto_publish_allowed && !founder.bioManuallySet) {
       void persistBio(result.item.draft_content.body)
+    } else if (result.item.auto_publish_allowed && founder.bioManuallySet) {
+      if (window.confirm('This founder already has a manually-written bio. Replace it with this AI-written version? It will stay as a draft until you save.')) {
+        onUseBio(result.item.draft_content.body)
+      }
     } else {
       onUseBio(result.item.draft_content.body)
     }
@@ -958,10 +968,16 @@ const ProfileTab = forwardRef<ProfileTabHandle, { founder: Founder; onSaved: (f:
     setSaving(true); setSaveError(null); setSaved(false)
     const location = locations.find(l => l.id === locationId) ?? founder.location
     const industry = industries.find(i => i.id === industryId) ?? founder.industry
+    const trimmedBio = bio.trim()
+    // Only flips when staff actually changed the bio in this form — saving
+    // an unrelated field (location, a social link) must not lock research
+    // out of ever writing a bio for this founder.
+    const bioManuallySet = founder.bioManuallySet || trimmedBio !== founder.bio
     const next: Founder = {
       ...founder,
       name: name.trim() || founder.name,
-      bio: bio.trim(),
+      bio: trimmedBio,
+      bioManuallySet,
       location, industry,
       website: website.trim() || undefined,
       linkedin: linkedin.trim() || undefined,

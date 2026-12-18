@@ -1149,8 +1149,12 @@ export function DashboardProfilePage() {
         // profile any more here than it does anywhere else.
         if (bioResult.item.auto_publish_allowed && bioResult.item.draft_content?.body) {
           const latest = getFounder(draft.id) ?? draft
-          await updateFounder({ ...latest, bio: bioResult.item.draft_content.body })
-          setDirectResearchNote('Bio updated from research.')
+          if (!latest.bioManuallySet) {
+            await updateFounder({ ...latest, bio: bioResult.item.draft_content.body })
+            setDirectResearchNote('Bio updated from research.')
+          } else {
+            setDirectResearchNote('You\'ve already written your own bio, so research left it as-is. Edit it above if you want to change it.')
+          }
         } else {
           setDirectResearchNote('Couldn\'t confidently verify who you are from what\'s available — try adding a real link (LinkedIn, website, YouTube) and run again.')
         }
@@ -1377,7 +1381,11 @@ export function DashboardProfilePage() {
     if (!draft) return
     const live = getFounder(draft.id)
     const brief = live?.voiceBrief?.trim()
-    if (!brief || draft.bio.trim().length > 0) return
+    // live.bio.trim().length check alone isn't enough — a founder who
+    // deliberately cleared their bio also reads as empty here, and without
+    // the manual flag this effect would auto-fill it right back in on next
+    // load, silently undoing an intentional edit.
+    if (!brief || draft.bio.trim().length > 0 || live?.bioManuallySet) return
     const flagKey = `culo_v1_bio_autodraft_${draft.id}`
     try { if (localStorage.getItem(flagKey) === '1') return } catch { /* ignore */ }
 
@@ -1846,16 +1854,26 @@ export function DashboardProfilePage() {
     // dead with "Founder not found" the moment that saved. Trimming here
     // means whitespace-only content always normalizes to a real empty
     // string instead of silently persisting as invisible-but-truthy junk.
+    const trimmedBio = draft.bio.trim()
+    // Only flips to true when the bio itself actually changed from what's
+    // live right now — saving this form for an unrelated field (a social
+    // link, a topic) must never mark the bio as manually set, or research
+    // would be locked out of ever writing one for a founder who never
+    // touched this field. Once true, it also protects a bio deliberately
+    // cleared to blank, not just a non-empty one.
+    const bioChanged = trimmedBio !== (live?.bio ?? draft.bio)
+    const bioManuallySet = draft.bioManuallySet || bioChanged
     const toSave: Founder = live
       ? {
           ...draft,
-          bio: draft.bio.trim(),
+          bio: trimmedBio,
+          bioManuallySet,
           voiceBrief: live.voiceBrief,
           voiceBriefUpdatedAt: live.voiceBriefUpdatedAt,
           insightBrief: live.insightBrief,
           insightBriefUpdatedAt: live.insightBriefUpdatedAt,
         }
-      : { ...draft, bio: draft.bio.trim() }
+      : { ...draft, bio: trimmedBio, bioManuallySet }
     const result = await updateFounder(toSave)
     setSaving(false)
     if (result.success) {

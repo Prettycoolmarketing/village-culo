@@ -34,6 +34,9 @@ export function JoinResearchPage() {
   const [error, setError] = useState<string | null>(null)
   const [bioWritten, setBioWritten] = useState(false)
   const [articleWritten, setArticleWritten] = useState(false)
+  const [manualBio, setManualBio] = useState('')
+  const [savingBio, setSavingBio] = useState(false)
+  const [bioSaved, setBioSaved] = useState(false)
 
   // Same cache-sync race as JoinSetupPage/DashboardCreativesPage.
   const [syncTick, setSyncTick] = useState(0)
@@ -43,10 +46,32 @@ export function JoinResearchPage() {
     return () => clearTimeout(timer)
   }, [loading, founder, syncTick])
 
-  if (loading || (!founder && syncTick < 20) || !founder) {
+  if (loading || (!founder && syncTick < 20)) {
     return (
       <main className="min-h-screen bg-background flex items-center justify-center">
         <p className="font-body text-sm text-muted">Loading…</p>
+      </main>
+    )
+  }
+  if (!founder) {
+    // Same real dead-end as JoinSetupPage — this used to fall through to
+    // the exact same "Loading…" text forever once the 10s sync-retry gave
+    // up, with no link anywhere to actually get unstuck.
+    return (
+      <main className="min-h-screen bg-background flex items-center justify-center px-6">
+        <div className="max-w-sm text-center">
+          <p className="font-body text-sm text-muted mb-6">
+            We couldn't find your account. If you've already started signing up, log in to continue — otherwise join free to get started.
+          </p>
+          <div className="flex items-center justify-center gap-4 flex-wrap">
+            <a href="/dashboard/login" className="rounded-xl px-6 py-3 text-sm font-semibold border border-border text-charcoal hover:border-primary transition-colors">
+              Log in
+            </a>
+            <a href="/join" className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors">
+              Join free
+            </a>
+          </div>
+        </div>
       </main>
     )
   }
@@ -95,6 +120,22 @@ export function JoinResearchPage() {
     setArticleWritten(result.articleWritten)
     await markOnboardingStatus('ready')
     setPhase('done')
+  }
+
+  // Soft floor, not a hard validator — just enough to stop a one-word
+  // "bio" being saved, without the founder needing a polished paragraph to
+  // get past this screen.
+  const MIN_BIO_LENGTH = 40
+  async function handleSaveManualBio() {
+    if (!founder) return
+    const trimmed = manualBio.trim()
+    if (trimmed.length < MIN_BIO_LENGTH) return
+    setSavingBio(true)
+    const latest = getFounder(founder.id) ?? founder
+    await updateFounder({ ...latest, bio: trimmed, bioManuallySet: true })
+    setSavingBio(false)
+    setBioSaved(true)
+    setBioWritten(true)
   }
 
   return (
@@ -163,24 +204,60 @@ export function JoinResearchPage() {
             <>
               <p className="font-body text-sm text-[#5E6B4A] font-semibold mb-1">✓ Research complete</p>
               <p className="font-body text-sm text-[#5E6B4A] font-semibold mb-4">✓ Complete</p>
-              {(!bioWritten || !articleWritten) && (
+              {articleWritten && !bioWritten && !bioSaved && (
                 <p className="font-body text-xs md:text-sm text-muted mb-6">
-                  {!bioWritten && !articleWritten
-                    ? 'What was found wasn\'t quite enough to write from confidently — you can add a bio by hand from your Profile page afterward.'
-                    : !bioWritten
-                      ? 'Your first article is ready to review. Your bio needs a bit more — add one by hand from your Profile page afterward.'
-                      : 'Your bio is ready. The article needs a bit more — you can review and finish it from your Content tab afterward.'}
+                  Your first article is ready to review.
                 </p>
               )}
-              <p className="font-body text-sm md:text-base text-muted mb-8 md:mb-10">
-                Next, import your previous posts — Culo restructures each one as its own web article.
-              </p>
-              <button
-                onClick={() => navigate('/dashboard/import-content', { replace: true })}
-                className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors"
-              >
-                Next: Import your posts →
-              </button>
+              {bioWritten && !articleWritten && (
+                <p className="font-body text-xs md:text-sm text-muted mb-6">
+                  Your bio is ready. The article needs a bit more — you can review and finish it from your Content tab afterward.
+                </p>
+              )}
+              {!bioWritten && !bioSaved ? (
+                <div className="text-left mb-8 md:mb-10">
+                  <p className="font-body text-sm md:text-base text-charcoal font-semibold mb-1">
+                    Tell us a little about yourself
+                  </p>
+                  <p className="font-body text-xs md:text-sm text-muted mb-3">
+                    What was found wasn't quite enough to write your bio from confidently — write a couple of sentences yourself, or skip this and come back to it later from your Profile page.
+                  </p>
+                  <textarea
+                    value={manualBio}
+                    onChange={e => setManualBio(e.target.value)}
+                    rows={4}
+                    placeholder="Who you are, what you do, who you help…"
+                    className="w-full rounded-xl border border-border px-4 py-3 text-sm font-body text-charcoal focus:outline-none focus:border-primary"
+                  />
+                  <div className="flex items-center justify-between gap-3 mt-3 flex-wrap">
+                    <button
+                      onClick={() => void handleSaveManualBio()}
+                      disabled={savingBio || manualBio.trim().length < MIN_BIO_LENGTH}
+                      className="rounded-xl px-6 py-2.5 text-sm font-semibold bg-primary text-white hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
+                    >
+                      {savingBio ? 'Saving…' : 'Save bio'}
+                    </button>
+                    <button
+                      onClick={() => navigate('/dashboard/import-content', { replace: true })}
+                      className="text-sm font-semibold text-muted hover:text-charcoal transition-colors"
+                    >
+                      Skip for now — you can update this anytime
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <p className="font-body text-sm md:text-base text-muted mb-8 md:mb-10">
+                  Next, import your previous posts — Culo restructures each one as its own web article.
+                </p>
+              )}
+              {(bioWritten || bioSaved) && (
+                <button
+                  onClick={() => navigate('/dashboard/import-content', { replace: true })}
+                  className="rounded-xl px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors"
+                >
+                  Next: Import your posts →
+                </button>
+              )}
             </>
           )}
 

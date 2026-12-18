@@ -92,7 +92,12 @@ async function runFullEditorialPipelineInner(founderId: string): Promise<Pipelin
     bioWritten = audited.success
     if (bioResult.item.auto_publish_allowed) {
       const latest = getFounder(founderId) ?? founder
-      await updateFounder({ ...latest, bio: bioResult.item.draft_content.body })
+      // A curated founder can have a bio a staff member hand-wrote in
+      // FounderEditModal or the builder page — don't silently replace it
+      // just because a later research run passed the Risk Gate.
+      if (!latest.bioManuallySet) {
+        await updateFounder({ ...latest, bio: bioResult.item.draft_content.body })
+      }
     }
   }
 

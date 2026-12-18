@@ -45,8 +45,16 @@ export function JoinCanvaPaidPage() {
   const [alreadyMember, setAlreadyMember] = useState(false)
   const [checkEmail, setCheckEmail] = useState(false)
 
+  // No session_id at all means this page was reached without ever going
+  // through Stripe checkout — there's no basis to claim a payment
+  // happened. A session_id that fails to verify is a different, narrower
+  // case: checkout was at least started. Confirmed real: both used to
+  // show the same "your payment still went through" line regardless,
+  // telling a visitor who never paid that they had.
+  const [noSession, setNoSession] = useState(false)
   useEffect(() => {
-    if (!sessionId || !isSupabaseConfigured || !supabase) { setLoadError('Missing checkout session.'); return }
+    if (!sessionId) { setNoSession(true); return }
+    if (!isSupabaseConfigured || !supabase) { setLoadError('Could not verify your checkout — please contact support.'); return }
     void supabase.functions.invoke('stripe-canva-checkout-info', { body: { sessionId } })
       .then(({ data, error: err }) => {
         if (err || data?.error) { setLoadError(data?.error ?? 'Could not verify your checkout — please contact support.'); return }
@@ -123,6 +131,26 @@ export function JoinCanvaPaidPage() {
     void finish(userId)
   }
 
+  if (noSession) {
+    return (
+      <>
+        <Navbar />
+        <main className="min-h-screen bg-background flex items-center justify-center px-6">
+          <div className="max-w-sm w-full text-center">
+            <h1 className="font-heading text-2xl font-bold text-charcoal mb-3">No checkout found</h1>
+            <p className="font-body text-sm text-muted leading-relaxed mb-6">
+              This page is reached after completing payment in the Canva app — we can't find a checkout session here. If you've already paid, check your confirmation email. Otherwise, nothing has been charged.
+            </p>
+            <p className="font-body text-sm text-muted">
+              Need help? Email{' '}
+              <a href="mailto:connect@culovillage.com" className="text-primary underline">connect@culovillage.com</a>.
+            </p>
+          </div>
+        </main>
+      </>
+    )
+  }
+
   if (loadError) {
     return (
       <>
@@ -132,7 +160,7 @@ export function JoinCanvaPaidPage() {
             <h1 className="font-heading text-2xl font-bold text-charcoal mb-3">Something went wrong</h1>
             <p className="font-body text-sm text-muted leading-relaxed mb-6">{loadError}</p>
             <p className="font-body text-sm text-muted">
-              Your payment still went through — email{' '}
+              We couldn't verify your checkout from here. If you've already completed payment, please check your confirmation email or email{' '}
               <a href="mailto:connect@culovillage.com" className="text-primary underline">connect@culovillage.com</a>{' '}
               and we'll get your account sorted.
             </p>

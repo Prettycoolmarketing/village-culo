@@ -229,9 +229,9 @@ export function MarketingPublishingPage() {
               you to build.
             </p>
             <p>
-              A page-per-post archive like this is also exactly what AI search actually reads: structured
-              articles, not a caption buried in someone else's feed, so it's how you get found there
-              instead of staying invisible to it.
+              A page-per-post archive like this is also the kind of structured, standalone content AI
+              search tools are built to read — a much better shot at being found there than a caption
+              buried in someone else's feed, though no one can promise exactly what any AI tool surfaces.
             </p>
             <p>
               Add the Village badge to your own site, and every one of those links leads straight back to

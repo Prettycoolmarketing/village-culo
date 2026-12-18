@@ -54,8 +54,14 @@ export async function writeOnboardingDraftsFromResearch(founderId: string): Prom
     // profile at any time, same as every other auto-written bio.
     if (bioText) {
       const latest = getFounder(founderId) ?? founder
-      await updateFounder({ ...latest, bio: bioText })
-      bioWritten = true
+      // Re-check bioManuallySet on the freshest copy, not the one loaded at
+      // the top of this function — a founder (or staff) editing their bio
+      // while this research/write job was still running must win, not get
+      // silently clobbered the moment the job finishes.
+      if (!latest.bioManuallySet) {
+        await updateFounder({ ...latest, bio: bioText })
+        bioWritten = true
+      }
     }
   }
 
@@ -153,7 +159,7 @@ export async function runOnboardingResearch(founderId: string, identifier: strin
       // anything on their own profile at any time regardless.
       if (bioText) {
         const founderNow = getFounder(founderId)
-        if (founderNow) await updateFounder({ ...founderNow, bio: bioText })
+        if (founderNow && !founderNow.bioManuallySet) await updateFounder({ ...founderNow, bio: bioText })
       }
     }
 

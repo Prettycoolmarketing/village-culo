@@ -54,9 +54,25 @@ export function JoinSetupPage() {
     )
   }
   if (!founder) {
+    // Confirmed real: anyone hitting this URL signed out, or signed in but
+    // without a confirmed founder record yet, got stuck on "Loading…"
+    // forever — the 10s sync-retry above gives up, but this fallback kept
+    // showing the same loading text with no way out at all.
     return (
-      <main className="min-h-screen bg-background flex items-center justify-center">
-        <p className="font-body text-sm text-muted">Loading…</p>
+      <main className="min-h-screen bg-background flex items-center justify-center px-6">
+        <div className="max-w-sm text-center">
+          <p className="font-body text-sm text-muted mb-6">
+            We couldn't find your account. If you've already started signing up, log in to continue — otherwise join free to get started.
+          </p>
+          <div className="flex items-center justify-center gap-4 flex-wrap">
+            <a href="/dashboard/login" className="rounded-xl px-6 py-3 text-sm font-semibold border border-border text-charcoal hover:border-primary transition-colors">
+              Log in
+            </a>
+            <a href="/join" className="rounded-xl px-6 py-3 text-sm font-semibold bg-primary text-white hover:bg-[#9C4624] transition-colors">
+              Join free
+            </a>
+          </div>
+        </div>
       </main>
     )
   }
