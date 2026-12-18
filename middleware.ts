@@ -239,15 +239,34 @@ function textToHtmlWithLinks(text) {
   return html
 }
 
+// Plain paragraphs only — matches how founder.bio (FounderProfilePage),
+// business.description (BusinessProfilePage), imported_content.description
+// (ArticlePage) and feature.intro (EditorialDetailPage) actually render in
+// React: a blank-line-split, whitespace-preserved text dump with no
+// markdown or link parsing at all. Keep this one plain rather than richer —
+// giving a bot real headings/lists/links here that a human visitor never
+// sees would be a NEW mismatch in the other direction. Only story.blog
+// genuinely has rich formatting in React (see blogToHtml below); every
+// other caller stays exactly as before.
+function textToParagraphs(text) {
+  return (text || '')
+    .split(/\n{2,}/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => `<p>${escapeHtml(p)}</p>`)
+    .join('\n')
+}
+
 // Mirrors src/pages/StoryDetailPage.tsx's BlogContent — this file can't
 // import from src/, so the markdown-lite parsing (## headings, **bold**,
-// - lists, plain paragraphs) is duplicated here. Before this, every
-// crawler reading this snapshot (which is most AI/LLM crawlers, and a
-// meaningful share of search ones) saw the literal "## " / "**" / "- "
-// characters as plain text inside one flat paragraph, instead of the
-// real headings/lists a human visitor sees — confirmed live across every
-// published story, not just new ones.
-function textToParagraphs(text) {
+// - lists, [text](url) links, plain paragraphs) is duplicated here. Used
+// only for story.blog, the one content type that actually gets this rich
+// treatment in React — before this, every crawler reading this snapshot
+// (which is most AI/LLM crawlers, and a meaningful share of search ones)
+// saw the literal "## " / "**" / "- " / "[x](y)" characters as plain text
+// inside one flat paragraph instead of the real headings/lists/links a
+// human visitor sees.
+function blogToHtml(text) {
   const lines = (text || '').split('\n')
   const html = []
   let listBuffer = []
@@ -600,7 +619,7 @@ ${author ? `<p>By <a href="/founders/${escapeHtml(author.slug)}">${escapeHtml(au
 ${story.subtitle ? `<p><em>${escapeHtml(story.subtitle)}</em></p>` : ''}
 ${story.summary ? `<p>${escapeHtml(story.summary)}</p>` : ''}
 ${story.reelUrl ? `<p><a href="${escapeHtml(story.reelUrl)}">Watch the video</a></p>` : ''}
-${textToParagraphs(story.blog)}
+${blogToHtml(story.blog)}
 </article>`
       const html = renderDocument({
         title: story.title, description: padDescription(story.summary, story.blog), path: url.pathname,
