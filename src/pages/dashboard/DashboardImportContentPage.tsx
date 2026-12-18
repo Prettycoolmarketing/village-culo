@@ -1520,6 +1520,13 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
     onChange({ ...draft, [key]: value })
   }
 
+  // Lets a piece be tagged to one of the founder's own Village businesses
+  // right here, instead of only being settable indirectly (CULO auto-
+  // detecting it from story text) or not at all for anything not yet
+  // published as a Story — see Business tab's "Appears On" section, which
+  // can only show content once it's already tagged, never tag it itself.
+  const founderBusinesses = getBusinesses({ founderId: draft.founderId })
+
   // A blank Blog box — or one that's just the platform's own raw, often
   // unfinished description (cut off mid-sentence with "...") — is a missed
   // SEO/GEO opportunity, so it's enhanced once with real supporting context
@@ -1913,12 +1920,29 @@ export function EditForm({ draft, onChange, onSave, onCancel, canRewrite = false
               {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
           </div>
-          {draft.sourcePlatform !== 'canva' && (
+          {founderBusinesses.length > 0 ? (
+            <div>
+              <label className="block text-xs font-semibold text-[#2D2A26] mb-1">
+                Business <span className="font-normal text-[#9CA3AF]">optional</span>
+              </label>
+              <select value={draft.businessId ?? ''}
+                onChange={e => field('businessId', e.target.value || undefined)}
+                className={SELECT}>
+                <option value="">No business — just me</option>
+                {founderBusinesses.map(b => <option key={b.id} value={b.id}>{b.name || 'Untitled business'}</option>)}
+              </select>
+            </div>
+          ) : draft.sourcePlatform !== 'canva' ? (
             <div className="flex flex-col justify-end">
               <CreateWithCuloCTA variant="button" label="Create with CULO Creatives exclusively in Canva" />
             </div>
-          )}
+          ) : null}
         </div>
+        {founderBusinesses.length > 0 && draft.sourcePlatform !== 'canva' && (
+          <div className="flex justify-end mb-6 -mt-3">
+            <CreateWithCuloCTA variant="button" label="Create with CULO Creatives exclusively in Canva" />
+          </div>
+        )}
 
         {/* Save / Cancel */}
         <div className="flex items-center gap-3">
