@@ -161,7 +161,28 @@ export function PrivacyPolicyPage() {
               publishing.</p>
           </Clause>
 
-          <Clause n="5" title="Video Processing & Transcription">
+          <Clause n="5" title="Village Editorial AI & Research">
+            <p>The Culo Village uses a separate AI system — <strong className="text-charcoal">Anthropic's
+              Claude</strong>, not OpenAI — to research founders and write their public profile bio and
+              articles. This is distinct from the Culo Creatives processing described above.</p>
+            <p>When you provide a link or handle (e.g. your website, LinkedIn or Instagram), that
+              identifier is sent to Claude, which uses a web search tool to find what is genuinely public
+              and verifiable about you online. We do not provide Claude with any private or non-public
+              information about you, and research is limited to what it can find through public search.</p>
+            <p>Content is then written only from what that research actually confirmed, audited a second
+              time against the same source material, and published under a "Written by Culo" byline so
+              it's never mistaken for your own words. For a curated founder profile, a clean audit result
+              can publish automatically without a person reviewing it first; anything the audit flags
+              waits for a staff member. For a self-signup founder, nothing from this process publishes
+              until you choose to publish it from your own dashboard.</p>
+            <p>A bio you or a staff member have written or edited yourself is protected — this system will
+              not automatically overwrite it. You can edit, correct or remove anything written about you
+              at any time, free, from your Profile page.</p>
+            <p>Anthropic's data handling is governed by their own API Privacy Policy. Anthropic does not use
+              API-submitted data to train its models by default.</p>
+          </Clause>
+
+          <Clause n="6" title="Video Processing & Transcription">
             <p>Certain features process uploaded media to generate creative outputs. This may include video
               rendering, audio extraction, media merging, format conversion, transcript generation, clip
               analysis, and automated media preparation.</p>
@@ -174,7 +195,7 @@ export function PrivacyPolicyPage() {
             ]} />
           </Clause>
 
-          <Clause n="6" title="Where Your Data Is Stored">
+          <Clause n="7" title="Where Your Data Is Stored">
             <Bullets items={[
               'Uploaded videos and photos are stored on secure cloud infrastructure hosted by Cloudflare R2 and Railway',
               'Your brand profile and media library metadata are stored on our Railway server, backed up to Cloudflare R2',
@@ -183,7 +204,7 @@ export function PrivacyPolicyPage() {
             <p>Both Cloudflare and Railway maintain GDPR-compliant data processing agreements.</p>
           </Clause>
 
-          <Clause n="7" title="Data Retention">
+          <Clause n="8" title="Data Retention">
             <DataTable
               headers={['Data type', 'Retention']}
               rows={[
@@ -199,7 +220,7 @@ export function PrivacyPolicyPage() {
             </p>
           </Clause>
 
-          <Clause n="8" title="Google API Data & Permissions">
+          <Clause n="9" title="Google API Data & Permissions">
             <p>CULO accesses user-selected files through Google APIs only with your explicit
               authorisation.</p>
             <p><strong className="text-charcoal">What we access.</strong> We request read-only access only,
@@ -229,7 +250,7 @@ export function PrivacyPolicyPage() {
             </p>
           </Clause>
 
-          <Clause n="9" title="Dropbox">
+          <Clause n="10" title="Dropbox">
             <p>If you connect Dropbox, CULO accesses only files you explicitly select. We do not browse
               unrelated Dropbox content.</p>
             <p>Dropbox Privacy Policy:{' '}
@@ -245,7 +266,7 @@ export function PrivacyPolicyPage() {
               src/components/dashboard/*ArchiveImportCard.tsx), add it to the list
               below in the same call that ships the importer, not as an afterthought —
               this clause is the one place that list needs to stay accurate. */}
-          <Clause n="10" title="Archive Imports (Instagram, Snapchat, iCloud)">
+          <Clause n="11" title="Archive Imports (Instagram, Snapchat, iCloud)">
             <p>CULO also lets you import content from an archive export file — currently Instagram,
               Snapchat, and iCloud Photos, with more platforms added over time as the feature grows. For
               these, CULO does not connect to your account on that platform at all.</p>
@@ -263,7 +284,7 @@ export function PrivacyPolicyPage() {
               Clause 2, and is subject to the same retention rules in Clause 7.</p>
           </Clause>
 
-          <Clause n="11" title="Canva Integration">
+          <Clause n="12" title="Canva Integration">
             <p>When using CULO through Canva, CULO interacts with Canva APIs to create assets, upload
               generated content, insert media into designs, and support editing and publishing workflows.
               Content added to your Canva design is also subject to Canva's own privacy policies.</p>
@@ -278,12 +299,13 @@ export function PrivacyPolicyPage() {
               Canva design content is shared with The Culo Village.</p>
           </Clause>
 
-          <Clause n="12" title="Third-Party Services">
+          <Clause n="13" title="Third-Party Services">
             <p>We share data only with the service providers listed below, solely to operate the app:</p>
             <DataTable
               headers={['Provider', 'Purpose', 'Privacy Policy']}
               rows={[
                 ['OpenAI', 'Speech-to-text, caption and hook generation', 'openai.com/policies'],
+                ['Anthropic', 'Founder research and profile/article writing (The Culo Village)', 'anthropic.com/legal/privacy'],
                 ['Cloudflare', 'Video and media storage', 'cloudflare.com/privacypolicy'],
                 ['Railway', 'Server hosting', 'railway.app/legal/privacy'],
                 ['Google', 'Media import (Drive, Photos)', 'policies.google.com/privacy'],
@@ -295,19 +317,19 @@ export function PrivacyPolicyPage() {
               party for marketing purposes.</p>
           </Clause>
 
-          <Clause n="13" title="Payments">
+          <Clause n="14" title="Payments">
             <p>If paid subscriptions or services are offered, payments are processed by third-party
               providers such as Stripe or Systeme.io. We do not store payment card details directly.</p>
           </Clause>
 
-          <Clause n="14" title="Cookies & Analytics">
+          <Clause n="15" title="Cookies & Analytics">
             <p>Our website and services may use cookies, analytics tools, and diagnostic systems to improve
               performance and understand usage. This may include browser and device information, usage
               patterns, referral sources, interaction metrics, and crash/error diagnostics. You may manage
               cookie settings via your browser.</p>
           </Clause>
 
-          <Clause n="15" title="Data Storage & Security">
+          <Clause n="16" title="Data Storage & Security">
             <p>We take reasonable technical and organisational steps to protect your information, including
               HTTPS encryption, access controls, credential protection, environment-based secrets
               management, secured storage infrastructure, authenticated API access, and controlled
@@ -315,7 +337,7 @@ export function PrivacyPolicyPage() {
             <p>No system can guarantee absolute security.</p>
           </Clause>
 
-          <Clause n="16" title="International Data Transfers">
+          <Clause n="17" title="International Data Transfers">
             <p>Our servers and third-party infrastructure are located in Australia and the United States.
               By using our services, you consent to your data being processed in these locations where
               permitted by law.</p>
@@ -324,7 +346,7 @@ export function PrivacyPolicyPage() {
               where services are purchased.</p>
           </Clause>
 
-          <Clause n="17" title="Your Rights">
+          <Clause n="18" title="Your Rights">
             <p>You may:</p>
             <Bullets items={[
               'Access the data we hold about you',
@@ -339,12 +361,12 @@ export function PrivacyPolicyPage() {
             </p>
           </Clause>
 
-          <Clause n="18" title="Children's Privacy">
+          <Clause n="19" title="Children's Privacy">
             <p>Our services are not intended for children under the age of 13. We do not knowingly collect
               personal information from children.</p>
           </Clause>
 
-          <Clause n="19" title="Changes to This Policy">
+          <Clause n="20" title="Changes to This Policy">
             <p>We may update this Privacy Policy from time to time. Updated versions will be published here
               and at prettycoolmarketing.com/privacypolicy with a revised effective date. Continued use of
               our services constitutes acceptance of updates. Material changes will be communicated via the

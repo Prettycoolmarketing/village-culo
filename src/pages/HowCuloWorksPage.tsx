@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: 'How are founder profiles researched?',
-    a: 'CULO finds what\'s genuinely public and verifiable about a founder, then writes only from what that research confirmed — every piece is audited a second time and reviewed by a real person before it publishes.',
+    a: 'CULO finds what\'s genuinely public and verifiable about a founder, then writes only from what that research confirmed — every piece is audited a second time. A clean audit can publish automatically; anything the audit flags waits for a real person to review first.',
   },
   {
     q: 'Can I edit or remove my profile?',
@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     q: "Does CULO ever publish anything I didn't say or do?",
-    a: 'No — every piece is sourced, reviewed, and attributed; nothing is invented.',
+    a: 'No — every piece is sourced and attributed to you, never stated as flat fact; nothing is invented.',
   },
 ]
 

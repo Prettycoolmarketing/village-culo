@@ -14,7 +14,7 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'services', label: 'Pretty Cool Marketing' },
 ]
 
-const LAST_UPDATED = '11 September 2026'
+const LAST_UPDATED = '18 December 2026'
 
 function Clause({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
@@ -104,6 +104,23 @@ export function TermsPage() {
                   not liable for search engine or AI platform behaviour, algorithm changes, or lost visibility
                   or revenue. Our total liability to you for the Village is limited to any amounts you have paid
                   us in the previous 12 months.</p>
+              </Clause>
+
+              <Clause n="6" title="AI research and writing">
+                <p>CULO uses AI (Anthropic's Claude, with a web search tool) to research what's genuinely
+                  public and verifiable about a founder, then write a profile bio and articles from only
+                  what that research confirmed. A claim you make about yourself stays attributed to you,
+                  never stated as flat fact. Nothing is invented — not a stat, a quote, or a date. Every
+                  piece is audited a second time against its source material, and published under a
+                  "Written by Culo" byline so it's never mistaken for your own words.</p>
+                <p>If you signed up yourself, nothing from this process goes live until you publish it
+                  yourself from your dashboard — research and writing happen in your Content tab for you to
+                  review, edit or discard first. If your profile was curated by CULO, a clean audit result
+                  can publish automatically without a person reviewing it first; anything the audit flags
+                  waits for a staff member before it publishes.</p>
+                <p>A bio you or a staff member have deliberately written or edited is protected — this
+                  system will not automatically overwrite it with a new AI-written version. You can edit,
+                  correct or remove anything written about you at any time, free, from your Profile page.</p>
               </Clause>
             </div>
           )}
