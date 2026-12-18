@@ -121,6 +121,12 @@ export function TermsPage() {
                 <p>A bio you or a staff member have deliberately written or edited is protected — this
                   system will not automatically overwrite it with a new AI-written version. You can edit,
                   correct or remove anything written about you at any time, free, from your Profile page.</p>
+                <p>CULO may research and publish a profile about you this way before you've signed up or
+                  given consent, using only genuinely public information — the same way a business
+                  directory, press mention, or review site might list you. If you'd rather not have a
+                  profile here, you can claim it and delete it, or email{' '}
+                  <a href="mailto:connect@culovillage.com" className="text-primary underline">
+                    connect@culovillage.com</a> to have it removed, at any time, free.</p>
               </Clause>
             </div>
           )}

@@ -178,6 +178,9 @@ export function PrivacyPolicyPage() {
             <p>A bio you or a staff member have written or edited yourself is protected — this system will
               not automatically overwrite it. You can edit, correct or remove anything written about you
               at any time, free, from your Profile page.</p>
+            <p>CULO may research and publish a profile about you this way before you've signed up, using
+              only genuinely public information. If you'd rather not have a profile here, you can claim it
+              and delete it, or email <a href="mailto:connect@culovillage.com" className="text-primary underline">connect@culovillage.com</a> to have it removed, at any time, free.</p>
             <p>Anthropic's data handling is governed by their own API Privacy Policy. Anthropic does not use
               API-submitted data to train its models by default.</p>
           </Clause>
