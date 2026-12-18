@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, type ReactNode } from 'react'
+import { useState, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import { useDictation } from '../../hooks/useDictation'
@@ -1889,6 +1889,15 @@ export function DashboardPublishPage() {
       : { ...base, ...saved }
   })
   const [publishing,    setPublishing]    = useState(false)
+  // Confirmed real: a founder double-clicking Publish (or a second click
+  // landing while the first request was still mid-flight) fired
+  // handlePublish twice with draft.publishedStoryId still unset on both —
+  // the `disabled={publishing}` guard on the button relies on React's
+  // state update actually re-rendering before the next click lands, which
+  // isn't guaranteed. Two near-identical published Story rows resulted,
+  // one slug auto-suffixed "-2". A ref is checked and set synchronously,
+  // so it closes the race the state-based disabled attribute can't.
+  const publishLockRef = useRef(false)
   const [limitModal,    setLimitModal]    = useState<null | 'imported' | 'self'>(null)
   const [publishedSlug, setPublishedSlug] = useState('')
   const [publishError,  setPublishError]  = useState('')
@@ -2015,6 +2024,8 @@ export function DashboardPublishPage() {
   // is no second/manual "refresh" step, and no parallel logic duplicating what
   // the Import flow already does for ImportedContent.
   async function handlePublish(action: 'publish' | 'draft' | 'archive') {
+    if (publishLockRef.current) return
+    publishLockRef.current = true
     setPublishing(true)
     setLastAction(action)
 
@@ -2087,6 +2098,7 @@ export function DashboardPublishPage() {
     })
 
     if (!result.success) {
+      publishLockRef.current = false
       setPublishing(false)
       // Out of publishing allowance — show the matching upsell, not a raw error.
       if (result.limitKind) {
@@ -2122,6 +2134,7 @@ export function DashboardPublishPage() {
     localStorage.removeItem(DRAFT_AUTOSAVE_KEY)
     setPublishError('')
     setPublishedSlug(titleSlug)
+    publishLockRef.current = false
     setPublishing(false)
     setStep('done')
 
