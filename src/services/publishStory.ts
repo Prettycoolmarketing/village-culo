@@ -469,8 +469,16 @@ export function buildStoryFromImport(item: ImportedContent, founder: Founder): S
     // used to mean the published story silently linked out to Canva instead
     // of playing nothing/an honest empty state, so that fallback only
     // applies to platforms whose originalUrl really is the video itself
-    // (YouTube, TikTok, Instagram's live originalUrl, etc.).
-    const originalUrlIsPlayable = item.sourcePlatform !== 'canva'
+    // (YouTube, TikTok, Instagram's live originalUrl, etc.). social-post
+    // (LinkedIn) is excluded from that fallback too — a LinkedIn
+    // originalUrl is a post/profile link, never a playable video, and
+    // using it as reelUrl made middleware.ts/StoryDetailPage emit
+    // VideoObject schema pointing at a LinkedIn page. Confirmed live in
+    // Search Console as "Video isn't on a watch page" for exactly these —
+    // some weren't even post links, just the founder's own LinkedIn
+    // profile URL. reelVideoUrl (a real attached video file) still wins
+    // when one was actually uploaded for a LinkedIn piece.
+    const originalUrlIsPlayable = item.sourcePlatform !== 'canva' && item.sourcePlatform !== 'linkedin'
     story.reelUrl = item.reelVideoUrl || (originalUrlIsPlayable ? item.originalUrl : undefined)
     story.videoOrientation = item.videoOrientation
   }
