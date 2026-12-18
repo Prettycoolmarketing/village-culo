@@ -112,6 +112,12 @@ export function PartnersPage() {
             <div className="rounded-3xl overflow-hidden shadow-lg border border-border bg-background">
               <img src="/partners/content-calendar-grid.png" alt="Culo content calendar — raw clips turned into structured posts" className="w-full object-cover" />
             </div>
+            <div className="rounded-3xl overflow-hidden shadow-lg border border-border bg-background">
+              <img src="/partners/culo-canva-promo-2.png" alt="Culo Creatives in Canva — turning raw footage into web articles" className="w-full object-cover" />
+            </div>
+            <div className="rounded-3xl overflow-hidden shadow-lg border border-border bg-background flex items-center justify-center p-10">
+              <img src="/partners/culo-canva-icon.png" alt="Culo Creatives icon" className="w-32 h-32 object-contain" />
+            </div>
           </div>
         </InnerContainer>
       </section>
