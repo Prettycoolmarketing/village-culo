@@ -239,13 +239,43 @@ function textToHtmlWithLinks(text) {
   return html
 }
 
+// Mirrors src/pages/StoryDetailPage.tsx's BlogContent — this file can't
+// import from src/, so the markdown-lite parsing (## headings, **bold**,
+// - lists, plain paragraphs) is duplicated here. Before this, every
+// crawler reading this snapshot (which is most AI/LLM crawlers, and a
+// meaningful share of search ones) saw the literal "## " / "**" / "- "
+// characters as plain text inside one flat paragraph, instead of the
+// real headings/lists a human visitor sees — confirmed live across every
+// published story, not just new ones.
 function textToParagraphs(text) {
-  return (text || '')
-    .split(/\n{2,}/)
-    .map(p => p.trim())
-    .filter(Boolean)
-    .map(p => `<p>${textToHtmlWithLinks(p)}</p>`)
-    .join('\n')
+  const lines = (text || '').split('\n')
+  const html = []
+  let listBuffer = []
+  const flushList = () => {
+    if (listBuffer.length > 0) {
+      html.push(`<ul>${listBuffer.map(item => `<li>${textToHtmlWithLinks(item)}</li>`).join('')}</ul>`)
+      listBuffer = []
+    }
+  }
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (line.startsWith('## ')) {
+      flushList()
+      html.push(`<h2>${escapeHtml(line.slice(3))}</h2>`)
+    } else if (line.startsWith('**') && line.endsWith('**') && line.length > 3) {
+      flushList()
+      html.push(`<p><strong>${escapeHtml(line.slice(2, -2))}</strong></p>`)
+    } else if (line.startsWith('- ')) {
+      listBuffer.push(line.slice(2))
+    } else if (line === '') {
+      flushList()
+    } else {
+      flushList()
+      html.push(`<p>${textToHtmlWithLinks(line)}</p>`)
+    }
+  }
+  flushList()
+  return html.join('\n')
 }
 
 export default async function middleware(request) {
