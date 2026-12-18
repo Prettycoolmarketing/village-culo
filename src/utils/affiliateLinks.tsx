@@ -45,3 +45,36 @@ export function applyAffiliateLinks(text: string, links: AffiliateLink[] | undef
     )
   })
 }
+
+// Deliberate, hand-placed links — `[anchor text](/url)` — distinct from
+// applyAffiliateLinks above: that one links every occurrence of a founder's
+// affiliate name sitewide with sponsored/external semantics, which is the
+// wrong tool for a one-time editorial link (e.g. "the first mention of a
+// related article or business profile"). Site-relative paths render as a
+// normal in-app link (no target=_blank, no rel=sponsored, since it's never
+// an external/affiliate relationship); anything else (http/https) opens in
+// a new tab like an affiliate link does.
+const INLINE_LINK_PATTERN = /\[([^\]]+)\]\((\/[^\s)]+|https?:\/\/[^\s)]+)\)/g
+
+export function applyInlineLinks(text: string, affiliateLinks: AffiliateLink[] | undefined): React.ReactNode {
+  const parts = text.split(INLINE_LINK_PATTERN)
+  if (parts.length === 1) return applyAffiliateLinks(text, affiliateLinks)
+
+  const nodes: React.ReactNode[] = []
+  for (let i = 0; i < parts.length; i += 3) {
+    const plain = parts[i]
+    if (plain) nodes.push(<React.Fragment key={`t${i}`}>{applyAffiliateLinks(plain, affiliateLinks)}</React.Fragment>)
+    const anchorText = parts[i + 1]
+    const href = parts[i + 2]
+    if (anchorText === undefined || href === undefined) continue
+    const isInternal = href.startsWith('/')
+    nodes.push(
+      <a key={`l${i}`} href={href}
+        {...(isInternal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+        className="underline underline-offset-2 decoration-primary/40 hover:decoration-primary text-inherit">
+        {anchorText}
+      </a>
+    )
+  }
+  return nodes
+}

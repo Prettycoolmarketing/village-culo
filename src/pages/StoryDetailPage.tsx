@@ -15,7 +15,7 @@ import { getFeaturedIn } from '../services/relationships'
 import { importedContentService, PLATFORM_LABELS, detectPlatform } from '../services/importedContent'
 import { FeaturedInSection } from '../components/ui/FeaturedInSection'
 import { ReelContent } from '../components/ui/ReelContent'
-import { applyAffiliateLinks, type AffiliateLink } from '../utils/affiliateLinks'
+import { applyInlineLinks, type AffiliateLink } from '../utils/affiliateLinks'
 import { FounderCard }      from '../components/cards/FounderCard'
 import { ExitIntentClaimPopup } from '../components/ui/ExitIntentClaimPopup'
 import { BusinessCard }     from '../components/cards/BusinessCard'
@@ -101,7 +101,7 @@ function BlogContent({ content, affiliateLinks }: { content: string; affiliateLi
     if (listBuffer.length > 0) {
       elements.push(
         <ul key={key++} className="list-disc list-outside pl-5 space-y-1.5 my-4 font-body text-base text-charcoal/80 leading-relaxed">
-          {listBuffer.map((item, i) => <li key={i}>{applyAffiliateLinks(item, affiliateLinks)}</li>)}
+          {listBuffer.map((item, i) => <li key={i}>{applyInlineLinks(item, affiliateLinks)}</li>)}
         </ul>
       )
       listBuffer = []
@@ -133,7 +133,7 @@ function BlogContent({ content, affiliateLinks }: { content: string; affiliateLi
       flushList()
       elements.push(
         <p key={key++} className="font-body text-base text-charcoal/80 leading-relaxed my-3">
-          {applyAffiliateLinks(line, affiliateLinks)}
+          {applyInlineLinks(line, affiliateLinks)}
         </p>
       )
     }
