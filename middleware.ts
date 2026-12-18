@@ -163,6 +163,24 @@ async function fetchRowById(table, id, extraFilter = '') {
   return rows[0]?.data ?? null
 }
 
+// A human visitor already sees "Published founder stories connected to
+// this business" on BusinessProfilePage.tsx — the bot snapshot had no
+// equivalent at all (confirmed live: empty), so a crawler landing on a
+// business page had no path to the articles that actually belong to it.
+// Uses the real business_id column (not data->>businessId) since that's
+// the column every other write path keeps in sync for exactly this kind
+// of query.
+async function fetchStoriesForBusiness(businessId, limit = 20) {
+  if (!businessId) return []
+  const url = `${SUPABASE_URL}/rest/v1/stories?select=data&business_id=eq.${encodeURIComponent(businessId)}&status=in.(published,featured)&order=published_at.desc.nullslast&limit=${limit}`
+  const res = await fetch(url, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+  })
+  if (!res.ok) return []
+  const rows = await res.json()
+  return rows.map(r => r.data).filter(Boolean)
+}
+
 function renderDocument({ title, description, path, ogType, jsonLd, bodyHtml, image, noindex = false }) {
   const canonical = `${SITE_ORIGIN}${path}`
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME
@@ -735,12 +753,17 @@ ${textToParagraphs(item.description)}
         ? biz.socialLinks.filter((l: any) => l?.url).map((l: any) => `<li><a href="${escapeHtml(l.url)}">${escapeHtml(l.label || l.platform || 'Link')}</a></li>`)
         : []
       const bizLinksHtml = [...bizNamedLinks, ...bizSocialLinks]
+      const bizStories = await fetchStoriesForBusiness(biz.id)
+      const bizStoriesHtml = bizStories.length > 0
+        ? `<nav><h2>Articles from ${escapeHtml(biz.name)}</h2><ul>\n${bizStories.map(s => `<li><a href="/stories/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a></li>`).join('\n')}\n</ul></nav>`
+        : ''
       const bodyHtml = `
 <article>
 <h1>${escapeHtml(biz.name)}</h1>
 ${biz.tagline ? `<p><em>${escapeHtml(biz.tagline)}</em></p>` : ''}
 ${textToParagraphs(biz.description)}
 ${bizLinksHtml.length > 0 ? `<nav><h2>Find ${escapeHtml(biz.name)}</h2><ul>\n${bizLinksHtml.join('\n')}\n</ul></nav>` : ''}
+${bizStoriesHtml}
 </article>`
       const html = renderDocument({
         title: biz.name, description: biz.description || biz.tagline, path: url.pathname,
