@@ -7,6 +7,8 @@ import { getBusiness } from '../services/businesses'
 import { Avatar } from '../components/ui/Avatar'
 import { Badge } from '../components/ui/Badge'
 import { LibraryCard } from '../components/cards/LibraryCard'
+import { StoryGrid } from '../widgets/StoryGrid'
+import { getStories } from '../services/stories'
 import { InnerContainer } from '../components/layout/PageContainer'
 import { normalizeUrl } from '../utils/url'
 import { formatLocationLabel } from '../utils/location'
@@ -316,6 +318,31 @@ export function LibraryDetailPage() {
                         </li>
                       ))}
                   </ol>
+                </section>
+              )}
+
+              {/* Personal posts — reuses the business-page "Stories from
+                  {business}" mechanic, but for a Library item instead of a
+                  Business: stories tagged libraryItemId point here without
+                  being treated as business content. Hidden entirely when
+                  empty, same reasoning as elsewhere on this page. */}
+              {getStories({ libraryItemId: item.slug, publicOnly: true }).length > 0 && (
+                <section aria-labelledby="library-posts-heading">
+                  <h2 id="library-posts-heading" className="font-heading text-2xl font-semibold text-charcoal mb-2">
+                    Posts behind {item.title}
+                  </h2>
+                  <p className="font-body text-sm text-muted mb-6">Personal posts connected to {item.title}.</p>
+                  <StoryGrid
+                    filter={{ libraryItemId: item.slug, publicOnly: true }}
+                    hideKey="library-detail"
+                    columns={2}
+                    cardVariant="compact"
+                    showSummary
+                    showFounder={false}
+                    showTopics={false}
+                    showCTA={false}
+                    hideEmpty
+                  />
                 </section>
               )}
 

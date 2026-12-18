@@ -47,6 +47,7 @@ import { JoinSetupPage }     from './pages/JoinSetupPage'
 import { JoinResearchPage }  from './pages/JoinResearchPage'
 import { JoinCanvaPaidPage } from './pages/JoinCanvaPaidPage'
 import { PcmSitePage }            from './pages/PcmSitePage'
+import { PartnersPage }           from './pages/PartnersPage'
 import { MarketingLandingPage }    from './pages/marketing/MarketingLandingPage'
 import { MarketingPublishingPage } from './pages/marketing/MarketingPublishingPage'
 import { MarketingSocialPage }     from './pages/marketing/MarketingSocialPage'
@@ -336,6 +337,7 @@ export default function App() {
             <Route path="/library"            element={<LibraryPage />}          />
             <Route path="/library/:slug"      element={<LibraryDetailPage />}    />
             <Route path="/onboarding"         element={<OnboardingPage />}       />
+            <Route path="/partners"               element={<PartnersPage />}            />
             <Route path="/marketing"              element={<MarketingLandingPage />}    />
             <Route path="/marketing/publishing"   element={<MarketingPublishingPage />} />
             <Route path="/marketing/social"       element={<MarketingSocialPage />}     />

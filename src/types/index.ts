@@ -817,6 +817,10 @@ export interface Story {
   // the main "Founded by" credit; this just adds extra "Stories from
   // {business}" / "The Founder" connections without replacing it.
   relatedBusinessIds?: string[]
+  // Connects a personal/non-business story to a Library item (e.g. a
+  // novel) so its page can list related posts the same way a Business
+  // page lists its stories — without the story actually being a business.
+  libraryItemId?: string
   location: Location
   industry: Industry
   topics: Topic[]
@@ -975,6 +979,7 @@ export interface StoryFilter {
   ids?: string[]
   founderId?: string
   businessId?: string
+  libraryItemId?: string
   locationId?: string
   topicId?: string
   industryId?: string
