@@ -83,8 +83,6 @@ const CALENDLY = 'https://calendly.com/prettycoolmarketing_/30min'
 
 const btnPrimary =
   'inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors'
-const btnDark =
-  'inline-flex items-center justify-center px-7 py-3.5 bg-charcoal text-white text-sm font-semibold rounded-xl hover:bg-[#1a1815] transition-colors'
 const btnOutline =
   'inline-flex items-center justify-center px-7 py-3.5 border border-charcoal/20 text-charcoal text-sm font-semibold rounded-xl hover:border-charcoal transition-colors'
 
