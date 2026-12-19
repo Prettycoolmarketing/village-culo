@@ -79,7 +79,7 @@ const PARTNERSHIP_TYPES = [
   ['Community partners', 'Founder communities, business networks, educators and entrepreneurial organisations.'],
 ] as const
 
-const CALENDLY = 'https://calendly.com/prettycoolmarketing_/30min'
+const CALENDLY = 'https://calendly.com/connect-culovillage/30min'
 
 const btnPrimary =
   'inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors'
@@ -108,7 +108,7 @@ export function PartnersPage() {
             style={{ background: 'radial-gradient(circle, #7CA9CC 0%, transparent 70%)' }}
           />
         </div>
-        <InnerContainer className="relative text-center max-w-3xl mx-auto">
+        <InnerContainer className="relative text-center">
           <p className="text-xs font-semibold text-charcoal/70 uppercase tracking-widest mb-4">For Partners &amp; Investors</p>
           <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold text-charcoal leading-tight mb-6">
             The content already exists. We're building the infrastructure to make it more valuable.
@@ -141,7 +141,7 @@ export function PartnersPage() {
 
       {/* ── 01. The market opportunity ───────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-background border-b border-border">
-        <InnerContainer className="max-w-3xl mx-auto">
+        <InnerContainer>
           <SectionLabel n="01" label="The market opportunity" />
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight mb-6">
             Years of content. Very little lasting infrastructure.
@@ -172,7 +172,7 @@ export function PartnersPage() {
       {/* ── 02. The solution ─────────────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-surface border-b border-border">
         <InnerContainer>
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="max-w-3xl mb-10">
             <SectionLabel n="02" label="The solution" />
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight">
               Three businesses. One content lifecycle.
@@ -200,18 +200,12 @@ export function PartnersPage() {
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-10 leading-tight text-center">
             Republish what you've already made
           </h2>
-          <div className="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="rounded-3xl overflow-hidden shadow-lg border border-border bg-surface">
-              <img src="/partners/culo-canva-promo-1.png" alt="Culo Creatives in Canva — republishing raw footage into structured articles" className="w-full object-cover" />
+              <img src="/partners/culo-canva-promo-1.png" alt="Culo Creatives in Canva — republishing raw footage into structured articles" className="w-full h-80 lg:h-[26rem] object-cover" />
             </div>
             <div className="rounded-3xl overflow-hidden shadow-lg border border-border bg-surface">
-              <img src="/partners/content-calendar-grid.png" alt="Culo content calendar — raw clips turned into structured posts" className="w-full object-cover" />
-            </div>
-            <div className="rounded-3xl overflow-hidden shadow-lg border border-border bg-surface">
-              <img src="/partners/culo-canva-promo-2.png" alt="Culo Creatives in Canva — turning raw footage into web articles" className="w-full object-cover" />
-            </div>
-            <div className="rounded-3xl overflow-hidden shadow-lg border border-border bg-surface flex items-center justify-center p-10">
-              <img src="/partners/culo-canva-icon.png" alt="Culo Creatives icon" className="w-32 h-32 object-contain" />
+              <img src="/partners/content-calendar-grid.png" alt="Culo content calendar — raw clips turned into structured posts" className="w-full h-80 lg:h-[26rem] object-cover" />
             </div>
           </div>
         </InnerContainer>
@@ -220,7 +214,7 @@ export function PartnersPage() {
       {/* ── 03. Competitive differentiation ──────────────────────────────── */}
       <section className="py-16 md:py-20 bg-surface border-b border-border">
         <InnerContainer>
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="max-w-3xl mb-10">
             <SectionLabel n="03" label="Competitive differentiation" />
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight">
               Most platforms solve one part of the problem. We're connecting the parts.
@@ -260,7 +254,7 @@ export function PartnersPage() {
       {/* ── 04. The business model ───────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-background border-b border-border">
         <InnerContainer>
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="max-w-3xl mb-10">
             <SectionLabel n="04" label="The business model" />
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight">
               Free publishing creates acquisition. Software creates recurring revenue. Services create higher-value relationships.
@@ -286,7 +280,7 @@ export function PartnersPage() {
       {/* ── 05. Customer acquisition and retention ───────────────────────── */}
       <section className="py-16 md:py-20 bg-surface border-b border-border">
         <InnerContainer>
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="max-w-3xl mb-10">
             <SectionLabel n="05" label="Customer acquisition and retention" />
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight">
               One customer. Multiple opportunities to create value.
@@ -313,7 +307,7 @@ export function PartnersPage() {
 
       {/* ── 06. The growth flywheel ──────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-background border-b border-border">
-        <InnerContainer className="max-w-3xl mx-auto">
+        <InnerContainer>
           <SectionLabel n="06" label="The growth flywheel" />
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight mb-6">
             Every published story creates another opportunity for discovery.
@@ -333,7 +327,7 @@ export function PartnersPage() {
       {/* ── 07. Why now ──────────────────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-surface border-b border-border">
         <InnerContainer>
-          <div className="max-w-3xl mx-auto mb-10 text-center">
+          <div className="max-w-3xl mb-10">
             <SectionLabel n="07" label="Why now?" />
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight">
               CULO sits at the intersection of four opportunities.
@@ -352,7 +346,7 @@ export function PartnersPage() {
 
       {/* ── 08. Founder story ────────────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-background border-b border-border">
-        <InnerContainer className="max-w-3xl mx-auto">
+        <InnerContainer>
           <SectionLabel n="08" label="Built by someone who experienced the problem" />
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight mb-6">
             I didn't build this ecosystem because I was looking for a business idea. I built it because I needed it.
@@ -377,7 +371,7 @@ export function PartnersPage() {
       {/* ── 09. Execution readiness ───────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-surface border-b border-border">
         <InnerContainer>
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="max-w-3xl mb-10">
             <SectionLabel n="09" label="Execution readiness" />
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight">
               Built from the ground up. Ready for the next stage of growth.
@@ -401,7 +395,7 @@ export function PartnersPage() {
       {/* ── 10. The partnership opportunity ──────────────────────────────── */}
       <section className="py-16 md:py-20 bg-background border-b border-border">
         <InnerContainer>
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="max-w-3xl mb-10">
             <SectionLabel n="10" label="The partnership opportunity" />
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal leading-tight">
               We're not simply looking for capital. We're looking for strategic alignment.
