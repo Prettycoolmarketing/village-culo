@@ -36,7 +36,10 @@ const TOPIC_MAP: [string, string[]][] = [
   ['podcast',        ['podcast', 'episode', 'interview', 'guest', 'show', 'listen', 'audio', 'series', 'host']],
   ['hospitality',    ['hotel', 'resort', 'accommodation', 'stay', 'hospitality', 'tourism', 'airbnb', 'booking']],
   ['retail',         ['retail', 'shop', 'store', 'ecommerce', 'product', 'sell', 'customer', 'buyer', 'market']],
-  ['real estate',    ['property', 'real estate', 'house', 'apartment', 'rent', 'lease', 'mortgage', 'land']],
+  // 'house', 'rent' and 'land' were dropped — too generic for word-boundary
+  // matching alone, firing on ordinary travel writing ("rented a van",
+  // "back on land") that has nothing to do with property.
+  ['real estate',    ['property', 'real estate', 'apartment', 'landlord', 'tenant', 'mortgage']],
   ['events',         ['event', 'conference', 'summit', 'meetup', 'festival', 'launch event', 'networking', 'webinar']],
 ]
 
@@ -49,7 +52,10 @@ const INDUSTRY_MAP: [string, string[]][] = [
   ['Finance & Investment',    ['finance', 'banking', 'investment', 'accounting', 'fintech', 'insurance', 'capital', 'funding']],
   ['Education & Training',    ['education', 'school', 'university', 'training', 'e-learning', 'courses', 'workshop', 'coaching']],
   ['Creative & Design',       ['photography', 'film', 'music', 'art', 'design', 'fashion', 'creative', 'illustration', 'video']],
-  ['Real Estate & Property',  ['property', 'real estate', 'construction', 'architecture', 'development', 'mortgage']],
+  // 'development' dropped for the same reason as the topic list above —
+  // too generic ("business development", "app development") to signal
+  // the real estate industry on its own.
+  ['Real Estate & Property',  ['property', 'real estate', 'construction', 'architecture', 'mortgage']],
   ['Retail & E-Commerce',     ['retail', 'ecommerce', 'shop', 'marketplace', 'product', 'wholesale', 'store']],
   ['Professional Services',   ['consulting', 'legal', 'accounting', 'coaching', 'advisory', 'strategy', 'management']],
   ['Events & Entertainment',  ['event', 'conference', 'festival', 'entertainment', 'performance', 'production']],
