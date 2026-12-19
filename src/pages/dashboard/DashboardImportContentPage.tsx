@@ -56,6 +56,7 @@ const HIGH_VOLUME_IMPORT_EMAILS = (import.meta.env.VITE_HIGH_VOLUME_IMPORT_EMAIL
   .map((e: string) => e.trim().toLowerCase())
   .filter(Boolean)
 const HIGH_VOLUME_DAILY_LIMIT = 2000
+const SHAKAS_FOUNDER_ID = 'c6f44fac-0056-49fc-ab66-5066dac9d8ce'
 
 // AI rewriting via the founder's Voice & Brand Brief costs real API spend
 // per call — allowlisted for now rather than open to every founder on the
@@ -1047,7 +1048,13 @@ function VillageIntelligencePreview({ draft, onAddTopic, onRemoveTopic, onAddLoc
           <Section title="Industries" items={intel.industries} />
           <Section title="People" items={intel.people} />
           <Section title="Businesses" items={intel.businesses} />
-          <Section title="Software" items={intel.software} />
+          {/* Noisy for most founders (keyword matches on words like "Make"
+              fire for anyone, not just actual tool mentions) — kept only for
+              Shakas, who always builds inside Canva regardless of what this
+              particular piece of content happened to mention. */}
+          {draft.founderId === SHAKAS_FOUNDER_ID && (
+            <Section title="Software" items={Array.from(new Set(['Canva', ...intel.software]))} />
+          )}
 
           {intel.lessons.length > 0 && (
             <div className="mb-3">
