@@ -44,7 +44,10 @@ const TOPIC_MAP: [string, string[]][] = [
 ]
 
 const INDUSTRY_MAP: [string, string[]][] = [
-  ['Hospitality & Tourism',   ['hotel', 'resort', 'accommodation', 'tourism', 'travel', 'airbnb', 'restaurant', 'cafe']],
+  // 'travel' dropped — it's a legitimate topic word on its own (plenty of
+  // non-hospitality content mentions travel in passing), but doesn't mean
+  // the content is actually about a hospitality/tourism business.
+  ['Hospitality & Tourism',   ['hotel', 'resort', 'accommodation', 'tourism', 'airbnb', 'restaurant', 'cafe']],
   ['Technology & Software',   ['software', 'app', 'SaaS', 'tech', 'digital', 'developer', 'platform', 'AI', 'automation']],
   ['Marketing & Media',       ['marketing', 'advertising', 'media', 'PR', 'content', 'social media', 'agency', 'production']],
   ['Food & Beverage',         ['restaurant', 'cafe', 'food', 'beverage', 'cuisine', 'cooking', 'hospitality', 'menu']],
@@ -71,7 +74,10 @@ const KNOWN_SOFTWARE: string[] = [
   'Zapier', 'Make', 'Airtable', 'Trello', 'Asana', 'ClickUp', 'Monday',
   'ChatGPT', 'Claude', 'Midjourney', 'Adobe', 'Photoshop', 'Illustrator',
   'Premiere', 'After Effects', 'Final Cut', 'CapCut', 'DaVinci',
-  'Later', 'Buffer', 'Hootsuite', 'Sprout Social', 'Metricool',
+  // 'Later' (the scheduling tool) dropped — indistinguishable from the
+  // ordinary word "later" under word-boundary matching, so it fired on
+  // content that never mentioned the tool at all.
+  'Hootsuite', 'Sprout Social', 'Metricool',
   'Spotify', 'Apple Podcasts', 'Buzzsprout', 'Anchor', 'Riverside',
 ]
 
