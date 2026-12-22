@@ -15,7 +15,7 @@ function resolveService(raw: string | null): PcmServiceId | null {
   return PCM_SERVICES[id] ? id : null
 }
 
-const CALENDLY_URL = 'https://calendly.com/prettycoolmarketing_/30min'
+const CALENDLY_URL = 'https://calendly.com/connect-culovillage/30min'
 
 const CHECKLIST = [
   'Your OneDrive links to previously posted content, raw footage and documents.',

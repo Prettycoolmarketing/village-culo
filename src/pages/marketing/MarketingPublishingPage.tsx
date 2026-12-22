@@ -6,7 +6,7 @@ import { MarketingHero } from './MarketingHero'
 import { PublishingQuoteModal } from './PublishingQuoteModal'
 import { MarketingLeadModal, hasCapturedLead } from './MarketingLeadModal'
 
-const CALENDLY = 'https://calendly.com/prettycoolmarketing_/30min'
+const CALENDLY = 'https://calendly.com/connect-culovillage/30min'
 
 const CARE_BLOCKS: { title: string; paras: string[] }[] = [
   {

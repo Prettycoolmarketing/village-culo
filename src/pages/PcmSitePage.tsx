@@ -14,8 +14,8 @@ import { InnerContainer } from '../components/layout/PageContainer'
 
 const VILLAGE = 'https://www.culovillage.com'
 const MARKETING = `${VILLAGE}/marketing`
-const CALL_URL = 'https://calendly.com/prettycoolmarketing_/30min'
-const CONTACT_URL = 'https://calendly.com/prettycoolmarketing_/branding?back=1'
+const CALL_URL = 'https://calendly.com/connect-culovillage/30min'
+const CONTACT_URL = 'https://calendly.com/connect-culovillage/30min'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/shakasdesigner'
 
 const WHY_CHOOSE = [
