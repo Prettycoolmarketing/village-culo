@@ -3,11 +3,38 @@ import { Link } from 'react-router-dom'
 import { usePageMeta } from '../../utils/usePageMeta'
 import { InnerContainer } from '../../components/layout/PageContainer'
 import { MarketingHero } from './MarketingHero'
-import { MarketingCheckoutButton } from './MarketingCheckoutButton'
 import { PublishingQuoteModal } from './PublishingQuoteModal'
 import { PCM_SERVICES } from '../../config/pcmServices'
 
-const CALENDLY = 'https://calendly.com/connect-culovillage/30min'
+/** Every CTA on this page books a call instead of going straight to
+    checkout — /servicecontact has the Calendly widget, Shakas's bio, and
+    the direct "secure your package" payment links for anyone who already
+    knows what they want. */
+function BookCallButton({ label = 'Book a 30 minute call →', className = '' }: { label?: string; className?: string }) {
+  return (
+    <Link
+      to="/servicecontact"
+      className={`inline-flex w-full items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors ${className}`}
+    >
+      {label}
+    </Link>
+  )
+}
+
+const WAYS_TO_WORK = [
+  {
+    name: 'Social Media Management',
+    blurb: 'You send the footage. We edit, get it approved, schedule and publish it across every platform.',
+  },
+  {
+    name: 'Social Media Management + Content Creator',
+    blurb: 'Everything in Social Media Management, plus a content shoot with you every 4 weeks.',
+  },
+  {
+    name: 'Full Digital Marketing Service Manager',
+    blurb: 'Your archive published, your socials run, and a content shoot every 4 weeks — everything handled.',
+  },
+]
 
 const SMM_INCLUDES: [string, string][] = [
   ['30 pieces every month', 'Your footage is edited in Culo Creatives into a mix of content formats, rather than posting the same style over and over.'],
@@ -104,14 +131,9 @@ export function MarketingSocialPage() {
               <p className="font-heading text-2xl font-bold text-charcoal">$3,888 AUD <span className="text-sm font-normal text-muted">/ month</span></p>
               <p className="font-body text-xs text-muted">We make the footage with you.</p>
             </a>
-            <a
-              href={CALENDLY}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 text-center text-sm font-semibold text-primary hover:underline"
-            >
-              Or book a call first →
-            </a>
+            <Link to="/servicecontact" className="mt-1 text-center text-sm font-semibold text-primary hover:underline">
+              Or book a 30 minute call first →
+            </Link>
           </div>
         }
       />
@@ -144,7 +166,7 @@ export function MarketingSocialPage() {
               <p className="font-body text-sm font-semibold text-charcoal uppercase tracking-widest mb-5">What we take care of</p>
               <IncludeList items={SMM_INCLUDES} />
             </div>
-            <MarketingCheckoutButton offerId="tier2" label="Start Social Media Management →" className="max-w-sm" />
+            <div className="max-w-sm"><BookCallButton /></div>
           </div>
 
           <div id="creator" className="scroll-mt-24">
@@ -169,7 +191,7 @@ export function MarketingSocialPage() {
               <p className="font-body text-sm font-semibold text-charcoal uppercase tracking-widest mb-5">Your monthly content day</p>
               <IncludeList items={CREATOR_INCLUDES} />
             </div>
-            <MarketingCheckoutButton offerId="tier3" label="Add a Content Creator →" className="max-w-sm" />
+            <div className="max-w-sm"><BookCallButton /></div>
           </div>
         </InnerContainer>
       </section>
@@ -266,34 +288,53 @@ export function MarketingSocialPage() {
         </InnerContainer>
       </section>
 
+      {/* ── Ways to work with us — same doorway shape as the Village grid
+          on /marketing, three cards instead of five since this page is
+          already Social-specific. "Learn more" rather than "See pricing"
+          since the whole point of this page is to book a call, not land
+          on a number. ──────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-surface border-t border-border">
+        <InnerContainer>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3 leading-tight text-center">
+            Three ways we can run your content
+          </h2>
+          <p className="font-body text-lg text-muted mb-10 text-center max-w-2xl mx-auto">
+            Pick the one that fits, or book a call and we will help you choose.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {WAYS_TO_WORK.map((w, i) => (
+              <div key={w.name} className="flex flex-col bg-white shadow-card hover:shadow-md transition-all duration-300 overflow-hidden rounded-2xl">
+                <div className={`flex items-center justify-center pt-8 pb-6 ${i % 2 === 0 ? 'bg-[#EBF2F8]' : 'bg-[#FBF1EB]'}`}>
+                  <span className={`font-heading text-3xl font-bold ${i % 2 === 0 ? 'text-[#3E6E92]' : 'text-primary'}`}>{i + 1}</span>
+                </div>
+                <div className="flex-1 flex flex-col px-5 py-5">
+                  <p className="font-heading text-base font-bold text-charcoal mb-1.5">{w.name}</p>
+                  <p className="font-body text-sm text-muted leading-relaxed flex-1">{w.blurb}</p>
+                  <Link to="/servicecontact" className="font-body text-sm font-semibold text-primary mt-4 hover:underline">
+                    Learn more →
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </InnerContainer>
+      </section>
+
       {/* ── Final CTA ──────────────────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-[#EBF2F8] border-t border-[#CFE0EE]">
         <InnerContainer>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-8 leading-tight text-center">
             Ready to stop managing your own content?
           </h2>
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            <div className="bg-surface rounded-2xl border border-border p-7 text-center flex flex-col">
-              <p className="font-heading text-xl font-bold text-charcoal">Social Media Management</p>
-              <p className="font-body text-muted text-sm mt-1 mb-2">You bring the footage.</p>
-              <p className="font-heading text-lg font-bold text-charcoal mb-4">$3,000 AUD / month</p>
-              <MarketingCheckoutButton offerId="tier2" label="Start Social Media Management →" className="mt-auto" />
-            </div>
-            <div className="bg-surface rounded-2xl border-2 border-primary p-7 text-center flex flex-col">
-              <p className="font-heading text-xl font-bold text-charcoal">+ Content Creator</p>
-              <p className="font-body text-muted text-sm mt-1 mb-2">We make the footage with you.</p>
-              <p className="font-heading text-lg font-bold text-charcoal mb-4">$3,888 AUD / month</p>
-              <MarketingCheckoutButton offerId="tier3" label="Start with a Content Creator →" className="mt-auto" />
-            </div>
+          <div className="max-w-sm mx-auto">
+            <BookCallButton />
           </div>
           <p className="text-center mt-8 font-body text-sm text-muted">
-            Want to talk it through first?{' '}
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline">Book a 30-minute call</a>.
-            {' '}All monthly services have a 3-month minimum.
+            All monthly services have a 3-month minimum.
           </p>
           <div className="flex justify-center mt-8">
             <a
-              href="https://www.culovillage.com/joincanva"
+              href="https://www.culovillage.com/culocreatives"
               className="inline-flex items-center justify-center px-6 py-3 bg-white border border-border text-charcoal text-sm font-semibold rounded-xl hover:border-primary hover:text-primary transition-colors"
             >
               Do it yourself with Culo Creatives in Canva →

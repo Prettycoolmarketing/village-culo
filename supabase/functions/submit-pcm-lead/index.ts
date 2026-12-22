@@ -26,6 +26,15 @@ interface LeadBody {
   phone?: string
   website?: string
   source: string   // e.g. 'marketing-publishing' | 'marketing-social'
+  // Captured on the quote form so Shakas can research/follow/contact the
+  // person before the call, and have their details ready on the day.
+  youtube?: string
+  rss?: string
+  instagramCount?: string
+  instagram?: string
+  facebook?: string
+  tiktok?: string
+  linkedin?: string
 }
 
 serve(async (req) => {
@@ -46,6 +55,13 @@ serve(async (req) => {
       website: body.website?.trim() || undefined,
       source: body.source || 'marketing',
       createdAt: new Date().toISOString(),
+      youtube: body.youtube?.trim() || undefined,
+      rss: body.rss?.trim() || undefined,
+      instagramCount: body.instagramCount?.trim() || undefined,
+      instagram: body.instagram?.trim() || undefined,
+      facebook: body.facebook?.trim() || undefined,
+      tiktok: body.tiktok?.trim() || undefined,
+      linkedin: body.linkedin?.trim() || undefined,
     }
 
     const { error: insertError } = await admin.from('pcm_leads').insert({

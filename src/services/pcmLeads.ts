@@ -18,6 +18,14 @@ export interface PcmLead {
   website?: string
   source: string       // 'marketing-publishing' | 'marketing-social'
   createdAt: string
+  // Captured on the quote form — for research/outreach before the call.
+  youtube?: string
+  rss?: string
+  instagramCount?: string
+  instagram?: string
+  facebook?: string
+  tiktok?: string
+  linkedin?: string
 }
 
 export interface PcmLeadInput {
@@ -26,6 +34,13 @@ export interface PcmLeadInput {
   phone?: string
   website?: string
   source: string
+  youtube?: string
+  rss?: string
+  instagramCount?: string
+  instagram?: string
+  facebook?: string
+  tiktok?: string
+  linkedin?: string
 }
 
 export const pcmLeadsService = {

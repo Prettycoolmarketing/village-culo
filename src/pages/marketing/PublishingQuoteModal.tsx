@@ -1,6 +1,10 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase, isSupabaseConfigured } from '../../lib/supabase'
 import { getArchiveTier } from '../../config/archiveUnlock'
+import { pcmLeadsService } from '../../services/pcmLeads'
+import { PCM_SERVICES, PCM_SERVICE_IDS } from '../../config/pcmServices'
+import { saveQuoteContext } from './serviceContactContext'
 
 interface ArchiveResult {
   total: number
@@ -24,19 +28,40 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
   serviceName?: string
   monthlyPrice?: number
 }) {
+  const navigate = useNavigate()
   const [step, setStep] = useState<Step>('form')
   const [email, setEmail] = useState(initialEmail ?? '')
   const [youtube, setYoutube] = useState('')
   const [rss, setRss] = useState('')
   const [website, setWebsite] = useState('')
   const [instagramCount, setInstagramCount] = useState('')
+  const [instagram, setInstagram] = useState('')
+  const [facebook, setFacebook] = useState('')
+  const [tiktok, setTiktok] = useState('')
+  const [linkedin, setLinkedin] = useState('')
   const [result, setResult] = useState<ArchiveResult | null>(null)
   const [errorMsg, setErrorMsg] = useState('')
-  const [checkingOut, setCheckingOut] = useState<'upfront' | 'installment' | null>(null)
 
   async function runQuote() {
     setStep('loading')
     setErrorMsg('')
+
+    // Best-effort — captured so Shakas can research, follow and contact
+    // the person before the call, even if they never come back to pay.
+    // Never blocks the quote itself.
+    if (email.includes('@')) {
+      void pcmLeadsService.submit({
+        email, website: website.trim() || undefined, source: `marketing-quote-${service}`,
+        youtube: youtube.trim() || undefined,
+        rss: rss.trim() || undefined,
+        instagramCount: instagramCount.trim() || undefined,
+        instagram: instagram.trim() || undefined,
+        facebook: facebook.trim() || undefined,
+        tiktok: tiktok.trim() || undefined,
+        linkedin: linkedin.trim() || undefined,
+      })
+    }
+
     try {
       if (!isSupabaseConfigured || !supabase) throw new Error('Not available right now — email us instead.')
       const { data, error } = await supabase.functions.invoke<ArchiveResult>('detect-archive-size', {
@@ -58,26 +83,13 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
 
   const tier = result ? getArchiveTier(result.total) : null
 
-  async function checkout(plan: 'upfront' | 'installment') {
+  function bookACall() {
     if (!result) return
-    if (!email.includes('@')) { setErrorMsg('Enter the email you want your dashboard under.'); return }
-    setCheckingOut(plan)
-    setErrorMsg('')
-    try {
-      if (!isSupabaseConfigured || !supabase) throw new Error('Not available right now — email us instead.')
-      const { data, error } = await supabase.functions.invoke<{ url?: string; error?: string }>('create-pcm-checkout', {
-        body: { email, service, archiveTotal: result.total, plan },
-      })
-      if (error || data?.error || !data?.url) throw new Error(data?.error || error?.message || 'Could not start checkout.')
-      window.location.href = data.url
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong.')
-      setCheckingOut(null)
-    }
+    saveQuoteContext({ service, serviceName, monthlyPrice, archiveTotal: result.total, email })
+    navigate('/servicecontact')
   }
 
   const upfrontTotal = tier ? tier.price + monthlyPrice * 3 : 0
-  const firstInstalment = tier ? Math.ceil(tier.price / 3) : 0
 
   return (
     <div
@@ -127,6 +139,31 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
               No need to be exact — we build in headroom for Stories saved to your archive, which don't show
               up in a normal post count.
             </p>
+
+            <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mt-5 mb-3">
+              Your social links (optional)
+            </p>
+            <div className="flex flex-col gap-3">
+              <Field label="Instagram">
+                <input type="url" value={instagram} onChange={e => setInstagram(e.target.value)}
+                  placeholder="https://instagram.com/yourbusiness" className={inputClass} />
+              </Field>
+              <Field label="Facebook">
+                <input type="url" value={facebook} onChange={e => setFacebook(e.target.value)}
+                  placeholder="https://facebook.com/yourbusiness" className={inputClass} />
+              </Field>
+              <Field label="TikTok">
+                <input type="url" value={tiktok} onChange={e => setTiktok(e.target.value)}
+                  placeholder="https://tiktok.com/@yourbusiness" className={inputClass} />
+              </Field>
+              <Field label="LinkedIn">
+                <input type="url" value={linkedin} onChange={e => setLinkedin(e.target.value)}
+                  placeholder="https://linkedin.com/company/yourbusiness" className={inputClass} />
+              </Field>
+            </div>
+            <p className="font-body text-xs text-muted mt-2">
+              So we can see your existing presence before your call and keep in touch in the meantime.
+            </p>
             {errorMsg && <p className="text-sm text-red-600 mt-3">{errorMsg}</p>}
             <button onClick={() => void runQuote()}
               className="mt-5 w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors">
@@ -168,7 +205,7 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
 
             {!email.includes('@') && (
               <div className="mb-5">
-                <Field label="Your email — needed to set up your dashboard">
+                <Field label="Your email — so we can send your quote and get you booked in">
                   <input type="email" value={email} onChange={e => setEmail(e.target.value)}
                     placeholder="you@business.com" className={inputClass} />
                 </Field>
@@ -176,34 +213,31 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
             )}
             {errorMsg && <p className="text-sm text-red-600 mb-3">{errorMsg}</p>}
 
-            <div className="flex flex-col gap-3">
-              <button
-                onClick={() => void checkout('upfront')}
-                disabled={!!checkingOut}
-                className="w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] disabled:opacity-50 transition-colors"
-              >
-                {checkingOut === 'upfront' ? 'Starting…' : `Pay upfront — $${upfrontTotal.toLocaleString()} AUD →`}
-              </button>
-              <p className="font-body text-xs text-muted -mt-1">
-                Archive Transfer plus your first 3 months. ${monthlyPrice.toLocaleString()} a month then bills automatically from month 4.
-              </p>
-
-              <button
-                onClick={() => void checkout('installment')}
-                disabled={!!checkingOut}
-                className="w-full px-6 py-3 border border-primary text-primary text-sm font-semibold rounded-xl hover:bg-primary/5 disabled:opacity-50 transition-colors"
-              >
-                {checkingOut === 'installment' ? 'Starting…' : 'Pay monthly instead →'}
-              </button>
-              <p className="font-body text-xs text-muted -mt-1">
-                ${monthlyPrice.toLocaleString()} a month from today, with the Archive Transfer split across your first 3 invoices
-                (first payment ${(monthlyPrice + firstInstalment).toLocaleString()} AUD).
-              </p>
-            </div>
-
-            <p className="font-body text-xs text-muted mt-4 text-center">
-              You set your dashboard password straight after payment.
+            <button
+              onClick={bookACall}
+              className="w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+            >
+              Book a call →
+            </button>
+            <p className="font-body text-xs text-muted mt-1 text-center">
+              Archive Transfer plus your first 3 months — ${upfrontTotal.toLocaleString()} AUD upfront, or
+              ${monthlyPrice.toLocaleString()} a month then bills automatically from month 4. We'll go through
+              both options and secure your package on the call.
             </p>
+
+            <div className="mt-6 pt-5 border-t border-border">
+              <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-3">
+                Our other services
+              </p>
+              <ul className="flex flex-col gap-2">
+                {PCM_SERVICE_IDS.filter(id => id !== service).map(id => (
+                  <li key={id} className="flex items-baseline justify-between gap-3 font-body text-sm">
+                    <span className="text-charcoal">{PCM_SERVICES[id].name}</span>
+                    <span className="text-muted shrink-0">{PCM_SERVICES[id].monthlyLabel}{PCM_SERVICES[id].hasTransfer ? ' + Archive Transfer' : ''}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </>
         )}
 
