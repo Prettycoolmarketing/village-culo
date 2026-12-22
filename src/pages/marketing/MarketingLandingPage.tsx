@@ -92,7 +92,7 @@ export function MarketingLandingPage() {
               Publishing Service pricing
             </button>
             <button
-              onClick={() => go(SOCIAL)}
+              onClick={() => navigate(SOCIAL.to)}
               className="px-5 py-3 bg-charcoal text-white text-sm font-semibold rounded-xl text-center hover:bg-[#1a1815] transition-colors"
             >
               Social Media Partnership pricing
@@ -129,7 +129,7 @@ export function MarketingLandingPage() {
               title="We run the content with you"
               paragraphs={SOCIAL_BODY}
               cta="See Social Media Partnership rates"
-              onClick={() => go(SOCIAL)}
+              onClick={() => navigate(SOCIAL.to)}
               dark
             />
           </div>
@@ -216,7 +216,7 @@ export function MarketingLandingPage() {
                 See Publishing Service rates
               </button>
               <button
-                onClick={() => go(SOCIAL)}
+                onClick={() => navigate(SOCIAL.to)}
                 className="px-6 py-3 bg-charcoal text-white text-sm font-semibold rounded-xl hover:bg-[#1a1815] transition-colors"
               >
                 See Social Media Partnership rates

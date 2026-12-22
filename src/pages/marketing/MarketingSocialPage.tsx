@@ -7,7 +7,7 @@ import { MarketingCheckoutButton } from './MarketingCheckoutButton'
 import { PublishingQuoteModal } from './PublishingQuoteModal'
 import { PCM_SERVICES } from '../../config/pcmServices'
 
-const CALENDLY = 'https://calendly.com/prettycoolmarketing_/30min'
+const CALENDLY = 'https://calendly.com/connect-culovillage/30min'
 
 const SMM_INCLUDES: [string, string][] = [
   ['30 pieces every month', 'Your footage is edited in Culo Creatives into a mix of content formats, rather than posting the same style over and over.'],
