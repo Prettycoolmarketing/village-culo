@@ -236,29 +236,6 @@ export function MarketingLandingPage() {
         </InnerContainer>
       </section>
 
-      {/* ── Want to do it yourself — join CTA, mirrors Culo Creatives' bottom ── */}
-      <section className="pb-16 md:pb-24 bg-[#EBF2F8]">
-        <InnerContainer>
-          <div className="bg-charcoal rounded-3xl px-8 py-14 md:px-16 md:py-20 text-center">
-            <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
-              Want to do it yourself?
-            </p>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-5 leading-tight max-w-2xl mx-auto">
-              Join The Culo Village for free and publish your first 10 articles on us.
-            </h2>
-            <p className="font-body text-lg text-white/70 leading-relaxed mb-8 max-w-2xl mx-auto">
-              Culo Creatives, the must-have editing tool inside Canva, is a separate optional add-on with an
-              exclusive early-founder rate for as long as they stay subscribed.
-            </p>
-            <a
-              href="https://www.culovillage.com/join"
-              className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
-            >
-              Join The Culo Village →
-            </a>
-          </div>
-        </InnerContainer>
-      </section>
     </main>
   )
 }
