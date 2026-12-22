@@ -27,7 +27,7 @@ import { VillageIntelligenceBlock } from '../components/ui/VillageIntelligenceBl
 import { CreateWithCuloCTA } from '../components/ui/CreateWithCuloCTA'
 import { TrackedRecommendationLink } from '../components/ui/TrackedRecommendationLink'
 import { InnerContainer }   from '../components/layout/PageContainer'
-import { ClaimPitchBox, ClaimProfileBanner } from '../components/ui/ClaimProfileBanner'
+import { ClaimPitchBox, ClaimProfileBanner, JoinCuloPitchBox } from '../components/ui/ClaimProfileBanner'
 import { contentTypeLabel, formatDate } from '../utils/slugify'
 import type { ContentType, Story } from '../types'
 import { normalizeUrl, isDirectAudioUrl } from '../utils/url'
@@ -711,6 +711,11 @@ export function StoryDetailPage() {
             {/* ── Left: content + ideas + related ──────────────────────────── */}
             <div className="lg:col-span-2 flex flex-col gap-12">
 
+              {/* Big join pitch, above the Blog/Watch/Carousel content — a
+                  reader who's just arrived sees this before anything else,
+                  not buried after the full article and related sections. */}
+              <JoinCuloPitchBox />
+
               {/* Story content — always shown together (blog with its video
                   underneath), never behind a tab switcher. A founder who
                   wrote a blog AND has a video wants a visitor to see both,
@@ -878,34 +883,6 @@ export function StoryDetailPage() {
                 </section>
               )}
 
-              {/* Other stories by this founder */}
-              {otherStoriesByFounder.length > 0 && (
-                <section aria-labelledby="other-stories-heading">
-                  <h2
-                    id="other-stories-heading"
-                    className="font-heading text-2xl font-semibold text-charcoal mb-6"
-                  >
-                    More from {founder?.name ?? 'this village member'}
-                  </h2>
-                  <ul
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-                    role="list"
-                    aria-label={`Other stories by ${founder?.name ?? 'this founder'}`}
-                  >
-                    {otherStoriesByFounder.map(other => (
-                      <li key={other.id}>
-                        <StoryCard
-                          story={other}
-                          founder={founder}
-                          business={business}
-                          variant="compact"
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
               {/* Approved recommendations disclosed in this story */}
               {approvedRecs.length > 0 && (
                 <section aria-labelledby="story-recs-heading">
@@ -1012,63 +989,6 @@ export function StoryDetailPage() {
                   (relationshipService/getConnectedTo) is untouched, this is
                   just one fewer near-identical section on the page. */}
               <FeaturedInSection items={storyFeaturedIn} headingId="story-featured-in-heading" />
-
-              {/* Explore the Village — cross-founder, topic-matched content,
-                  not a real relationship to this specific founder, so it's
-                  skipped entirely for an unclaimed curated founder's own
-                  article (same reasoning as Related Founders/Connected To
-                  on their profile page) and named honestly rather than
-                  "Related Stories" for everyone else. */}
-              {!isUnclaimedCuratedStory && related.length > 0 && (
-                <section aria-labelledby="related-stories-heading">
-                  <h2
-                    id="related-stories-heading"
-                    className="font-heading text-2xl font-semibold text-charcoal mb-6"
-                  >
-                    Explore the Village
-                  </h2>
-                  <ul
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-                    role="list"
-                    aria-label="Related stories"
-                  >
-                    {related.map(rel => {
-                      const relFounder  = getFounder(rel.founderId)
-                      const relBusiness = getBusiness(rel.businessId)
-                      return (
-                        <li key={rel.id}>
-                          <StoryCard
-                            story={rel}
-                            founder={relFounder}
-                            business={relBusiness}
-                            variant="compact"
-                          />
-                        </li>
-                      )
-                    })}
-                  </ul>
-                  <div className="mt-6">
-                    <Link
-                      to="/stories"
-                      className="text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
-                    >
-                      Browse all stories →
-                    </Link>
-                  </div>
-                </section>
-              )}
-
-              {/* An unclaimed curated founder's article gets the bigger
-                  claim pitch here instead, in the same content column as
-                  the article itself — not the small Canva banner. */}
-              {isUnclaimedCuratedStory ? (
-                founder && <ClaimPitchBox founder={founder} />
-              ) : (
-                <CreateWithCuloCTA
-                  variant="banner"
-                  label="Create content from your messy thoughts and raw footage"
-                />
-              )}
 
             </div>
 
@@ -1206,6 +1126,103 @@ export function StoryDetailPage() {
               {intel && <VillageIntelligenceBlock intel={intel} variant="sidebar" />}
 
             </aside>
+          </div>
+        </InnerContainer>
+      </div>
+
+      {/* ── Full-width below the 2-column grid: More from this founder,
+          Explore the Village, and the closing CTA — all span the whole
+          page instead of being squeezed into the 2/3-width content
+          column above. */}
+      <div className="pb-12 md:pb-16 flex flex-col gap-12">
+        <InnerContainer>
+          <div className="flex flex-col gap-12">
+
+            {/* Other stories by this founder */}
+            {otherStoriesByFounder.length > 0 && (
+              <section aria-labelledby="other-stories-heading">
+                <h2
+                  id="other-stories-heading"
+                  className="font-heading text-2xl font-semibold text-charcoal mb-6"
+                >
+                  More from {founder?.name ?? 'this village member'}
+                </h2>
+                <ul
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                  role="list"
+                  aria-label={`Other stories by ${founder?.name ?? 'this founder'}`}
+                >
+                  {otherStoriesByFounder.map(other => (
+                    <li key={other.id}>
+                      <StoryCard
+                        story={other}
+                        founder={founder}
+                        business={business}
+                        variant="compact"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Explore the Village — cross-founder, topic-matched content,
+                not a real relationship to this specific founder, so it's
+                skipped entirely for an unclaimed curated founder's own
+                article (same reasoning as Related Founders/Connected To
+                on their profile page) and named honestly rather than
+                "Related Stories" for everyone else. */}
+            {!isUnclaimedCuratedStory && related.length > 0 && (
+              <section aria-labelledby="related-stories-heading">
+                <h2
+                  id="related-stories-heading"
+                  className="font-heading text-2xl font-semibold text-charcoal mb-6"
+                >
+                  Explore the Village
+                </h2>
+                <ul
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                  role="list"
+                  aria-label="Related stories"
+                >
+                  {related.map(rel => {
+                    const relFounder  = getFounder(rel.founderId)
+                    const relBusiness = getBusiness(rel.businessId)
+                    return (
+                      <li key={rel.id}>
+                        <StoryCard
+                          story={rel}
+                          founder={relFounder}
+                          business={relBusiness}
+                          variant="compact"
+                        />
+                      </li>
+                    )
+                  })}
+                </ul>
+                <div className="mt-6">
+                  <Link
+                    to="/stories"
+                    className="text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
+                  >
+                    Browse all stories →
+                  </Link>
+                </div>
+              </section>
+            )}
+
+            {/* An unclaimed curated founder's article gets the bigger
+                claim pitch here instead, in the same full-width slot as
+                the article itself — not the small Canva banner. */}
+            {isUnclaimedCuratedStory ? (
+              founder && <ClaimPitchBox founder={founder} />
+            ) : (
+              <CreateWithCuloCTA
+                variant="banner"
+                label="Create content from your messy thoughts and raw footage"
+              />
+            )}
+
           </div>
         </InnerContainer>
       </div>
