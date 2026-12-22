@@ -208,7 +208,7 @@ export function ServiceContactPage() {
 
       {/* ── Secure your package now ─────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-[#EBF2F8] border-b border-[#CFE0EE]">
-        <InnerContainer className="max-w-3xl">
+        <InnerContainer className="max-w-5xl">
           <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-3">
             Secure your package now
           </p>
@@ -229,19 +229,37 @@ export function ServiceContactPage() {
           )}
 
           <div className="mt-10 pt-8 border-t border-[#CFE0EE]">
-            <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-4">
+            <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-5">
               All our services
             </p>
-            <ul className="flex flex-col gap-2">
-              {PCM_SERVICE_IDS.map(id => (
-                <li key={id} className="flex items-baseline justify-between gap-3 font-body text-sm">
-                  <span className="text-charcoal">{PCM_SERVICES[id].name}</span>
-                  <span className="text-muted shrink-0">
-                    {PCM_SERVICES[id].monthlyLabel}{PCM_SERVICES[id].hasTransfer ? ' + Archive Transfer' : ''}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
+              {PCM_SERVICE_IDS.filter(id => id !== 'full').map(id => {
+                const s = PCM_SERVICES[id]
+                return (
+                  <div key={id} className="bg-white rounded-2xl border border-border p-6 flex flex-col">
+                    <p className="font-heading text-base font-bold text-charcoal mb-1">{s.name}</p>
+                    <p className="font-body text-sm text-muted leading-relaxed flex-1 mb-3">{s.blurb}</p>
+                    <p className="font-heading text-lg font-bold text-charcoal">
+                      {s.monthlyLabel}{s.hasTransfer ? ' + Archive Transfer' : ''}
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
+
+            {/* Full Service — the biggest package, shown as one standout
+                full-width card rather than squeezed into the 3-up grid. */}
+            <div className="bg-charcoal rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+              <div>
+                <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-2">Everything, handled</p>
+                <p className="font-heading text-2xl font-bold text-white mb-2">{PCM_SERVICES.full.name}</p>
+                <p className="font-body text-white/70 leading-relaxed max-w-xl">{PCM_SERVICES.full.blurb}</p>
+              </div>
+              <p className="font-heading text-2xl font-bold text-white shrink-0">
+                {PCM_SERVICES.full.monthlyLabel} + Archive Transfer
+              </p>
+            </div>
+
             <p className="font-body text-sm text-muted mt-6">
               Not sure which fits? Book the call above, or email{' '}
               <a href={`mailto:${PCM_SUPPORT_EMAIL}`} className="text-charcoal font-semibold underline">{PCM_SUPPORT_EMAIL}</a>.
