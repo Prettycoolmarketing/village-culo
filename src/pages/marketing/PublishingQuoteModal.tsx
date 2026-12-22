@@ -35,7 +35,6 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
   const [checkingOut, setCheckingOut] = useState<'upfront' | 'installment' | null>(null)
 
   async function runQuote() {
-    if (!email.includes('@')) { setErrorMsg('Enter the email you want your dashboard under.'); return }
     setStep('loading')
     setErrorMsg('')
     try {
@@ -61,6 +60,7 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
 
   async function checkout(plan: 'upfront' | 'installment') {
     if (!result) return
+    if (!email.includes('@')) { setErrorMsg('Enter the email you want your dashboard under.'); return }
     setCheckingOut(plan)
     setErrorMsg('')
     try {
@@ -102,7 +102,7 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
               transfer from that, then {serviceName} is ${monthlyPrice.toLocaleString()} AUD a month (3-month minimum).
             </p>
             <div className="flex flex-col gap-3">
-              <Field label="Your email">
+              <Field label="Your email (optional — only needed if you decide to go ahead)">
                 <input type="email" value={email} onChange={e => setEmail(e.target.value)}
                   placeholder="you@business.com" className={inputClass} />
               </Field>
@@ -165,6 +165,16 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
                 <span className="text-muted"> · 3-month minimum</span>
               </p>
             </div>
+
+            {!email.includes('@') && (
+              <div className="mb-5">
+                <Field label="Your email — needed to set up your dashboard">
+                  <input type="email" value={email} onChange={e => setEmail(e.target.value)}
+                    placeholder="you@business.com" className={inputClass} />
+                </Field>
+              </div>
+            )}
+            {errorMsg && <p className="text-sm text-red-600 mb-3">{errorMsg}</p>}
 
             <div className="flex flex-col gap-3">
               <button

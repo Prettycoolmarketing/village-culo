@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { usePageMeta } from '../../utils/usePageMeta'
 import { InnerContainer } from '../../components/layout/PageContainer'
 import { MarketingHero } from './MarketingHero'
-import { MarketingLeadModal, hasCapturedLead } from './MarketingLeadModal'
 import { PublishingQuoteModal } from './PublishingQuoteModal'
 import { PCM_SUPPORT_EMAIL } from '../../config/pcmPaymentLinks'
 import { PCM_SERVICES, PCM_SERVICE_IDS, type PcmServiceId } from '../../config/pcmServices'
@@ -29,19 +28,14 @@ const SOCIAL_BODY = [
 
 export function MarketingLandingPage() {
   const navigate = useNavigate()
-  const [dest, setDest] = useState<Dest | null>(null)
   const [quoteService, setQuoteService] = useState<'publishing' | 'creatives' | 'full' | null>(null)
-  const [pendingService, setPendingService] = useState<'publishing' | 'creatives' | 'full' | null>(null)
 
-  // Same lead-capture gate as go() below — the 5-card grid's "Get started"
-  // used to open the quote/rates straight away, skipping the lead form
-  // entirely for anyone who reached this page without clicking through the
-  // hero or offer cards first.
+  // No lead-capture gate here — rates are visible to anyone, no email
+  // required. Publishing/Creatives/Full open the quote tool directly;
+  // Social/Content go straight to the fixed-price page.
   function goToService(id: PcmServiceId) {
     if (id === 'social' || id === 'content') { navigate('/marketing/social'); return }
-    const serviceId = id as 'publishing' | 'creatives' | 'full'
-    if (hasCapturedLead()) setQuoteService(serviceId)
-    else setPendingService(serviceId)
+    setQuoteService(id as 'publishing' | 'creatives' | 'full')
   }
 
   usePageMeta({
@@ -54,10 +48,9 @@ export function MarketingLandingPage() {
     ],
   })
 
-  /** Open the lead form, or skip straight through if this browser already gave details. */
+  /** Go straight to the service page — no email required to see rates. */
   function go(d: Dest) {
-    if (hasCapturedLead()) navigate(d.to)
-    else setDest(d)
+    navigate(d.to)
   }
 
   return (
@@ -249,22 +242,6 @@ export function MarketingLandingPage() {
           </div>
         </InnerContainer>
       </section>
-
-      <MarketingLeadModal
-        open={dest !== null}
-        onClose={() => setDest(null)}
-        onSuccess={() => { const d = dest; setDest(null); if (d) navigate(d.to) }}
-        offerLabel={dest?.label ?? ''}
-        source={dest?.source ?? 'marketing'}
-      />
-
-      <MarketingLeadModal
-        open={pendingService !== null}
-        onClose={() => setPendingService(null)}
-        onSuccess={() => { const s = pendingService; setPendingService(null); if (s) setQuoteService(s) }}
-        offerLabel={pendingService ? PCM_SERVICES[pendingService].name : ''}
-        source={pendingService ? `marketing-grid-${pendingService}` : 'marketing-grid'}
-      />
     </main>
   )
 }
