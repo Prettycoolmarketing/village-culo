@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { usePageMeta } from '../../utils/usePageMeta'
 import { InnerContainer } from '../../components/layout/PageContainer'
 import { MarketingHero } from './MarketingHero'
@@ -77,16 +77,23 @@ export function MarketingLandingPage() {
         }
         right={
           <div className="bg-surface border border-border rounded-2xl p-8 shadow-lg flex flex-col gap-3">
-            <p className="font-heading text-2xl md:text-3xl font-bold text-charcoal text-center mb-2">See our rates</p>
+            <p className="font-heading text-2xl md:text-3xl font-bold text-charcoal text-center mb-2">Let's talk</p>
+            <Link
+              to="/contactshakas"
+              className="px-5 py-3.5 bg-primary text-white text-base font-semibold rounded-xl text-center hover:bg-[#9C4624] transition-colors"
+            >
+              Book a free call →
+            </Link>
+            <p className="font-body text-xs text-muted text-center -mt-1 mb-1">or see rates first</p>
             <button
               onClick={() => go(PUBLISHING)}
-              className="px-5 py-3 bg-primary text-white text-sm font-semibold rounded-xl text-center hover:bg-[#9C4624] transition-colors"
+              className="px-5 py-3 border border-border text-charcoal text-sm font-semibold rounded-xl text-center hover:bg-background transition-colors"
             >
               Publishing Service pricing
             </button>
             <button
               onClick={() => navigate(SOCIAL.to)}
-              className="px-5 py-3 bg-charcoal text-white text-sm font-semibold rounded-xl text-center hover:bg-[#1a1815] transition-colors"
+              className="px-5 py-3 border border-border text-charcoal text-sm font-semibold rounded-xl text-center hover:bg-background transition-colors"
             >
               Social Media Partnership pricing
             </button>
@@ -202,15 +209,21 @@ export function MarketingLandingPage() {
               </p>
             </div>
             <div className="md:justify-self-end w-full md:max-w-xs flex flex-col gap-3">
+              <Link
+                to="/contactshakas"
+                className="px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl text-center hover:bg-[#9C4624] transition-colors"
+              >
+                Book a free call →
+              </Link>
               <button
                 onClick={() => go(PUBLISHING)}
-                className="px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+                className="px-6 py-3 border border-charcoal/20 text-charcoal text-sm font-semibold rounded-xl hover:bg-white transition-colors"
               >
                 See Publishing Service rates
               </button>
               <button
                 onClick={() => navigate(SOCIAL.to)}
-                className="px-6 py-3 bg-charcoal text-white text-sm font-semibold rounded-xl hover:bg-[#1a1815] transition-colors"
+                className="px-6 py-3 border border-charcoal/20 text-charcoal text-sm font-semibold rounded-xl hover:bg-white transition-colors"
               >
                 See Social Media Partnership rates
               </button>
