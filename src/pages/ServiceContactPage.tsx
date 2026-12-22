@@ -235,13 +235,24 @@ export function ServiceContactPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
               {PCM_SERVICE_IDS.filter(id => id !== 'full').map(id => {
                 const s = PCM_SERVICES[id]
+                const offer = id === 'social' ? PCM_OFFERS.tier2 : id === 'content' ? PCM_OFFERS.tier3 : null
+                const href = offer
+                  ? (isLive(offer.paymentLink) ? offer.paymentLink : `mailto:${PCM_SUPPORT_EMAIL}?subject=${encodeURIComponent(`I'd like to start: ${offer.name}`)}`)
+                  : '/marketing'
+                const label = offer ? (isLive(offer.paymentLink) ? 'Secure your spot →' : 'Email us to start') : 'Get a quote →'
                 return (
-                  <div key={id} className="bg-white rounded-2xl border border-border p-6 flex flex-col">
+                  <div key={id} className="bg-white rounded-2xl border border-border p-6 text-center flex flex-col">
                     <p className="font-heading text-base font-bold text-charcoal mb-1">{s.name}</p>
                     <p className="font-body text-sm text-muted leading-relaxed flex-1 mb-3">{s.blurb}</p>
-                    <p className="font-heading text-lg font-bold text-charcoal">
+                    <p className="font-heading text-lg font-bold text-charcoal mb-4">
                       {s.monthlyLabel}{s.hasTransfer ? ' + Archive Transfer' : ''}
                     </p>
+                    <a
+                      href={href}
+                      className="mt-auto inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+                    >
+                      {label}
+                    </a>
                   </div>
                 )
               })}
@@ -255,9 +266,17 @@ export function ServiceContactPage() {
                 <p className="font-heading text-2xl font-bold text-white mb-2">{PCM_SERVICES.full.name}</p>
                 <p className="font-body text-white/70 leading-relaxed max-w-xl">{PCM_SERVICES.full.blurb}</p>
               </div>
-              <p className="font-heading text-2xl font-bold text-white shrink-0">
-                {PCM_SERVICES.full.monthlyLabel} + Archive Transfer
-              </p>
+              <div className="flex flex-col items-start md:items-end gap-4 shrink-0">
+                <p className="font-heading text-2xl font-bold text-white">
+                  {PCM_SERVICES.full.monthlyLabel} + Archive Transfer
+                </p>
+                <Link
+                  to="/marketing"
+                  className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+                >
+                  Get a quote →
+                </Link>
+              </div>
             </div>
 
             <p className="font-body text-sm text-muted mt-6">
