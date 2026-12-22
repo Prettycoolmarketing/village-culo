@@ -344,6 +344,7 @@ export default function App() {
             <Route path="/marketing/social"       element={<MarketingSocialPage />}     />
             <Route path="/marketing/start"        element={<MarketingStartPage />}      />
             <Route path="/contactshakas"         element={<ServiceContactPage />}      />
+            <Route path="/servicecontact"         element={<Navigate to="/contactshakas" replace />} />
             <Route path="/terms"                  element={<TermsPage />}               />
             <Route path="/privacy"                element={<PrivacyPolicyPage />}       />
             <Route path="/claim/:slug"        element={<ClaimProfilePage />}     />
