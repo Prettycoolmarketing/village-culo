@@ -85,18 +85,20 @@ export function MarketingLandingPage() {
               Book a free call →
             </Link>
             <p className="font-body text-xs text-muted text-center -mt-1 mb-1">or see rates first</p>
-            <button
-              onClick={() => go(PUBLISHING)}
-              className="px-5 py-3 border border-border text-charcoal text-sm font-semibold rounded-xl text-center hover:bg-background transition-colors"
-            >
-              Publishing Service pricing
-            </button>
-            <button
-              onClick={() => navigate(SOCIAL.to)}
-              className="px-5 py-3 border border-border text-charcoal text-sm font-semibold rounded-xl text-center hover:bg-background transition-colors"
-            >
-              Social Media Partnership pricing
-            </button>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                onClick={() => go(PUBLISHING)}
+                className="px-3 py-3 bg-[#EBF2F8] text-charcoal text-xs sm:text-sm font-semibold rounded-xl text-center leading-snug hover:bg-[#DCE9F4] transition-colors"
+              >
+                Publishing Service<br />pricing →
+              </button>
+              <button
+                onClick={() => navigate(SOCIAL.to)}
+                className="px-3 py-3 bg-[#FBF1EB] text-charcoal text-xs sm:text-sm font-semibold rounded-xl text-center leading-snug hover:bg-[#F5E4D8] transition-colors"
+              >
+                Social Media Partnership<br />pricing →
+              </button>
+            </div>
           </div>
         }
       />
@@ -215,18 +217,20 @@ export function MarketingLandingPage() {
               >
                 Book a free call →
               </Link>
-              <button
-                onClick={() => go(PUBLISHING)}
-                className="px-6 py-3 border border-charcoal/20 text-charcoal text-sm font-semibold rounded-xl hover:bg-white transition-colors"
-              >
-                See Publishing Service rates
-              </button>
-              <button
-                onClick={() => navigate(SOCIAL.to)}
-                className="px-6 py-3 border border-charcoal/20 text-charcoal text-sm font-semibold rounded-xl hover:bg-white transition-colors"
-              >
-                See Social Media Partnership rates
-              </button>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  onClick={() => go(PUBLISHING)}
+                  className="px-3 py-3 bg-white text-charcoal text-xs sm:text-sm font-semibold rounded-xl text-center leading-snug shadow-sm hover:shadow-md transition-shadow"
+                >
+                  Publishing Service<br />rates →
+                </button>
+                <button
+                  onClick={() => navigate(SOCIAL.to)}
+                  className="px-3 py-3 bg-white text-charcoal text-xs sm:text-sm font-semibold rounded-xl text-center leading-snug shadow-sm hover:shadow-md transition-shadow"
+                >
+                  Social Media Partnership<br />rates →
+                </button>
+              </div>
             </div>
           </div>
         </InnerContainer>
