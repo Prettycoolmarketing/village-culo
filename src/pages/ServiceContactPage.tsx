@@ -11,9 +11,9 @@ import { readQuoteContext, clearQuoteContext } from './marketing/serviceContactC
 const CALENDLY_URL = 'https://calendly.com/connect-culovillage/30min'
 
 const BIO_PARAGRAPHS = [
-  'I’ve built multiple businesses from scratch — from an adventure tour company to a patented lifestyle product.',
-  'Every win, every pivot, every messy middle taught me the one thing most business owners struggle to implement is you need a system.',
-  'That’s what Pretty Cool Marketing is — a team ready to run that system for you, built around content you’ve already made.',
+  'I’ve built multiple businesses from scratch: an adventure tour company, patented beach bag, digital marketing agency and marketing softwares.',
+  'I love helping founders market their businesses and have the systems in place to do so without adding extra steps to your plate.',
+  'Pretty Cool Marketing has a team ready to run that system for you, so book a call to see if our services align with your desires.',
 ]
 
 /** The archive-based quote's own checkout — same create-pcm-checkout call
@@ -173,7 +173,7 @@ export function ServiceContactPage() {
                 Pretty Cool Marketing
               </p>
               <h1 className="font-heading text-4xl sm:text-5xl font-bold text-charcoal leading-tight mb-6">
-                Let's talk about your content
+                Let's talk about your business!
               </h1>
               <div className="font-body text-base sm:text-lg text-charcoal/80 leading-relaxed space-y-4 max-w-xl">
                 <p className="font-semibold">Hey! I'm Shakas.</p>
