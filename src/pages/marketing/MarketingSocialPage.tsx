@@ -7,13 +7,13 @@ import { PublishingQuoteModal } from './PublishingQuoteModal'
 import { PCM_SERVICES } from '../../config/pcmServices'
 
 /** Every CTA on this page books a call instead of going straight to
-    checkout — /servicecontact has the Calendly widget, Shakas's bio, and
+    checkout — /contactshakas has the Calendly widget, Shakas's bio, and
     the direct "secure your package" payment links for anyone who already
     knows what they want. */
 function BookCallButton({ label = 'Book a 30 minute call →', className = '' }: { label?: string; className?: string }) {
   return (
     <Link
-      to="/servicecontact"
+      to="/contactshakas"
       className={`inline-flex w-full items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors ${className}`}
     >
       {label}
@@ -131,7 +131,7 @@ export function MarketingSocialPage() {
               <p className="font-heading text-2xl font-bold text-charcoal">$3,888 AUD <span className="text-sm font-normal text-muted">/ month</span></p>
               <p className="font-body text-xs text-muted">We make the footage with you.</p>
             </a>
-            <Link to="/servicecontact" className="mt-1 text-center text-sm font-semibold text-primary hover:underline">
+            <Link to="/contactshakas" className="mt-1 text-center text-sm font-semibold text-primary hover:underline">
               Or book a 30 minute call first →
             </Link>
           </div>
@@ -310,7 +310,7 @@ export function MarketingSocialPage() {
                 <div className="flex-1 flex flex-col px-5 py-5">
                   <p className="font-heading text-base font-bold text-charcoal mb-1.5">{w.name}</p>
                   <p className="font-body text-sm text-muted leading-relaxed flex-1">{w.blurb}</p>
-                  <Link to="/servicecontact" className="font-body text-sm font-semibold text-primary mt-4 hover:underline">
+                  <Link to="/contactshakas" className="font-body text-sm font-semibold text-primary mt-4 hover:underline">
                     Learn more →
                   </Link>
                 </div>

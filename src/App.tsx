@@ -343,7 +343,7 @@ export default function App() {
             <Route path="/marketing/publishing"   element={<MarketingPublishingPage />} />
             <Route path="/marketing/social"       element={<MarketingSocialPage />}     />
             <Route path="/marketing/start"        element={<MarketingStartPage />}      />
-            <Route path="/servicecontact"         element={<ServiceContactPage />}      />
+            <Route path="/contactshakas"         element={<ServiceContactPage />}      />
             <Route path="/terms"                  element={<TermsPage />}               />
             <Route path="/privacy"                element={<PrivacyPolicyPage />}       />
             <Route path="/claim/:slug"        element={<ClaimProfilePage />}     />

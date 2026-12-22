@@ -86,7 +86,7 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
   function bookACall() {
     if (!result) return
     saveQuoteContext({ service, serviceName, monthlyPrice, archiveTotal: result.total, email })
-    navigate('/servicecontact')
+    navigate('/contactshakas')
   }
 
   const upfrontTotal = tier ? tier.price + monthlyPrice * 3 : 0
