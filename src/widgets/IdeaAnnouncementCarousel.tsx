@@ -47,13 +47,6 @@ function IdeaAnnouncementCard({ idea, founder, story, tabIndex }: {
           <p className="font-body text-sm font-semibold text-charcoal group-hover:text-primary transition-colors">
             {founder.name}
           </p>
-          {/* idea.title is now the topic itself (e.g. "Personal Brand"),
-              not a narrated sentence — see ideaSync.ts's topic-anchored
-              redesign. Reads as a topic label next to the founder, with the
-              real quote (idea.description) as the card's main text below. */}
-          <p className="font-body text-[10px] font-semibold text-secondary uppercase tracking-wide">
-            {idea.title}
-          </p>
         </div>
       </Link>
       <p className="font-body text-xs text-charcoal/80 leading-relaxed line-clamp-3">
@@ -128,45 +121,47 @@ export function IdeaAnnouncementCarousel({
       )}
 
       {enoughForLoop ? (
-        <div className="relative overflow-hidden">
-          {/* Fade edges so cards don't feel like they're cut off mid-scroll */}
-          <div className="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" aria-hidden="true" />
-          <div className="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden">
+            {/* Fade edges so cards don't feel like they're cut off mid-scroll */}
+            <div className="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" aria-hidden="true" />
+            <div className="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" aria-hidden="true" />
 
-          <style>{`
-            @keyframes idea-announcement-scroll {
-              from { transform: translateX(0); }
-              to   { transform: translateX(-50%); }
-            }
-            .idea-announcement-track {
-              animation: idea-announcement-scroll ${Math.max(cards.length * 6, 30)}s linear infinite;
-            }
-            .idea-announcement-track:hover {
-              animation-play-state: paused;
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .idea-announcement-track {
-                animation: none;
-                overflow-x: auto;
+            <style>{`
+              @keyframes idea-announcement-scroll {
+                from { transform: translateX(0); }
+                to   { transform: translateX(-50%); }
               }
-            }
-          `}</style>
+              .idea-announcement-track {
+                animation: idea-announcement-scroll ${Math.max(cards.length * 6, 30)}s linear infinite;
+              }
+              .idea-announcement-track:hover {
+                animation-play-state: paused;
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .idea-announcement-track {
+                  animation: none;
+                  overflow-x: auto;
+                }
+              }
+            `}</style>
 
-          <div className="idea-announcement-track flex w-max gap-5 px-4 sm:px-6 lg:px-8">
-            <div className="flex gap-5" role="list" aria-label={`${cards.length} recent founder announcements`}>
-              {cards.map(({ idea, founder, story }) => (
-                <div key={idea.id} role="listitem">
-                  <IdeaAnnouncementCard idea={idea} founder={founder} story={story} />
-                </div>
-              ))}
-            </div>
-            {/* Inert duplicate — same cards again, purely to make the loop
-                seamless. Hidden from assistive tech and out of tab order so
-                nobody tabs through the whole list twice. */}
-            <div className="flex gap-5" aria-hidden="true">
-              {cards.map(({ idea, founder, story }) => (
-                <IdeaAnnouncementCard key={`dup-${idea.id}`} idea={idea} founder={founder} story={story} tabIndex={-1} />
-              ))}
+            <div className="idea-announcement-track flex w-max gap-5">
+              <div className="flex gap-5" role="list" aria-label={`${cards.length} recent founder announcements`}>
+                {cards.map(({ idea, founder, story }) => (
+                  <div key={idea.id} role="listitem">
+                    <IdeaAnnouncementCard idea={idea} founder={founder} story={story} />
+                  </div>
+                ))}
+              </div>
+              {/* Inert duplicate — same cards again, purely to make the loop
+                  seamless. Hidden from assistive tech and out of tab order so
+                  nobody tabs through the whole list twice. */}
+              <div className="flex gap-5" aria-hidden="true">
+                {cards.map(({ idea, founder, story }) => (
+                  <IdeaAnnouncementCard key={`dup-${idea.id}`} idea={idea} founder={founder} story={story} tabIndex={-1} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

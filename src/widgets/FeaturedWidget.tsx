@@ -57,6 +57,15 @@ export function FeaturedWidget({
     ?? dailyRotatingPick(getEvents({}))
 
   const storyFounder = featuredStory ? getFounder(featuredStory.founderId) : undefined
+
+  // A few of the Founder of the Day's own stories, right under their bio —
+  // gives a reader a reason to actually click into their profile instead of
+  // just reading the one-line bio and moving on.
+  const featuredFounderStories = featuredFounder
+    ? getStories({ publicOnly: true, founderId: featuredFounder.id })
+        .sort((a, b) => (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt))
+        .slice(0, 3)
+    : []
   const storyBusiness = featuredStory ? getBusiness(featuredStory.businessId) : undefined
 
   return (
@@ -161,6 +170,21 @@ export function FeaturedWidget({
                   <Badge key={t.id} label={t.name} variant="secondary" />
                 ))}
               </div>
+
+              {featuredFounderStories.length > 0 && (
+                <ul className="flex flex-col gap-2 mt-4 pt-4 border-t border-border" role="list">
+                  {featuredFounderStories.map(s => (
+                    <li key={s.id}>
+                      <Link
+                        to={`/stories/${s.slug}`}
+                        className="font-body text-sm text-charcoal hover:text-primary transition-colors leading-snug line-clamp-1"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </article>
           )}
 
