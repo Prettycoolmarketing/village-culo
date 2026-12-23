@@ -153,10 +153,28 @@ export function MarketingStartPage() {
             </p>
           </div>
 
-          {/* Step 4 */}
+          {/* Step 4 — only for services with an archive (Blog Management
+              side) to transfer. Instagram's export genuinely only starts
+              from the account's own settings, not something we can do
+              for them, so this is a "go do this, then tell us" step
+              rather than something we collect directly. */}
+          {service?.hasTransfer && (
+            <div className="bg-white rounded-2xl p-8 mb-10 shadow-lg">
+              <p className="font-heading text-lg font-bold text-primary mb-1">Step 4</p>
+              <p className="font-heading text-xl font-bold text-charcoal mb-2">Export your Instagram archive</p>
+              <p className="font-body text-muted leading-relaxed">
+                This can only be done from your own Instagram settings, not by us. It may take up to 24
+                hours, and Instagram will send the zip file to your email once it's ready. Let us know
+                once you've started this step, and we'll be waiting for a follow-up email from you once
+                you've received the zip file.
+              </p>
+            </div>
+          )}
+
+          {/* Step 5 */}
           {service?.hasShoots && (
             <div className="mb-10">
-              <p className="font-heading text-lg font-bold text-primary mb-1">Step 4 — Lock in your content shoot day</p>
+              <p className="font-heading text-lg font-bold text-primary mb-1">Step 5 — Lock in your content shoot day</p>
               <p className="font-body text-muted leading-relaxed">
                 If you're flexible, don't book below — just mention it in your email and we'll arrange a
                 time.
