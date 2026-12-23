@@ -107,36 +107,6 @@ function QuoteCheckout({ service, serviceName, monthlyPrice, archiveTotal, email
   )
 }
 
-/** The two fixed-price offers — shown when there's no archive quote on hand
-    (arriving here straight from /marketing/social, not through the quote
-    tool). No lead-gate: by the time someone's ready to pay, asking for
-    another form first is just friction. */
-function FixedPriceOffers() {
-  return (
-    <div className="grid sm:grid-cols-2 gap-6">
-      {(['tier2', 'tier3'] as const).map(id => {
-        const offer = PCM_OFFERS[id]
-        const live = isLive(offer.paymentLink)
-        const href = live
-          ? offer.paymentLink
-          : `mailto:${PCM_SUPPORT_EMAIL}?subject=${encodeURIComponent(`I'd like to start: ${offer.name}`)}`
-        return (
-          <div key={id} className="bg-white rounded-2xl border border-border p-7 text-center flex flex-col">
-            <p className="font-heading text-xl font-bold text-charcoal">{offer.name}</p>
-            <p className="font-heading text-lg font-bold text-charcoal mt-1 mb-4">{offer.priceLabel} / month</p>
-            <a
-              href={href}
-              className="mt-auto inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
-            >
-              {live ? 'Secure your spot →' : 'Email us to start'}
-            </a>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
 export function ServiceContactPage() {
   usePageMeta({
     title: 'Book a call | Pretty Cool Marketing',
@@ -212,78 +182,82 @@ export function ServiceContactPage() {
           <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-3">
             Secure your package now
           </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-6 leading-tight">
-            Already know what you need? Skip ahead.
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-10 leading-tight">
+            {quote ? 'Already know what you need? Skip ahead.' : 'Pick your package.'}
           </h2>
 
-          {quote ? (
-            <QuoteCheckout
-              service={quote.service}
-              serviceName={quote.serviceName}
-              monthlyPrice={quote.monthlyPrice}
-              archiveTotal={quote.archiveTotal}
-              email={quote.email}
-            />
-          ) : (
-            <FixedPriceOffers />
+          {/* A personalised quote gets its own prominent checkout card up
+              top — arriving cold (e.g. from /marketing/social) skips
+              straight to the grid below instead, so the fixed-price tiers
+              aren't shown twice on the same page. */}
+          {quote && (
+            <div className="mb-10 max-w-md">
+              <QuoteCheckout
+                service={quote.service}
+                serviceName={quote.serviceName}
+                monthlyPrice={quote.monthlyPrice}
+                archiveTotal={quote.archiveTotal}
+                email={quote.email}
+              />
+            </div>
           )}
 
-          <div className="mt-10 pt-8 border-t border-[#CFE0EE]">
-            <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-5">
-              All our services
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
-              {PCM_SERVICE_IDS.filter(id => id !== 'full').map(id => {
-                const s = PCM_SERVICES[id]
-                const offer = id === 'social' ? PCM_OFFERS.tier2 : id === 'content' ? PCM_OFFERS.tier3 : null
-                const href = offer
-                  ? (isLive(offer.paymentLink) ? offer.paymentLink : `mailto:${PCM_SUPPORT_EMAIL}?subject=${encodeURIComponent(`I'd like to start: ${offer.name}`)}`)
-                  : '/marketing'
-                const label = offer ? (isLive(offer.paymentLink) ? 'Secure your spot →' : 'Email us to start') : 'Get a quote →'
-                return (
-                  <div key={id} className="bg-white rounded-2xl border border-border p-6 text-center flex flex-col">
+          <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-5">
+            {quote ? 'Or choose another service' : 'All our services'}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+            {PCM_SERVICE_IDS.filter(id => id !== 'full').map(id => {
+              const s = PCM_SERVICES[id]
+              const offer = id === 'social' ? PCM_OFFERS.tier2 : id === 'content' ? PCM_OFFERS.tier3 : null
+              const href = offer
+                ? (isLive(offer.paymentLink) ? offer.paymentLink : `mailto:${PCM_SUPPORT_EMAIL}?subject=${encodeURIComponent(`I'd like to start: ${offer.name}`)}`)
+                : '/marketing'
+              const label = offer ? (isLive(offer.paymentLink) ? 'Secure your spot →' : 'Email us to start') : 'Get a quote →'
+              return (
+                <div key={id} className="bg-white rounded-2xl border border-border p-6 flex flex-col sm:flex-row sm:items-center gap-5">
+                  <div className="flex-1">
                     <p className="font-heading text-base font-bold text-charcoal mb-1">{s.name}</p>
-                    <p className="font-body text-sm text-muted leading-relaxed flex-1 mb-3">{s.blurb}</p>
-                    <p className="font-heading text-lg font-bold text-charcoal mb-4">
+                    <p className="font-body text-sm text-muted leading-relaxed mb-3">{s.blurb}</p>
+                    <p className="font-heading text-lg font-bold text-charcoal">
                       {s.monthlyLabel}{s.hasTransfer ? ' + Archive Transfer' : ''}
                     </p>
-                    <a
-                      href={href}
-                      className="mt-auto inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
-                    >
-                      {label}
-                    </a>
                   </div>
-                )
-              })}
-            </div>
-
-            {/* Full Service — the biggest package, shown as one standout
-                full-width card rather than squeezed into the 3-up grid. */}
-            <div className="bg-charcoal rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div>
-                <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-2">Everything, handled</p>
-                <p className="font-heading text-2xl font-bold text-white mb-2">{PCM_SERVICES.full.name}</p>
-                <p className="font-body text-white/70 leading-relaxed max-w-xl">{PCM_SERVICES.full.blurb}</p>
-              </div>
-              <div className="flex flex-col items-start md:items-end gap-4 shrink-0">
-                <p className="font-heading text-2xl font-bold text-white">
-                  {PCM_SERVICES.full.monthlyLabel} + Archive Transfer
-                </p>
-                <Link
-                  to="/marketing"
-                  className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
-                >
-                  Get a quote →
-                </Link>
-              </div>
-            </div>
-
-            <p className="font-body text-sm text-muted mt-6">
-              Not sure which fits? Book the call above, or email{' '}
-              <a href={`mailto:${PCM_SUPPORT_EMAIL}`} className="text-charcoal font-semibold underline">{PCM_SUPPORT_EMAIL}</a>.
-            </p>
+                  <a
+                    href={href}
+                    className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors text-center shrink-0"
+                  >
+                    {label}
+                  </a>
+                </div>
+              )
+            })}
           </div>
+
+          {/* Full Service — the biggest package, shown as one standout
+              full-width card rather than squeezed into the grid above. */}
+          <div className="bg-charcoal rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-2">Everything, handled</p>
+              <p className="font-heading text-2xl font-bold text-white mb-2">{PCM_SERVICES.full.name}</p>
+              <p className="font-body text-white/70 leading-relaxed max-w-xl">{PCM_SERVICES.full.blurb}</p>
+            </div>
+            <div className="flex flex-col items-start md:items-end gap-4 shrink-0">
+              <p className="font-heading text-2xl font-bold text-white">
+                {PCM_SERVICES.full.monthlyLabel} + Archive Transfer
+              </p>
+              <Link
+                to="/marketing"
+                className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+              >
+                Get a quote →
+              </Link>
+            </div>
+          </div>
+
+          <p className="font-body text-sm text-muted mt-6">
+            Not sure which fits? Book the call above, or email{' '}
+            <a href={`mailto:${PCM_SUPPORT_EMAIL}`} className="text-charcoal font-semibold underline">{PCM_SUPPORT_EMAIL}</a>.
+          </p>
         </InnerContainer>
       </section>
 
