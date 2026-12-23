@@ -18,11 +18,16 @@ function resolveService(raw: string | null): PcmServiceId | null {
 const CALENDLY_URL = 'https://calendly.com/connect-culovillage/30min'
 
 const CHECKLIST = [
-  'Your OneDrive links to previously posted content, raw footage and documents.',
-  'Your Google Drive links to the same.',
-  'Links to your existing content: YouTube channel, podcast, website and Instagram.',
-  'Your website URL and the social accounts you want your published work linked from.',
-  'A short note on how you want to be positioned, whether that is business, speaker or authority in your field.',
+  'Any and all relevant, up-to-date brand documents you already have on file — branding guidelines, brand mission, story and services etc.',
+  'Your OneDrive and/or Google Drive of previous raw footage (we may repurpose some clips/photos to enhance our storytelling).',
+  'Links to your existing platforms — website, YouTube, podcast, Instagram, Facebook, and any articles or websites you have been mentioned in.',
+  'Links to accounts you admire, and why.',
+]
+
+const WHAT_TO_EXPECT = [
+  'We will send you our proposed social media strategy for discussion and approval — we may set up a call to go over expectations.',
+  'Your Pretty Cool Creator will be briefed with the strategy, shot list and interview questions ready for your shoot day.',
+  'After your shoot, content is edited and approved through a Canva link. We will then send you information on connecting your social accounts to Content 360, how to connect your RSS feed to LinkedIn, and start planning your next month\u2019s shoot and strategy.',
 ]
 
 export function MarketingStartPage() {
@@ -54,7 +59,7 @@ export function MarketingStartPage() {
 
   const subject = service ? `New client — ${service.name}` : 'New client — Pretty Cool Marketing'
   const mailto = `mailto:${PCM_SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-    `Name:\nBusiness:\nOffer: ${service?.name ?? ''}\n\nMD files attached: \nOneDrive link(s): \nGoogle Drive link(s): \nYouTube: \nPodcast: \nWebsite: \nInstagram: \n\nHow I want to be positioned: \n`,
+    `Name:\nBusiness:\nOffer: ${service?.name ?? ''}\n\nMD files attached: \nOneDrive link(s): \nGoogle Drive link(s): \nYouTube: \nPodcast: \nWebsite: \nInstagram: \n\nSocial media accounts I admire (add as many as you can think of, with what you like and dislike about each):\n`,
   )}`
 
   return (
@@ -68,8 +73,9 @@ export function MarketingStartPage() {
           <p className="font-body text-xs font-semibold text-charcoal/70 uppercase tracking-widest mb-4">
             {service ? service.name : "Pretty Cool Marketing"}
           </p>
+          <p className="font-body text-lg font-semibold text-primary mb-2">Thank you for partnering with us!</p>
           <h1 className="font-heading text-4xl sm:text-5xl font-bold text-charcoal leading-tight mb-6">
-            You’re in. Here’s the one thing we need from you.
+            You’re in. Here’s what we need from you.
           </h1>
           <p className="font-body text-lg text-charcoal/80 leading-relaxed">
             To get started we need your material. Email everything below to{' '}
@@ -94,14 +100,27 @@ export function MarketingStartPage() {
             Email us your information
           </h2>
 
+          {/* Step 1 */}
+          <div className="mb-10">
+            <p className="font-heading text-lg font-bold text-primary mb-3">Step 1 — Email us your information</p>
+            <ul className="space-y-4">
+              {CHECKLIST.map(item => (
+                <li key={item} className="flex gap-3 font-body text-lg text-muted leading-relaxed">
+                  <span className="text-charcoal font-bold shrink-0">—</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Step 2 */}
           <div className="bg-white rounded-2xl p-8 mb-10 shadow-lg">
+            <p className="font-heading text-lg font-bold text-primary mb-1">Step 2</p>
             <p className="font-heading text-xl font-bold text-charcoal mb-2">Your brand story file (the important one)</p>
             <p className="font-body text-muted leading-relaxed mb-4">
-              This is a document about your business, your story, your expertise and your voice. It is
-              what lets us write your articles so they sound like you, not generic AI. If you have ever
-              generated something like this with ChatGPT, Claude or another AI, send us the file. If
-              not, copy the prompt below into any AI you use, answer what it asks, and send us the
-              result as a .md or .txt file.
+              Copy the prompt below into any AI you use, answer what it asks (record your answers as a
+              talking head or voice note at the same time as dictating to the AI, if you feel
+              comfortable) — otherwise, send us the written result as a PDF, .md or .txt file.
             </p>
             <div className="flex flex-wrap gap-3">
               <button
@@ -124,15 +143,26 @@ export function MarketingStartPage() {
             )}
           </div>
 
-          <p className="font-body text-sm font-semibold text-charcoal uppercase tracking-widest mb-3">And these links</p>
-          <ul className="space-y-4 mb-10">
-            {CHECKLIST.map(item => (
-              <li key={item} className="flex gap-3 font-body text-lg text-muted leading-relaxed">
-                <span className="text-charcoal font-bold shrink-0">—</span>
-                {item}
-              </li>
-            ))}
-          </ul>
+          {/* Step 3 */}
+          <div className="mb-10">
+            <p className="font-heading text-lg font-bold text-primary mb-1">Step 3 — Content links</p>
+            <p className="font-body text-muted leading-relaxed">
+              Send your talking head or voice message from the answers above (we may use sound bites for
+              voiceovers, the transcript for captions etc). Alternatively, we can jump on a call to film
+              these together as a screen recording — your comfort during the process matters to us.
+            </p>
+          </div>
+
+          {/* Step 4 */}
+          {service?.hasShoots && (
+            <div className="mb-10">
+              <p className="font-heading text-lg font-bold text-primary mb-1">Step 4 — Lock in your content shoot day</p>
+              <p className="font-body text-muted leading-relaxed">
+                If you're flexible, don't book below — just mention it in your email and we'll arrange a
+                time.
+              </p>
+            </div>
+          )}
 
           <div className="bg-charcoal rounded-2xl p-10 shadow-card">
             <p className="font-body text-sm text-white/60 mb-1">Send to</p>
@@ -155,13 +185,31 @@ export function MarketingStartPage() {
             <div className="mt-10 bg-white rounded-2xl p-6 sm:p-8 shadow-lg">
               <h3 className="font-heading text-xl font-bold text-charcoal mb-1">Lock in your first content shoot</h3>
               <p className="font-body text-sm text-muted mb-5">
-                Pick a time below. We shoot on Tuesdays and Thursdays, so choose whichever suits you best.
+                Pick a time below. We preferably shoot on Tuesdays and Thursdays within 2 weeks of joining,
+                so choose whichever day suits you best — times may be adjusted depending on staff
+                availability.
               </p>
               <div
                 className="calendly-inline-widget"
                 data-url={CALENDLY_URL}
                 style={{ minWidth: '320px', height: '650px' }}
               />
+            </div>
+          )}
+
+          {/* What to expect — the shoot/strategy pipeline, only relevant
+              once there's an actual shoot and social strategy involved. */}
+          {service?.hasShoots && (
+            <div className="mt-10">
+              <h3 className="font-heading text-xl font-bold text-charcoal mb-4">What to expect</h3>
+              <ul className="space-y-4">
+                {WHAT_TO_EXPECT.map(item => (
+                  <li key={item} className="flex gap-3 font-body text-muted leading-relaxed">
+                    <span className="text-charcoal font-bold shrink-0">—</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -176,6 +224,9 @@ export function MarketingStartPage() {
             ) : (
               <>editing begins, and your first month of posts is scheduled across every platform and into the Village.</>
             )}
+            {' '}Some delays can occur depending on how quickly we receive your material and approvals —
+            see our <Link to="/terms" className="text-charcoal underline">Terms</Link> for the full
+            minimum-term details.
           </p>
 
           <p className="mt-8 font-body text-sm">

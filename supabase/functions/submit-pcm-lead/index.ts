@@ -83,6 +83,14 @@ serve(async (req) => {
           startedAt: entry.createdAt, sentDays: [], status: 'active',
         },
       })
+      // A day:0 step otherwise only goes out on the next daily cron run (up
+      // to ~24h away) — same fix as enroll-email-sequence. Awaited, not
+      // fire-and-forget, so the Deno isolate doesn't get torn down before
+      // the fetch completes. Failure here is swallowed; the daily cron
+      // remains the real safety net.
+      try {
+        await fetch(`${SUPABASE_URL}/functions/v1/send-sequence-emails`, { method: 'POST' })
+      } catch { /* best-effort — the daily cron will still catch this */ }
     } catch { /* best-effort */ }
 
     return new Response(JSON.stringify({ success: true }), {
