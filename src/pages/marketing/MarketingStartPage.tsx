@@ -182,6 +182,22 @@ export function MarketingStartPage() {
             </div>
           )}
 
+          {/* What to expect — the shoot/strategy pipeline, only relevant
+              once there's an actual shoot and social strategy involved. */}
+          {service?.hasShoots && (
+            <div className="mb-10">
+              <h3 className="font-heading text-xl font-bold text-charcoal mb-4">What to expect</h3>
+              <ul className="space-y-4">
+                {WHAT_TO_EXPECT.map(item => (
+                  <li key={item} className="flex gap-3 font-body text-muted leading-relaxed">
+                    <span className="text-charcoal font-bold shrink-0">—</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="bg-charcoal rounded-2xl p-10 shadow-card">
             <p className="font-body text-sm text-white/60 mb-1">Send to</p>
             <p className="font-heading text-xl font-bold text-white mb-5">{PCM_SUPPORT_EMAIL}</p>
@@ -212,22 +228,6 @@ export function MarketingStartPage() {
                 data-url={CALENDLY_URL}
                 style={{ minWidth: '320px', height: '650px' }}
               />
-            </div>
-          )}
-
-          {/* What to expect — the shoot/strategy pipeline, only relevant
-              once there's an actual shoot and social strategy involved. */}
-          {service?.hasShoots && (
-            <div className="mt-10">
-              <h3 className="font-heading text-xl font-bold text-charcoal mb-4">What to expect</h3>
-              <ul className="space-y-4">
-                {WHAT_TO_EXPECT.map(item => (
-                  <li key={item} className="flex gap-3 font-body text-muted leading-relaxed">
-                    <span className="text-charcoal font-bold shrink-0">—</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
 
