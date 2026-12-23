@@ -711,11 +711,6 @@ export function StoryDetailPage() {
             {/* ── Left: content + ideas + related ──────────────────────────── */}
             <div className="lg:col-span-2 flex flex-col gap-12">
 
-              {/* Big join pitch, above the Blog/Watch/Carousel content — a
-                  reader who's just arrived sees this before anything else,
-                  not buried after the full article and related sections. */}
-              <JoinCuloPitchBox />
-
               {/* Story content — always shown together (blog with its video
                   underneath), never behind a tab switcher. A founder who
                   wrote a blog AND has a video wants a visitor to see both,
@@ -846,6 +841,11 @@ export function StoryDetailPage() {
                   <p className="font-body text-muted text-sm italic">Content will appear here once published.</p>
                 )}
               </section>
+
+              {/* Big join pitch, below the Blog/Watch/Carousel content — a
+                  reader who's just read the actual story sees this next,
+                  not before they've even gotten into it. */}
+              <JoinCuloPitchBox />
 
               {/* Next episode — the binge mechanic. Only renders when this
                   story actually belongs to a published series. */}
