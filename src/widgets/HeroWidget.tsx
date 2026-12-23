@@ -69,9 +69,13 @@ export function HeroWidget({ className = '' }: HeroWidgetProps) {
               order (Canva mentioned first) and weighted it as the headline
               fact. */}
           <p className="font-body text-lg md:text-xl text-muted leading-relaxed max-w-xl mb-6">
-            The Culo Village republishes your existing posts as individual web articles, live today, so people and
-            AI tools can find your work. Join now and you'll be first in line when Culo Creatives — our editing
-            app coming to Canva — launches.
+            The Culo Village republishes your existing posts as individual web articles, this is step 1 of
+            marketing your business online so people and AI tools can find you.
+          </p>
+
+          <p className="font-body text-lg md:text-xl text-muted leading-relaxed max-w-xl mb-6">
+            Join now and you'll be first in line when our editing app, Culo Creatives in Canva launches! This is
+            step 2 for building your brands presence online with your own raw footage.
           </p>
 
           <Link
