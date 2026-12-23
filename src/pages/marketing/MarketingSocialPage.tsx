@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../../utils/usePageMeta'
 import { InnerContainer } from '../../components/layout/PageContainer'
@@ -37,34 +37,41 @@ const WAYS_TO_WORK = [
 ]
 
 const SMM_INCLUDES: [string, string][] = [
-  ['30 pieces every month', 'Your footage is edited in Culo Creatives into a mix of content formats, rather than posting the same style over and over.'],
+  ['30 pieces every month', 'Your footage is edited in Culo Creatives into a mix of content formats.'],
   ['Hooks and captions', 'Every piece comes with a curated hook and caption. Got an offer, price, launch or something specific you need mentioned? Tell us and we will work it in.'],
   ['Easy approvals in Canva', 'We send you a Canva edit link so you can see what is being created and request changes before anything is scheduled.'],
   ['Scheduling and distribution', 'Once approved, we schedule your content across your connected platforms using our publishing tools.'],
   ['Publishing into The Culo Village', 'Your content does not disappear after a few days in a feed. We also publish it into your Village so your growing body of work stays connected to you.'],
 ]
 
-const CREATOR_INCLUDES: [string, string][] = [
+const THATS_ALL_FRAMEWORK_URL = '/stories/the-thats-all-framework-how-i-actually-get-my-content-out-of-my-camera-roll-and'
+
+const CREATOR_INCLUDES: [ReactNode, ReactNode][] = [
   ['4 hours filming', 'A focused shoot with you or your team.'],
-  ['Built around the PCM frameworks', 'We deliberately capture different kinds of footage so you are not left with 30 versions of the same reel.'],
+  [
+    <>Built around the{' '}
+      <Link to={THATS_ALL_FRAMEWORK_URL} className="text-primary hover:underline">"that's all" framework</Link>
+    </>,
+    'We deliberately capture different kinds of footage so you are not left with 30 versions of the same reel.',
+  ],
   ['Footage backed up and organised', 'Everything is sorted after the shoot and prepared for editing.'],
   ['Edited in Culo Creatives', 'Your creator turns the footage into the month of content using the same system behind our Social Media Management service.'],
-  ['Then we run the rest', 'Approvals, captions, hooks, scheduling, distribution and Village publishing are handled by the Pretty Cool Marketing team.'],
+  ['Then we run the rest', 'Approvals, captions, hooks, scheduling, distribution and Village publishing are handled by our Pretty Cool team.'],
 ]
 
 const TIMELINE: [string, string, string][] = [
   ['Day 1', 'Create', 'We film your content, or you send us the raw footage you already have.'],
   ['Days 2 to 3', 'Sort', 'Footage is backed up, organised and prepared for editing.'],
   ['Days 4 to 6', 'Create the content', 'We turn the footage into your monthly content inside Culo Creatives.'],
-  ['Days 7 to 10', 'You approve it', 'You review everything through Canva and let us know what needs changing.'],
+  ['Days 7 to 10', 'You approve it', 'You review everything through Canva and can manually update hooks and captions to personalise your posts even more! Editing formats set in place.'],
   ['Days 11 to 14', 'We schedule it', 'Approved content is scheduled across your connected platforms and prepared for publishing into The Culo Village.'],
 ]
 
-function IncludeList({ items }: { items: [string, string][] }) {
+function IncludeList({ items }: { items: [ReactNode, ReactNode][] }) {
   return (
     <div className="space-y-5">
-      {items.map(([title, body]) => (
-        <div key={title}>
+      {items.map(([title, body], i) => (
+        <div key={i}>
           <p className="font-body text-charcoal font-semibold">{title}</p>
           <p className="font-body text-muted leading-relaxed mt-1">{body}</p>
         </div>
@@ -151,16 +158,18 @@ export function MarketingSocialPage() {
               <p className="font-heading text-2xl font-bold text-charcoal mb-1">$3,000 AUD / month</p>
               <p className="font-body text-lg font-semibold text-charcoal mb-4">You bring the footage. We run the content.</p>
               <div className="font-body text-muted leading-relaxed space-y-3 max-w-2xl">
-                <p>We turn your raw footage into 30 pieces of content every month using Culo Creatives,
-                  then take care of the hooks, captions, approvals, scheduling and distribution.</p>
                 <p>Your content is created across a mix of formats including Quick Rhythm, voiceover,
-                  talking head, vlogs, floating heads and carousels, all with your own footage. If you
-                  don't have an archive of raw footage to draw from,{' '}
-                  <a href="#creator" className="text-primary font-semibold hover:underline">add a Content Creator</a> and we'll come film with you.</p>
+                  talking head, vlogs, floating heads and carousels, all with your own footage.</p>
                 <p>Everything is scheduled across your connected social platforms and published into The
                   Culo Village, so the work you are putting into your socials is also building your longer
                   term founder presence.</p>
               </div>
+              <a
+                href="#creator"
+                className="mt-5 inline-flex items-center justify-center px-6 py-3 bg-white border border-primary text-primary text-sm font-semibold rounded-xl hover:bg-primary/5 transition-colors"
+              >
+                Don't have raw footage? Add a Content Creator →
+              </a>
             </div>
             <div className="bg-[#EBF2F8] border border-[#CFE0EE] rounded-2xl p-8 md:p-10 mb-6">
               <p className="font-body text-sm font-semibold text-charcoal uppercase tracking-widest mb-5">What we take care of</p>
@@ -170,21 +179,23 @@ export function MarketingSocialPage() {
           </div>
 
           <div id="creator" className="scroll-mt-24">
-            <p className="font-body text-lg font-semibold text-charcoal mb-2">Want us to make the footage too?</p>
+            <p className="font-body text-lg font-semibold text-charcoal mb-2">Want us to film the footage too?</p>
             <div className="mb-8">
               <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-2">Social Media Management + Content Creator</p>
               <p className="font-heading text-2xl font-bold text-charcoal mb-1">$3,888 AUD / month</p>
-              <p className="font-body text-lg font-semibold text-charcoal mb-4">We make the footage. Then we run the content.</p>
+              <p className="font-body text-lg font-semibold text-charcoal mb-4">We film, edit and distribute the content.</p>
               <div className="font-body text-muted leading-relaxed space-y-3 max-w-2xl">
-                <p>Everything in Social Media Management, plus your own Pretty Cool Marketing content day
-                  each month.</p>
-                <p>We spend 4 hours filming with you or your team, following the PCM content frameworks
-                  so we leave with footage we actually know how to turn into a month of content. That
-                  means B roll, talking heads, voiceovers, behind the scenes footage and the little
-                  pieces that give us enough to work with once we get back into Culo Creatives.</p>
-                <p>After the shoot, your creator backs up and organises the footage and spends the
-                  following working day turning it into the content system for the month. Then our team
-                  takes over approvals, scheduling, distribution and Village publishing.</p>
+                <p>Everything in Social Media Management, plus your own Pretty Cool Content Creator each
+                  month.</p>
+                <p>We spend 4 hours a month filming with you or your team, following our{' '}
+                  <Link to={THATS_ALL_FRAMEWORK_URL} className="text-primary font-semibold hover:underline">"that's all" content framework</Link>.
+                  That means B roll, talking heads, voiceovers, behind the scenes footage and the little
+                  pieces that give us enough to work with once editing starts with our purpose driven
+                  software in Canva: Culo Creatives.</p>
+                <p>After the shoot, your creator will back up, organise and edit the footage in social
+                  media ready posts. Client's will be able to edit hooks and captions directly during
+                  approvals, with the formats set in place ready for scheduling, distribution and
+                  publishing.</p>
               </div>
             </div>
             <div className="bg-[#EBF2F8] border-2 border-primary rounded-2xl p-8 md:p-10 mb-6">
@@ -267,6 +278,27 @@ export function MarketingSocialPage() {
             your socials managed end to end. The only extra cost is a one-off Archive Transfer, quoted from
             the size of your back catalogue.
           </p>
+
+          {/* The blog/publishing side specifically — a Full Service visitor
+              arriving from this page has only read about socials so far,
+              not what "archive published" actually means. */}
+          <div className="font-body text-muted leading-relaxed space-y-3 mb-10 max-w-2xl">
+            <p>
+              Full Service includes Blog Management on top of your socials — the YouTube videos, podcast
+              episodes, Instagram posts, old blogs and features you have already made get brought into
+              The Culo Village and turned into structured founder articles, 30 a month, by a designated
+              writer.
+            </p>
+            <p>
+              Not generic blogs written from scratch. Your own existing ideas, stories and expertise,
+              pulled out of the content you already made and published as a growing, searchable body of
+              work connected back to your founder profile — the same service covered in full on{' '}
+              <Link to="/marketing/publishing" className="text-primary font-semibold hover:underline">
+                Blog Management
+              </Link>.
+            </p>
+          </div>
+
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl border border-border p-7 flex flex-col">
               <p className="font-heading text-xl font-bold text-charcoal">Village Creatives</p>
@@ -285,6 +317,21 @@ export function MarketingSocialPage() {
               </button>
             </div>
           </div>
+        </InnerContainer>
+      </section>
+
+      {/* ── What about ads? ──────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-[#EBF2F8] border-t border-[#CFE0EE]">
+        <InnerContainer className="max-w-3xl">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-4 leading-tight">
+            What about ads?
+          </h2>
+          <p className="font-body text-lg text-charcoal/80 leading-relaxed">
+            Ads management is recommended only after your first 3-month partnership, once your content is
+            analysed and we have a fresh strategy discussion. We need to assess your website funnels and
+            organic content data first, to make sure ads is actually the right next move for your business
+            given your goals — not a default upsell.
+          </p>
         </InnerContainer>
       </section>
 

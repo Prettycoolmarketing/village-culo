@@ -136,14 +136,13 @@ export function MarketingPublishingPage() {
               Pretty Cool Marketing brings that work into The Culo Village, then gives you a designated
               writer who turns it into structured founder articles every month.
             </p>
-            <p className="mb-4">Not generic blogs written from scratch.</p>
             <p className="mb-4">
               Your existing ideas, stories and expertise, pulled out of the content you have already made
               and turned into a growing body of work that is easier for people, search engines and AI
               tools to understand.
             </p>
-            <p className="mb-4">You keep running the business.</p>
-            <p>We build the library.</p>
+            <p className="mb-4">You keep running you're business.</p>
+            <p>We take care of positioning you as an authority online.</p>
           </>
         }
         right={
@@ -231,11 +230,7 @@ export function MarketingPublishingPage() {
             <p>
               A page-per-post archive like this is also the kind of structured, standalone content AI
               search tools are built to read — a much better shot at being found there than a caption
-              buried in someone else's feed, though no one can promise exactly what any AI tool surfaces.
-            </p>
-            <p>
-              Add the Village badge to your own site, and every one of those links leads straight back to
-              you too.
+              buried deep in a social media feed, though no one can promise exactly what any AI tool surfaces.
             </p>
           </div>
         </InnerContainer>
