@@ -112,7 +112,12 @@ serve(async (req) => {
           oneTime('Archive Transfer (one-off, initial import)', transfer),
           oneTime(`${SERVICE_NAME[service]} — 3 months upfront`, monthly * 3),
         ],
-        subscription_data: { billing_cycle_anchor: anchor, proration_behavior: 'none', metadata },
+        // proration_behavior isn't valid here — Stripe rejects it on a
+        // Checkout Session that also has one-time prices (confirmed via a
+        // live test call, see commit history). Nothing to prorate on a
+        // brand new subscription anyway; billing_cycle_anchor alone is
+        // what pushes the first recurring charge out to month 4.
+        subscription_data: { billing_cycle_anchor: anchor, metadata },
         metadata,
         success_url: `${SITE_URL}/marketing/start?offer=${service}&paid=1`,
         cancel_url: `${SITE_URL}/marketing`,
