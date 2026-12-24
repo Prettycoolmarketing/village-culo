@@ -34,13 +34,12 @@ export function FullServicePage() {
 
       <MarketingHero
         kicker="Pretty Cool Marketing — Full Service"
-        title="Everything, run for you — your archive, your socials, your next shoot."
+        title="Your digital marketing flow managed for you"
         description={
           <>
             <p className="mb-4">
-              Full Service combines all three of what we do into one partnership: your existing archive
-              — YouTube videos, podcast episodes, Instagram posts, old blogs and features — brought into
-              The Culo Village and published as 30 structured founder articles a month; your socials
+              Full Service combines all three of what we do into one partnership: up to 90 old Instagram,
+              YouTube or podcast episodes restructured and republished in The Culo Village, your socials
               edited, approved, scheduled and distributed across every platform; and a content shoot with
               our Pretty Cool Creator every 4 weeks so you never run out of raw footage.
             </p>
