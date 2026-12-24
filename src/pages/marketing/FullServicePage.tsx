@@ -106,6 +106,34 @@ export function FullServicePage() {
         </InnerContainer>
       </section>
 
+      {/* ── What we need from you ───────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-surface border-t border-border">
+        <InnerContainer className="max-w-3xl">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3 leading-tight">
+            What we need from you
+          </h2>
+          <p className="font-body text-muted mb-8">
+            Full Service moves fast on our end — these three things keep it moving on yours.
+          </p>
+          <ul className="space-y-4">
+            <li className="flex gap-3 font-body text-lg text-charcoal/90 leading-relaxed">
+              <span className="text-primary font-bold shrink-0">—</span>
+              Send your material (brand files, footage, platform links) within a few days of starting —
+              delays here push every following step back.
+            </li>
+            <li className="flex gap-3 font-body text-lg text-charcoal/90 leading-relaxed">
+              <span className="text-primary font-bold shrink-0">—</span>
+              Approve content within 48 hours of each round — late approvals can mean missed posting days
+              that aren't rescheduled or made up.
+            </li>
+            <li className="flex gap-3 font-body text-lg text-charcoal/90 leading-relaxed">
+              <span className="text-primary font-bold shrink-0">—</span>
+              Confirm your shoot day each 4-week cycle on time.
+            </li>
+          </ul>
+        </InnerContainer>
+      </section>
+
       {/* ── What you're agreeing to ──────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-[#EBF2F8] border-t border-[#CFE0EE]">
         <InnerContainer className="max-w-3xl">
