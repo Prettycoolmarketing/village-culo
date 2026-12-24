@@ -88,6 +88,18 @@ serve(async (req) => {
     })
 
     const metadata = { pcm_service: service, plan, archive_total: String(archiveTotal) }
+    // Paying here is effectively agreeing to a contract (minimum term,
+    // non-refundable once work commences, etc — see /terms) — this makes
+    // that explicit on the Checkout page itself instead of relying on fine
+    // print nobody reads.
+    const consent: Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> = {
+      consent_collection: { terms_of_service: 'required' },
+      custom_text: {
+        terms_of_service_acceptance: {
+          message: `I agree to the [Pretty Cool Marketing Terms of Service](${SITE_URL}/terms), including the minimum term and Archive Transfer terms for my service.`,
+        },
+      },
+    }
     let params: Stripe.Checkout.SessionCreateParams
 
     if (plan === 'upfront') {
@@ -104,6 +116,7 @@ serve(async (req) => {
         metadata,
         success_url: `${SITE_URL}/marketing/start?offer=${service}&paid=1`,
         cancel_url: `${SITE_URL}/marketing`,
+        ...consent,
       }
     } else {
       const perInstalment = Math.ceil(transfer / 3)
@@ -117,6 +130,7 @@ serve(async (req) => {
         metadata,
         success_url: `${SITE_URL}/marketing/start?offer=${service}&paid=1`,
         cancel_url: `${SITE_URL}/marketing`,
+        ...consent,
       }
     }
 

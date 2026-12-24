@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { usePageMeta } from '../../utils/usePageMeta'
 import { InnerContainer } from '../../components/layout/PageContainer'
 import { MarketingHero } from './MarketingHero'
@@ -91,7 +91,15 @@ export function MarketingSocialPage() {
     ],
   })
 
-  const [quote, setQuote] = useState<'creatives' | 'full' | null>(null)
+  // ?quote=full or ?quote=creatives opens the quote modal immediately on
+  // load — lets a single clean URL (e.g. /marketing/social?quote=full) act
+  // as a dedicated Full Service landing page to send to a known lead,
+  // without needing a whole separate route.
+  const [params] = useSearchParams()
+  const initialQuote = params.get('quote')
+  const [quote, setQuote] = useState<'creatives' | 'full' | null>(
+    initialQuote === 'creatives' || initialQuote === 'full' ? initialQuote : null,
+  )
 
   return (
     <main className="min-h-screen bg-surface">
@@ -268,7 +276,7 @@ export function MarketingSocialPage() {
       </section>
 
       {/* ── Want your archive published too? ───────────────────────────── */}
-      <section className="py-16 md:py-20 bg-surface border-t border-border">
+      <section id="full-service" className="scroll-mt-24 py-16 md:py-20 bg-surface border-t border-border">
         <InnerContainer className="max-w-3xl">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3 leading-tight">
             We can run your archive too.

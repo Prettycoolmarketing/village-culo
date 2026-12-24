@@ -14,8 +14,10 @@
 //      CAPO staff flips this on from PcmClientDetailPage).
 //   3. A pcm_clients row so the new client shows up in the Capo tracker
 //      immediately, no staff data entry required.
-//   4. A branded "set your password" email (a Supabase recovery link,
-//      sent through Resend rather than Supabase's own default template).
+//   4. An onboarding email pointing them at /marketing/start for what we
+//      need from them next. Dashboard password setup is deliberately not
+//      part of this flow yet — see /marketing/start for the material
+//      checklist instead.
 //
 // This needs its own webhook endpoint in the Stripe Dashboard (Developers →
 // Webhooks → Add endpoint → this function's URL), listening for
@@ -48,6 +50,7 @@ const WEBHOOK_SECRET        = Deno.env.get('STRIPE_PCM_WEBHOOK_SECRET')
 const TIER2_LINK_ID         = Deno.env.get('PCM_TIER2_LINK_ID') // Social Media Service
 const TIER3_LINK_ID         = Deno.env.get('PCM_TIER3_LINK_ID') // Content Creator Full Service
 const SITE_URL              = Deno.env.get('SITE_URL') ?? 'https://www.culovillage.com'
+const PCM_SUPPORT_EMAIL     = 'connect@culovillage.com' // mirrors src/config/pcmPaymentLinks.ts
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -299,22 +302,25 @@ serve(async (req) => {
     })
     if (clientError) throw new Error(`Could not save client record: ${clientError.message}`)
 
-    // Branded "set your password" email — a Supabase recovery link sent
-    // through Resend instead of Supabase's own default-styled template.
-    const { data: linkData } = await admin.auth.admin.generateLink({
-      type: 'recovery', email, options: { redirectTo: `${SITE_URL}/dashboard/reset-password` },
-    })
-    const actionLink = linkData?.properties?.action_link
-    if (actionLink) {
-      await sendEmail(
-        email,
-        "You're in — set your password",
-        emailLayout(
-          'Set your Culo Village dashboard password',
-          `<p>Hi ${name.split(' ')[0]},</p><p>Thanks for securing your management package, set your password to get into your dashboard — your account manager is already getting started on your first batch of content.</p>${emailButton('Set your password', actionLink)}`,
-        ),
-      )
-    }
+    // Onboarding email — tells them what we need to get started.
+    // Dashboard password setup is deliberately not part of this email yet;
+    // clients don't need dashboard access this early in the process.
+    const startLink = `${SITE_URL}/marketing/start?offer=${pcmService}&paid=1`
+    await sendEmail(
+      email,
+      "You're in — here's what we need from you",
+      emailLayout(
+        "You're officially one of our pretty cool clients",
+        `<p>Hey ${name.split(' ')[0]}!!!</p>
+<p>Thanks for partnering with us! You're officially one of our pretty cool clients.</p>
+<p><strong>1. Email us your material:</strong> ${PCM_SUPPORT_EMAIL}<br/>
+See the link below, we've put together exactly what we need from you (brand files, footage, platform links, content shoot day and more)</p>
+<p>Allow an hour to gather and send everything intentionally please.</p>
+${emailButton('See what we need →', startLink)}
+<p>Once received we will assess your documents, build your shotlist, interview questions, confirm your shoot day/time, and arrange a call to review your strategy.</p>
+<p>Talk soon and thanks again for partnering with us!<br/>Shakas!</p>`,
+      ),
+    )
 
     // Staff notification — every Capo and Admin, not just one hardcoded
     // inbox. A real sale used to be silent on the staff side entirely; the
