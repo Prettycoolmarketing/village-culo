@@ -5,6 +5,7 @@ import { getArchiveTier } from '../../config/archiveUnlock'
 import { pcmLeadsService } from '../../services/pcmLeads'
 import { PCM_SERVICES, PCM_SERVICE_IDS } from '../../config/pcmServices'
 import { saveQuoteContext } from './serviceContactContext'
+import { QuoteCheckout } from './QuoteCheckout'
 
 interface ArchiveResult {
   total: number
@@ -21,12 +22,18 @@ type Step = 'form' | 'loading' | 'result' | 'error'
 // prices the one-off transfer from that count, and hands them straight to
 // Stripe. Account + password happen after payment (stripe-archive-unlock
 // webhook), not before.
-export function PublishingQuoteModal({ email: initialEmail, onClose, service = 'publishing', serviceName = 'Blog Management', monthlyPrice = 900 }: {
+export function PublishingQuoteModal({ email: initialEmail, onClose, service = 'publishing', serviceName = 'Blog Management', monthlyPrice = 900, directCheckout = false }: {
   email?: string
   onClose: () => void
   service?: 'publishing' | 'creatives' | 'full'
   serviceName?: string
   monthlyPrice?: number
+  // Full Service's dedicated /fullservice page skips /contactshakas
+  // entirely — the quote result shows the real payment buttons right here
+  // instead of handing off to another page. /marketing/social's modal
+  // still redirects (unchanged) since that page shows several services
+  // side by side and /contactshakas is where those converge.
+  directCheckout?: boolean
 }) {
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>('form')
@@ -213,31 +220,43 @@ export function PublishingQuoteModal({ email: initialEmail, onClose, service = '
             )}
             {errorMsg && <p className="text-sm text-red-600 mb-3">{errorMsg}</p>}
 
-            <button
-              onClick={bookACall}
-              className="w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
-            >
-              Book a call →
-            </button>
-            <p className="font-body text-xs text-muted mt-1 text-center">
-              Archive Transfer plus your first 3 months — ${upfrontTotal.toLocaleString()} AUD upfront, or
-              ${monthlyPrice.toLocaleString()} a month then bills automatically from month 4. We'll go through
-              both options and secure your package on the call.
-            </p>
+            {directCheckout ? (
+              <QuoteCheckout
+                service={service}
+                serviceName={serviceName}
+                monthlyPrice={monthlyPrice}
+                archiveTotal={result.total}
+                email={email}
+              />
+            ) : (
+              <>
+                <button
+                  onClick={bookACall}
+                  className="w-full px-6 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+                >
+                  Book a call →
+                </button>
+                <p className="font-body text-xs text-muted mt-1 text-center">
+                  Archive Transfer plus your first 3 months — ${upfrontTotal.toLocaleString()} AUD upfront, or
+                  ${monthlyPrice.toLocaleString()} a month then bills automatically from month 4. We'll go through
+                  both options and secure your package on the call.
+                </p>
 
-            <div className="mt-6 pt-5 border-t border-border">
-              <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-3">
-                Our other services
-              </p>
-              <ul className="flex flex-col gap-2">
-                {PCM_SERVICE_IDS.filter(id => id !== service).map(id => (
-                  <li key={id} className="flex items-baseline justify-between gap-3 font-body text-sm">
-                    <span className="text-charcoal">{PCM_SERVICES[id].name}</span>
-                    <span className="text-muted shrink-0">{PCM_SERVICES[id].monthlyLabel}{PCM_SERVICES[id].hasTransfer ? ' + Archive Transfer' : ''}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <div className="mt-6 pt-5 border-t border-border">
+                  <p className="font-body text-xs font-semibold text-charcoal uppercase tracking-widest mb-3">
+                    Our other services
+                  </p>
+                  <ul className="flex flex-col gap-2">
+                    {PCM_SERVICE_IDS.filter(id => id !== service).map(id => (
+                      <li key={id} className="flex items-baseline justify-between gap-3 font-body text-sm">
+                        <span className="text-charcoal">{PCM_SERVICES[id].name}</span>
+                        <span className="text-muted shrink-0">{PCM_SERVICES[id].monthlyLabel}{PCM_SERVICES[id].hasTransfer ? ' + Archive Transfer' : ''}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
           </>
         )}
 

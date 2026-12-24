@@ -29,6 +29,7 @@ export function FullServicePage() {
           service="full"
           serviceName={service.name}
           monthlyPrice={service.monthlyPrice}
+          directCheckout
         />
       )}
 
