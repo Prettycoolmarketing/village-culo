@@ -103,7 +103,6 @@ serve(async (req) => {
     let params: Stripe.Checkout.SessionCreateParams
 
     if (plan === 'upfront') {
-      const anchor = Math.floor(Date.now() / 1000) + 90 * 24 * 60 * 60
       params = {
         mode: 'subscription',
         customer_email: email,
@@ -112,12 +111,14 @@ serve(async (req) => {
           oneTime('Archive Transfer (one-off, initial import)', transfer),
           oneTime(`${SERVICE_NAME[service]} — 3 months upfront`, monthly * 3),
         ],
-        // proration_behavior isn't valid here — Stripe rejects it on a
-        // Checkout Session that also has one-time prices (confirmed via a
-        // live test call, see commit history). Nothing to prorate on a
-        // brand new subscription anyway; billing_cycle_anchor alone is
-        // what pushes the first recurring charge out to month 4.
-        subscription_data: { billing_cycle_anchor: anchor, metadata },
+        // billing_cycle_anchor can't be pushed more than one natural
+        // billing period out (confirmed via a live test call — Stripe
+        // rejected a 90-day anchor on a monthly price), and
+        // proration_behavior isn't valid alongside one-time prices either
+        // (confirmed the same way). A 90-day trial on the recurring price
+        // is the actual supported way to not bill it until month 4, while
+        // the one-time items above still bill immediately on checkout.
+        subscription_data: { trial_period_days: 90, metadata },
         metadata,
         success_url: `${SITE_URL}/marketing/start?offer=${service}&paid=1`,
         cancel_url: `${SITE_URL}/marketing`,
