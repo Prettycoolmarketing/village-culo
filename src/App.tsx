@@ -51,6 +51,7 @@ import { PartnersPage }           from './pages/PartnersPage'
 import { MarketingLandingPage }    from './pages/marketing/MarketingLandingPage'
 import { MarketingPublishingPage } from './pages/marketing/MarketingPublishingPage'
 import { MarketingSocialPage }     from './pages/marketing/MarketingSocialPage'
+import { FullServicePage }         from './pages/marketing/FullServicePage'
 import { MarketingStartPage }      from './pages/marketing/MarketingStartPage'
 import { ServiceContactPage }      from './pages/ServiceContactPage'
  import { TermsPage }              from './pages/TermsPage'
@@ -342,6 +343,7 @@ export default function App() {
             <Route path="/marketing"              element={<MarketingLandingPage />}    />
             <Route path="/marketing/publishing"   element={<MarketingPublishingPage />} />
             <Route path="/marketing/social"       element={<MarketingSocialPage />}     />
+            <Route path="/fullservice"            element={<FullServicePage />}         />
             <Route path="/marketing/start"        element={<MarketingStartPage />}      />
             <Route path="/contactshakas"         element={<ServiceContactPage />}      />
             <Route path="/servicecontact"         element={<Navigate to="/contactshakas" replace />} />
