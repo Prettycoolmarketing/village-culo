@@ -60,7 +60,7 @@ export function FullServicePage() {
               onClick={() => setQuoteOpen(true)}
               className="mt-2 inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
             >
-              Get your quote →
+              Lock in service →
             </button>
           </div>
         }
@@ -217,7 +217,7 @@ export function FullServicePage() {
             onClick={() => setQuoteOpen(true)}
             className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
           >
-            Get your quote →
+            Lock in service →
           </button>
         </InnerContainer>
       </section>
