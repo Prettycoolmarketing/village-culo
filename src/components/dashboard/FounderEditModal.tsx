@@ -5,7 +5,7 @@ import type { ImportedContent, ImportedContentStatus } from '../../types/importe
 import { updateFounder, getFounder, deleteFounder } from '../../services/founders'
 import { getBusiness, deleteBusiness } from '../../services/businesses'
 import { relationshipService } from '../../services/relationships'
-import { importedContentService } from '../../services/importedContent'
+import { importedContentService, buildDraftImport } from '../../services/importedContent'
 import { getStory, updateStory } from '../../services/stories'
 import { buildStoryFromImport, publishStoryCore, publishFounderArticles } from '../../services/publishStory'
 import { normalizeBlogSpacing } from '../../utils/blogFormatting'
@@ -641,6 +641,107 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
   )
 }
 
+// Paste-a-transcript box — the fast path for a curated founder who has no
+// web presence to research (e.g. a guest/host only ever appearing inside
+// someone else's episode): staff paste the episode URL + its transcript
+// straight from the source instead of waiting on Stage 1 research to find
+// something to work from. Builds one real ImportedContent item so it shows
+// up in every place that already reads transcriptText (e.g. publishStory.ts)
+// and in this same Articles tab's row list, ready for an editor to turn into
+// a draft.
+//
+// Deliberately does NOT auto-write an article on import. The only writers
+// wired up elsewhere (generateSearchAnswerArticle, generateBlogFromVoiceBrief)
+// are both the wrong fit here: the former is explicitly Shakas/CAPO-only,
+// hardcoded to The Culo Village's own marketing topic bank — not about
+// whichever founder's transcript gets pasted in. The latter requires a
+// personal voiceBrief and writes strictly first person — neither of which
+// exists for a curated, unclaimed founder like a podcast guest/host. The
+// real third-person-about-this-founder writer (writeSourceArticle /
+// editorial-write) only accepts structured, pre-verified claims from a web
+// research ledger, not raw transcript text. None of the three can safely
+// turn a pasted transcript into a third-person article yet.
+function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImported: () => void }) {
+  const [url, setUrl] = useState('')
+  const [transcript, setTranscript] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
+
+  async function handleSubmit() {
+    const sourceText = transcript.trim()
+    if (!sourceText) { setError('Paste the transcript text first.'); return }
+    if (!url.trim()) { setError('Add the episode URL first.'); return }
+    setBusy(true)
+    setError(null)
+    try {
+      const item: ImportedContent = {
+        ...buildDraftImport(founder.id, url.trim()),
+        transcriptText: sourceText,
+        transcriptSource: 'manual',
+        transcriptStatus: 'manual',
+        staffCreated: true,
+      }
+      await importedContentService.upsert(item)
+      setUrl('')
+      setTranscript('')
+      setOpen(false)
+      onImported()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Import failed unexpectedly — please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!open) {
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        className="w-full px-4 py-2 rounded-lg border border-dashed border-[#E8E4DD] text-xs font-semibold text-[#6B7280] hover:border-[#B5552E] hover:text-[#B5552E] transition-colors"
+      >
+        + Paste a transcript
+      </button>
+    )
+  }
+
+  return (
+    <div className="p-3 rounded-xl border border-[#E8E4DD] bg-white space-y-2">
+      <input
+        type="text"
+        value={url}
+        onChange={e => setUrl(e.target.value)}
+        placeholder="Episode URL (YouTube, podcast, etc.)"
+        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
+      />
+      <textarea
+        value={transcript}
+        onChange={e => setTranscript(e.target.value)}
+        placeholder="Paste the full transcript here…"
+        rows={4}
+        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white resize-y"
+      />
+      {error && <p className="text-xs text-red-600">{error}</p>}
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => void handleSubmit()}
+          disabled={busy}
+          className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
+        >
+          {busy ? 'Importing…' : 'Import transcript'}
+        </button>
+        <button
+          onClick={() => { setOpen(false); setError(null) }}
+          disabled={busy}
+          className="px-4 py-2 text-xs font-semibold text-[#9CA3AF] hover:text-[#6B7280] transition-colors"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function ArticlesTab({ founder, tick, bump }: { founder: Founder; tick: number; bump: () => void }) {
   void tick
   const items = importedContentService.getAll({ founderId: founder.id })
@@ -684,10 +785,15 @@ function ArticlesTab({ founder, tick, bump }: { founder: Founder; tick: number; 
 
   if (items.length === 0) {
     return (
-      <div className="px-4 py-10 text-center">
-        <p className="text-sm font-semibold text-[#2D2A26] mb-1">No articles yet</p>
-        <p className="text-xs text-[#9CA3AF] mb-4">Nothing has been imported for {founder.name} yet.</p>
-        {writeButton}
+      <div className="px-4 py-10 text-center space-y-4">
+        <div>
+          <p className="text-sm font-semibold text-[#2D2A26] mb-1">No articles yet</p>
+          <p className="text-xs text-[#9CA3AF] mb-4">Nothing has been imported for {founder.name} yet.</p>
+          {writeButton}
+        </div>
+        <div className="text-left">
+          <TranscriptImportBox founder={founder} onImported={bump} />
+        </div>
       </div>
     )
   }
@@ -695,6 +801,7 @@ function ArticlesTab({ founder, tick, bump }: { founder: Founder; tick: number; 
   return (
     <div className="space-y-3">
       {writeButton && <div className="w-full [&>button]:w-full">{writeButton}</div>}
+      <TranscriptImportBox founder={founder} onImported={bump} />
       <div className="bg-white rounded-xl border border-[#E8E4DD] overflow-hidden max-h-[50vh] overflow-y-auto">
         {items.map(item => (
           <ArticleRow
