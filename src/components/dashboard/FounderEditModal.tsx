@@ -6,6 +6,7 @@ import { updateFounder, getFounder, deleteFounder } from '../../services/founder
 import { getBusiness, deleteBusiness } from '../../services/businesses'
 import { relationshipService } from '../../services/relationships'
 import { importedContentService, buildDraftImport } from '../../services/importedContent'
+import { generateTranscriptArticle } from '../../services/blogWriter'
 import { getStory, updateStory } from '../../services/stories'
 import { buildStoryFromImport, publishStoryCore, publishFounderArticles } from '../../services/publishStory'
 import { normalizeBlogSpacing } from '../../utils/blogFormatting'
@@ -650,17 +651,12 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
 // and in this same Articles tab's row list, ready for an editor to turn into
 // a draft.
 //
-// Deliberately does NOT auto-write an article on import. The only writers
-// wired up elsewhere (generateSearchAnswerArticle, generateBlogFromVoiceBrief)
-// are both the wrong fit here: the former is explicitly Shakas/CAPO-only,
-// hardcoded to The Culo Village's own marketing topic bank — not about
-// whichever founder's transcript gets pasted in. The latter requires a
-// personal voiceBrief and writes strictly first person — neither of which
-// exists for a curated, unclaimed founder like a podcast guest/host. The
-// real third-person-about-this-founder writer (writeSourceArticle /
-// editorial-write) only accepts structured, pre-verified claims from a web
-// research ledger, not raw transcript text. None of the three can safely
-// turn a pasted transcript into a third-person article yet.
+// Writes a real third-person article directly from the pasted transcript
+// via generate-transcript-article — the dedicated writer, separate from
+// generateSearchAnswerArticle (Shakas/CAPO-only, hardcoded Culo Village
+// marketing topic bank) and generateBlogFromVoiceBrief (requires a personal
+// voiceBrief, strictly first person). Neither fits a curated, often-
+// unclaimed founder whose only real source material is this transcript.
 function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImported: () => void }) {
   const [url, setUrl] = useState('')
   const [transcript, setTranscript] = useState('')
@@ -682,7 +678,34 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
         transcriptStatus: 'manual',
         staffCreated: true,
       }
-      await importedContentService.upsert(item)
+      const { result, error: genError } = await generateTranscriptArticle({
+        founderName: founder.name,
+        transcriptText: sourceText,
+        sourceUrl: url.trim(),
+        platform: item.sourcePlatform,
+        businessName: founder.selfStatedBusinessName,
+      })
+      if (genError) {
+        await importedContentService.upsert(item)
+        setError(`Imported, but the article couldn't be written: ${genError}`)
+        onImported()
+        return
+      }
+      if (result?.status === 'ready' && result.article) {
+        await importedContentService.upsert({
+          ...item,
+          title: result.headline || item.title,
+          subtitle: result.subtitle,
+          description: result.article,
+          descriptionRewrittenAt: new Date().toISOString(),
+          topics: [result.primaryTopic, ...(result.secondaryTopics ?? [])].filter((t): t is string => !!t),
+        })
+      } else {
+        await importedContentService.upsert(item)
+        setError(`Imported, but there wasn't enough here yet to write from — ${result?.note ?? 'try a longer transcript.'}`)
+        onImported()
+        return
+      }
       setUrl('')
       setTranscript('')
       setOpen(false)
@@ -728,7 +751,7 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
           disabled={busy}
           className="px-4 py-2 bg-[#B5552E] text-white text-xs font-semibold rounded-lg hover:bg-[#9C4624] disabled:opacity-60 transition-colors"
         >
-          {busy ? 'Importing…' : 'Import transcript'}
+          {busy ? 'Writing…' : 'Write article from transcript'}
         </button>
         <button
           onClick={() => { setOpen(false); setError(null) }}

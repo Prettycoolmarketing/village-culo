@@ -1421,6 +1421,42 @@ export interface GeneratedAudienceTopics {
 // through the list afterward using "Rewrite for My Audience"
 // (generateAudienceAnswerArticle) against whichever real imported piece
 // actually fits each idea. See generate-audience-topics.
+export interface GeneratedTranscriptArticle {
+  status: 'ready' | 'insufficient_source'
+  note?: string
+  headline?: string
+  subtitle?: string
+  article?: string
+  primaryTopic?: string
+  secondaryTopics?: string[]
+  sourceUsed?: string
+}
+
+// Turns a staff-pasted episode transcript into one third-person article
+// about the founder/speaker — for curated founders (often unclaimed, no
+// personal voiceBrief, no completed research ledger) whose only real
+// source material is the transcript itself. See generate-transcript-article
+// for the full editorial logic and why this is a separate writer from
+// generateSearchAnswerArticle (Shakas/CAPO-only) and generateBlogFromVoiceBrief
+// (requires a personal voiceBrief, strictly first person).
+export async function generateTranscriptArticle(input: {
+  founderName: string
+  transcriptText: string
+  sourceUrl?: string
+  platform?: string
+  businessName?: string
+}): Promise<{ result?: GeneratedTranscriptArticle; error?: string }> {
+  if (!isSupabaseConfigured || !supabase) return { error: 'Not available in this environment' }
+  const { data, error } = await supabase.functions.invoke<{ result?: GeneratedTranscriptArticle; error?: string }>(
+    'generate-transcript-article', { body: input },
+  )
+  if (error) return { error: await functionErrorMessage(error, 'AI request failed.') }
+  if (data?.error) return { error: data.error }
+  if (!data?.result) return { error: 'AI returned nothing usable' }
+  const result = data.result.article ? { ...data.result, article: normalizeBlogSpacing(data.result.article) } : data.result
+  return { result }
+}
+
 export async function generateAudienceTopics(input: {
   founderName: string
   businessName: string
