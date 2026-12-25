@@ -4,6 +4,31 @@ import { importedContentService } from './importedContent'
 import { getBusinesses } from './businesses'
 import type { EvidenceLedger } from '../types/editorialEngine'
 
+// supabase-js's own FunctionsHttpError.message is a useless, generic "Edge
+// Function returned a non-2xx status code" — it never reads the actual
+// response body, which is where the real reason (a thrown Error's message)
+// actually lives. Same fix already applied in services/canva.ts and
+// services/blogWriter.ts; this file had the same problem, surfacing only
+// the generic message every time editorial-research's own catch block
+// returned a real, specific {error} body.
+async function functionErrorMessage(error: unknown, fallback: string): Promise<string> {
+  if (error && typeof error === 'object' && 'context' in error) {
+    const ctx = (error as { context?: Response }).context
+    if (ctx && typeof ctx.text === 'function') {
+      try {
+        const raw = (await ctx.text()).slice(0, 400)
+        try {
+          const parsed = JSON.parse(raw) as { message?: string; error?: string }
+          return parsed.message || parsed.error || raw
+        } catch {
+          return raw
+        }
+      } catch { /* ignore, fall through */ }
+    }
+  }
+  return error instanceof Error ? error.message : fallback
+}
+
 // Stage 1 (Researcher). A founder's own imported content items are the
 // natural place to start — real links (article/YouTube/podcast/product)
 // already curated — but they're never a requirement: a founder curated
@@ -107,7 +132,7 @@ export async function runFounderResearch(founderId: string): Promise<ResearchRes
     )
 
     if (error || data?.error || !data?.ledger) {
-      const message = data?.error || (error instanceof Error ? error.message : 'Research failed.')
+      const message = data?.error || (error ? await functionErrorMessage(error, 'Research failed.') : 'Research failed.')
       await updateFounder({ ...founder, researchStatus: 'failed' })
       return { success: false, error: message }
     }

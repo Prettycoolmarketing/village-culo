@@ -617,11 +617,24 @@ export function FounderProfilePage() {
                 claiming/joining instead of the Canva creation flow. */}
             <div className="mt-7">
               {isUnclaimedCurated ? (
-                <AreYouThisFounderCTA
-                  founder={founder}
-                  initialLabel="Claim your profile to publish instantly"
-                  initialClassName="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
-                />
+                <div className="flex flex-wrap gap-3">
+                  <AreYouThisFounderCTA
+                    founder={founder}
+                    initialLabel="Claim your profile to publish instantly"
+                    initialClassName="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+                  />
+                  {/* For someone reading this page who isn't the founder
+                      it's about (e.g. another founder featured on the same
+                      show/channel) — skips the "Are you this founder?" ask
+                      entirely and goes straight to starting their own
+                      profile, since that question doesn't apply to them. */}
+                  <Link
+                    to="/onboarding"
+                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#3E6E92] text-white text-base font-semibold rounded-xl hover:bg-[#345c7a] transition-colors"
+                  >
+                    Publish free in the village
+                  </Link>
+                </div>
               ) : (
                 <CreateWithCuloCTA variant="button" size="lg" label="Publish your content in The Culo Village" />
               )}
