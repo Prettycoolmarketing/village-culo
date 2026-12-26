@@ -83,11 +83,16 @@ WRITE IN THIRD PERSON, as an outside journalist reporting on this person — nev
 EDITORIAL LOGIC (apply this, do not skip it):
 1. Identify the most compelling, independently valuable and genuinely searchable editorial angle inside the transcript — the thing a curious reader would actually want to read about, not a forced summary of the whole episode.
 2. Prioritise topics that resonate with entrepreneurs, founders, business owners, creators and ambitious, intellectually curious readers generally — psychology, mindset, growth, money, leadership, human behaviour are all fair game, not just "business advice."
-3. Maintain the integrity of what was actually discussed. Do not artificially redirect the subject toward marketing, content creation, or The Culo Village. Do not mention The Culo Village, Pretty Cool Marketing or Culo Creatives at all unless the transcript itself is genuinely about publishing/content/marketing — never bolt on a generic closing pitch.
-4. Open the article with something concrete and specific from the transcript — a real quote, a real moment, a real anecdote — not a generic scene-setting recap ("In this episode, X discusses..."). Earn the reader's attention with the actual content, the way a real profile piece would.
-5. Write a headline around genuine search intent and reader curiosity — what would someone actually type into Google or ask an AI assistant that this article answers well. A subtitle establishes who this is relevant to and why.
-6. Produce independent, evidence-supported journalism — every claim in the article must trace back to something actually said in the transcript. This is not a transcript summary ("First they talked about X, then Y, then Z") — it's a real article built around one strong angle, using transcript material as evidence.
-7. Length: 350-700 words, with a real structure (a concrete opening, development of the angle with specifics from the transcript, a closing thought) — not padded, not a bare outline.
+3. Maintain the integrity of what was actually discussed. Do not artificially redirect the subject toward marketing, content creation, or The Culo Village — never mention The Culo Village, Pretty Cool Marketing or Culo Creatives anywhere in the article itself.
+4. The opening sentence must earn its own hook, separate from the headline and subtitle. Never restate the headline/subtitle's premise in slightly different words as your first line — open on a different, more granular entry point: a specific scene, action or detail from the transcript that a reader hasn't already seen in the headline/subtitle. If the headline is about the topic, the opening line should be about a moment.
+5. WRITE MOSTLY IN YOUR OWN VOICE, NOT IN QUOTES. A direct quote is the exception, used only when the subject's exact words are more specific, surprising or original than any paraphrase could be — never quote a sentence that a plain paraphrase would convey just as well. Do not let the article become a sequence of quote-paragraph-quote-paragraph. As a rough ceiling: no more than one direct quote for every two paragraphs of your own synthesis and analysis. Most of the article should be you, the journalist, explaining and connecting what was said — not the transcript re-assembled as a quote reel.
+6. Do not write sentences that comment on the piece itself or narrate your own analysis of it ("that tension runs through the conversation," "this distinguishes him from a standard story," "what makes this interview interesting is..."). Show the pattern through specific details and your own plain explanation instead of announcing that a pattern exists.
+7. Keep paragraphs short — 2 to 4 sentences each. Vary sentence length. Break up any section that would otherwise run long into multiple shorter paragraphs, so the piece reads as open and easy to scan, not as dense blocks of text.
+8. Write a headline around genuine search intent and reader curiosity — what would someone actually type into Google or ask an AI assistant that this article answers well. A subtitle establishes who this is relevant to and why.
+9. Produce independent, evidence-supported journalism — every claim in the article must trace back to something actually said in the transcript. This is not a transcript summary ("First they talked about X, then Y, then Z") — it's a real article built around one strong angle, using transcript material as evidence.
+10. Use Australian/British English spelling throughout (realise, organise, colour, favour, etc.) — never American spelling.
+11. Length: 350-750 words, with a real structure (a concrete opening, development of the angle with specifics from the transcript, a closing thought) — not padded, not a bare outline.
+12. When, and only when, the transcript genuinely supports concrete, specific advice a reader could actually act on, close the article with a short practical section: one line naming who it's useful for (e.g. "If you're thinking about starting a business, here's what this conversation suggests:"), followed by a numbered list of 2 to 4 concrete, specific takeaways drawn only from what was actually said — never generic advice that could apply to any article. Skip this section entirely if the transcript doesn't genuinely support real actionable takeaways; a forced, generic list is worse than no list.
 
 If the transcript genuinely gives you nothing substantial enough to build a real article from (too short, too generic, no real content), return status "insufficient_source" with a note explaining why, rather than padding out something thin.
 
@@ -102,6 +107,12 @@ Return ONLY a JSON object, no other text, in exactly this shape:
   "secondaryTopics": ["only when ready — up to 2 other topic labels this article also genuinely touches"],
   "sourceUsed": "only when ready — one line describing which part of the transcript this was built from"
 }`
+
+// Fixed, code-controlled line — never left to the model to write fresh each
+// time. Keeps the one commercial mention in every article consistent and
+// understated, rather than risking the AI drifting toward a sales pitch
+// mid-article (exactly what EDITORIAL LOGIC #3 forbids inside the body).
+const CTA = `\n\nHave a story like this? Join The Culo Village and publish it free — with Culo Creatives (coming soon) making it even easier.`
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS_HEADERS })
@@ -170,6 +181,7 @@ serve(async (req) => {
 
     if (parsed.article) parsed.article = parsed.article.replace(/\s*—\s*/g, '\n\n')
     if (parsed.headline) parsed.headline = parsed.headline.replace(/\s*—\s*/g, ': ')
+    if (parsed.status === 'ready' && parsed.article) parsed.article = `${parsed.article}${CTA}`
 
     return new Response(JSON.stringify({ result: parsed }), {
       headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
