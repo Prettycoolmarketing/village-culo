@@ -138,13 +138,13 @@ export function JoinCuloPitchBox() {
   return (
     <div className="bg-charcoal rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center">
       <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
-        Have your own story?
+        Got a story worth telling?
       </p>
       <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-5 leading-tight max-w-xl mx-auto">
-        Publish it as a free web article
+        Publish it free in the Village
       </h2>
       <p className="font-body text-base text-white/70 leading-relaxed mb-8 max-w-xl mx-auto">
-        Join The Culo Village and we'll turn your content into articles that help your work get found.
+        Join The Culo Village and we'll turn what you've already made into articles that help people find you.
       </p>
       <div className="flex justify-center">
         <Link
