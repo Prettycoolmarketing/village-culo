@@ -125,6 +125,14 @@ export interface ImportedContent {
   transcriptImportedAt?: string
   transcriptStatus?: 'none' | 'available' | 'unavailable' | 'manual' | 'generated'
 
+  // Real question/answer pairs extracted from this piece's own source
+  // material (e.g. generate-transcript-article) — never invented, and
+  // skipped entirely rather than padded with generic questions when the
+  // source doesn't genuinely support them. Distinct from Founder.faqs
+  // (manually curated, founder-wide) — these are specific to this one
+  // piece and its own grounding.
+  faqs?: { question: string; answer: string }[]
+
   // Every image for this piece — Canva slides in page order, or an
   // Instagram carousel's photos in original order. thumbnailUrl holds
   // whichever one is the cover.

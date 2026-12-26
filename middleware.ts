@@ -720,8 +720,8 @@ ${linksHtml.length > 0 ? `<nav><h2>Find ${escapeHtml(founder.name)}</h2><ul>\n${
         )
         if (res.ok) coFounders = (await res.json()).map((r: any) => r.data).filter((f: any) => f.id !== author.id)
       }
-      const jsonLd = {
-        '@context': 'https://schema.org',
+      const faqs: { question: string; answer: string }[] = Array.isArray(item.faqs) ? item.faqs : []
+      const articleJsonLd = {
         '@type': 'Article',
         headline: item.title,
         description: (item.description || '').slice(0, 200),
@@ -730,12 +730,23 @@ ${linksHtml.length > 0 ? `<nav><h2>Find ${escapeHtml(founder.name)}</h2><ul>\n${
         ...(item.originalUrl && item.transcriptSource === 'manual' ? { citation: item.originalUrl } : {}),
         ...(business ? { mentions: [{ '@type': 'Organization', name: business.name, url: `${SITE_ORIGIN}/businesses/${business.slug}` }] } : {}),
       }
+      const jsonLd = faqs.length > 0 ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          articleJsonLd,
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+          },
+        ],
+      } : { '@context': 'https://schema.org', ...articleJsonLd }
       const bodyHtml = `
 <article>
 <h1>${escapeHtml(item.title)}</h1>
 <p>Written by Culo about <a href="/founders/${escapeHtml(author.slug)}">${escapeHtml(author.name)}</a>${business ? ` · <a href="/businesses/${escapeHtml(business.slug)}">${escapeHtml(business.name)}</a>` : ''}</p>
 ${textToParagraphs(item.description)}
 ${item.originalUrl && item.transcriptSource === 'manual' ? `<p>Based on <a href="${escapeHtml(item.originalUrl)}" rel="noopener noreferrer">the original episode</a>.</p>` : ''}
+${faqs.length > 0 ? `<h2>Frequently asked</h2>\n${faqs.map(f => `<p><strong>${escapeHtml(f.question)}</strong><br/>${escapeHtml(f.answer)}</p>`).join('\n')}` : ''}
 ${coFounders.length > 0 ? `<nav><h2>More from ${escapeHtml(business.name)}</h2><ul>\n${coFounders.map((f: any) => `<li><a href="/founders/${escapeHtml(f.slug)}">${escapeHtml(f.name)}</a></li>`).join('\n')}\n</ul></nav>` : ''}
 </article>`
       const html = renderDocument({

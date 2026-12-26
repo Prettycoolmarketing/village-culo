@@ -703,6 +703,7 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
           description: result.article,
           descriptionRewrittenAt: new Date().toISOString(),
           topics: [result.primaryTopic, ...(result.secondaryTopics ?? [])].filter((t): t is string => !!t),
+          faqs: result.faqs?.length ? result.faqs : undefined,
         })
       } else {
         await importedContentService.upsert(item)

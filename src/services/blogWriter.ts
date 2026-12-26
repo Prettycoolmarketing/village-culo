@@ -1430,6 +1430,7 @@ export interface GeneratedTranscriptArticle {
   primaryTopic?: string
   secondaryTopics?: string[]
   sourceUsed?: string
+  faqs?: { question: string; answer: string }[]
 }
 
 // Turns a staff-pasted episode transcript into one third-person article

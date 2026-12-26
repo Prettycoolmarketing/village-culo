@@ -78,15 +78,27 @@ export function ArticlePage() {
     ogType:      'article',
     ogImage:     story?.coverImage,
     jsonLd:      story && founder ? {
-      '@context':    'https://schema.org',
-      '@type':       'Article',
-      headline:      story.title,
-      description:   (item?.description ?? '').slice(0, 200),
-      datePublished: item?.publishedAt ?? item?.importedAt,
-      ...(story.coverImage ? { image: story.coverImage } : {}),
-      author: { '@type': 'Person', name: founder.name, url: `${window.location.origin}/founders/${founder.slug}` },
-      publisher: CULO_ORGANIZATION,
-      mainEntityOfPage: `${window.location.origin}/articles/${item?.id}`,
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type':       'Article',
+          headline:      story.title,
+          description:   (item?.description ?? '').slice(0, 200),
+          datePublished: item?.publishedAt ?? item?.importedAt,
+          ...(story.coverImage ? { image: story.coverImage } : {}),
+          author: { '@type': 'Person', name: founder.name, url: `${window.location.origin}/founders/${founder.slug}` },
+          publisher: CULO_ORGANIZATION,
+          mainEntityOfPage: `${window.location.origin}/articles/${item?.id}`,
+        },
+        ...(item?.faqs?.length ? [{
+          '@type': 'FAQPage',
+          mainEntity: item.faqs.map(f => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        }] : []),
+      ],
     } : undefined,
   })
 
@@ -180,6 +192,20 @@ export function ArticlePage() {
                   </a>
                   .
                 </p>
+              )}
+
+              {item.faqs && item.faqs.length > 0 && (
+                <section aria-labelledby="article-faq-heading" className="pt-6 border-t border-border">
+                  <h2 id="article-faq-heading" className="font-heading text-xl font-semibold text-charcoal mb-5">Frequently asked</h2>
+                  <div className="flex flex-col gap-5">
+                    {item.faqs.map((f, i) => (
+                      <div key={i}>
+                        <p className="font-body font-semibold text-charcoal mb-1">{f.question}</p>
+                        <p className="font-body text-muted leading-relaxed">{f.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
               )}
 
               <div className="pt-6 border-t border-border">
