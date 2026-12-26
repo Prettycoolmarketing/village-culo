@@ -56,6 +56,18 @@ export function ArticlePage() {
   const item = cachedItem ?? fetchedItem ?? undefined
   const founder = item ? getFounders().find(f => f.id === item.founderId) : undefined
   const business = item?.businessId ? getBusiness(item.businessId) : undefined
+  // Other founders who share this same business (e.g. co-hosts of the same
+  // show) — a deterministic, code-driven link list rather than anything the
+  // AI writer embeds in the body text, since story.blog renders as plain
+  // whitespace-pre-wrap below with no markdown/link parsing: an inline
+  // [text](url) in the generated text would show as literal brackets to a
+  // real reader. Matches on founder.businessId, the free-form field a
+  // founder who isn't the business's single owning FK (businesses.founder_id)
+  // still carries — see School of Hard Knocks (James owns the FK; Jack and
+  // Josh are linked only via this field).
+  const coFounders = business && founder
+    ? getFounders().filter(f => f.businessId === business.id && f.id !== founder.id && (f.status === 'published' || f.status === 'featured'))
+    : []
   const isPublic = item && (item.status === 'published' || item.status === 'featured')
     && founder && (founder.status === 'published' || founder.status === 'featured')
   const story = item && founder && isPublic ? buildStoryFromImport(item, founder) : undefined
@@ -160,6 +172,16 @@ export function ArticlePage() {
                 </div>
               )}
 
+              {item.originalUrl && item.transcriptSource === 'manual' && (
+                <p className="font-body text-sm text-muted">
+                  Based on{' '}
+                  <a href={item.originalUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    the original episode
+                  </a>
+                  .
+                </p>
+              )}
+
               <div className="pt-6 border-t border-border">
                 <p className="font-body text-sm font-semibold text-charcoal mb-3">Find {founder.name}</p>
                 <FounderSocialLinks founder={founder} />
@@ -180,6 +202,24 @@ export function ArticlePage() {
                 <section aria-labelledby="article-business-heading">
                   <h2 id="article-business-heading" className="font-heading text-base font-semibold text-charcoal mb-4">Business</h2>
                   <BusinessCard business={business} founder={founder} variant="default" />
+                </section>
+              )}
+
+              {coFounders.length > 0 && (
+                <section aria-labelledby="article-cofounders-heading">
+                  <h2 id="article-cofounders-heading" className="font-heading text-base font-semibold text-charcoal mb-4">More from {business!.name}</h2>
+                  <ul className="flex flex-col gap-3">
+                    {coFounders.map(f => (
+                      <li key={f.id}>
+                        <Link to={`/founders/${f.slug}`} className="flex items-center gap-3 hover:text-primary transition-colors">
+                          <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+                            <img src={f.avatar} alt="" className="w-full h-full object-cover" />
+                          </div>
+                          <span className="font-body text-sm font-medium text-charcoal">{f.name}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               )}
             </aside>

@@ -677,6 +677,10 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
         transcriptSource: 'manual',
         transcriptStatus: 'manual',
         staffCreated: true,
+        // Activates the existing Business link/card on ArticlePage, and the
+        // "More from this business" co-founder list added alongside this box —
+        // both already read item.businessId, not founder.businessId.
+        businessId: founder.businessId,
       }
       const { result, error: genError } = await generateTranscriptArticle({
         founderName: founder.name,

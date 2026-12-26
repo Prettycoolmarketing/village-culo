@@ -708,6 +708,18 @@ ${linksHtml.length > 0 ? `<nav><h2>Find ${escapeHtml(founder.name)}</h2><ul>\n${
       if (!item || !item.description) return notFoundResponse(url.pathname)
       const author = item.founderId ? await fetchRowById('founders', item.founderId, '&status=in.(published,featured)') : null
       if (!author) return notFoundResponse(url.pathname)
+      const business = item.businessId ? await fetchRowById('businesses', item.businessId, '&status=in.(published,featured)') : null
+      // Same deterministic co-founder match as src/pages/ArticlePage.tsx —
+      // founder.businessId is the free-form field a founder carries even when
+      // they're not the business's single owning FK (businesses.founder_id).
+      let coFounders: any[] = []
+      if (business) {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/founders?select=data&status=in.(published,featured)&data->>businessId=eq.${encodeURIComponent(business.id ?? item.businessId)}`,
+          { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
+        )
+        if (res.ok) coFounders = (await res.json()).map((r: any) => r.data).filter((f: any) => f.id !== author.id)
+      }
       const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -715,12 +727,16 @@ ${linksHtml.length > 0 ? `<nav><h2>Find ${escapeHtml(founder.name)}</h2><ul>\n${
         description: (item.description || '').slice(0, 200),
         datePublished: item.publishedAt || item.importedAt,
         author: { '@type': 'Person', name: author.name, url: `${SITE_ORIGIN}/founders/${author.slug}` },
+        ...(item.originalUrl && item.transcriptSource === 'manual' ? { citation: item.originalUrl } : {}),
+        ...(business ? { mentions: [{ '@type': 'Organization', name: business.name, url: `${SITE_ORIGIN}/businesses/${business.slug}` }] } : {}),
       }
       const bodyHtml = `
 <article>
 <h1>${escapeHtml(item.title)}</h1>
-<p>Written by Culo about <a href="/founders/${escapeHtml(author.slug)}">${escapeHtml(author.name)}</a></p>
+<p>Written by Culo about <a href="/founders/${escapeHtml(author.slug)}">${escapeHtml(author.name)}</a>${business ? ` · <a href="/businesses/${escapeHtml(business.slug)}">${escapeHtml(business.name)}</a>` : ''}</p>
 ${textToParagraphs(item.description)}
+${item.originalUrl && item.transcriptSource === 'manual' ? `<p>Based on <a href="${escapeHtml(item.originalUrl)}" rel="noopener noreferrer">the original episode</a>.</p>` : ''}
+${coFounders.length > 0 ? `<nav><h2>More from ${escapeHtml(business.name)}</h2><ul>\n${coFounders.map((f: any) => `<li><a href="/founders/${escapeHtml(f.slug)}">${escapeHtml(f.name)}</a></li>`).join('\n')}\n</ul></nav>` : ''}
 </article>`
       const html = renderDocument({
         title: item.title, description: padDescription(undefined, item.description), path: url.pathname,
