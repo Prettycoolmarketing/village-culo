@@ -19,13 +19,6 @@
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://vptbswxntuycbgqnduab.supabase.co/functions/v1/sitemap" },
     { "source": "/founders/:slug/rss.xml", "destination": "https://vptbswxntuycbgqnduab.supabase.co/functions/v1/founder-rss?slug=:slug" },
-    {
-      "source": "/founders/:slug",
-      "has": [
-        { "type": "header", "key": "user-agent", "value": "(?i).*(bot|crawler|spider|slurp|gptbot|chatgpt|perplexity|claudebot|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|telegrambot|embedly|quora link preview|pinterest|applebot|bingpreview).*" }
-      ],
-      "destination": "https://vptbswxntuycbgqnduab.supabase.co/functions/v1/founder-ssr?slug=:slug"
-    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
