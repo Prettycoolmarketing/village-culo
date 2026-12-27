@@ -113,6 +113,11 @@ export function BusinessProfilePage() {
   // Pre-guard lookups — hooks must be called unconditionally before any early return
   const founder              = business ? getFounder(business.founderId) : undefined
   const isUnclaimedCuratedBiz = founder?.profileStatus === 'village-curated' && !founder?.userId
+  // Every onboarded business gets /placeholders/village-cover.svg by default
+  // (see OnboardingPage.tsx, DashboardCuratedFounderBuilderPage.tsx) — that's
+  // a stock illustration, not a real photo, so it shouldn't be shown as if
+  // it were one.
+  const hasRealCover = !!business?.coverImage && business.coverImage !== '/placeholders/village-cover.svg'
   const businessIntelRecords = business
     ? villageContentIntelligenceService.getByFounder(business.founderId).filter(r => !r.businessId || r.businessId === business.id)
     : []
@@ -265,10 +270,13 @@ export function BusinessProfilePage() {
 
       {/* ── Business hero ───────────────────────────────────────────────────── */}
       <section aria-labelledby="business-title">
-        {/* An unclaimed curated business was never given a real cover/logo —
-            showing them anyway (a broken empty-src image, BizLogo's initial
-            badge) reads as if a real one exists. */}
-        {(business.coverImage || !isUnclaimedCuratedBiz) && (
+        {/* A business with no real cover of its own was only ever showing the
+            generic /placeholders/village-cover.svg every onboarded business
+            gets by default — a stock illustration dressed up as a real
+            photo. Rather than pretend, an uncovered business gets a plain
+            white hero with a dark-bordered Join The Culo Village box instead
+            of a fake-looking image. */}
+        {hasRealCover ? (
           <div className="relative h-56 sm:h-72 md:h-80 overflow-hidden bg-charcoal">
             <img src={business.coverImage} alt={`${business.name} cover image`}
               className="w-full h-full object-cover opacity-70" loading="eager" />
@@ -276,6 +284,23 @@ export function BusinessProfilePage() {
             {business.featured && (
               <span className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-medium bg-primary text-white">Featured</span>
             )}
+          </div>
+        ) : (
+          <div className="bg-background pt-8 pb-2">
+            <InnerContainer>
+              <div className="border-2 border-charcoal rounded-2xl px-6 py-7 sm:px-10 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+                <div>
+                  <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-1.5">The Culo Village</p>
+                  <h2 className="font-heading text-lg sm:text-xl font-bold text-charcoal leading-snug">Join The Culo Village</h2>
+                </div>
+                <Link
+                  to="/onboarding"
+                  className="shrink-0 inline-flex items-center justify-center px-6 py-3 bg-charcoal text-white text-sm font-semibold rounded-xl hover:bg-[#1a1815] transition-colors"
+                >
+                  Join The Culo Village →
+                </Link>
+              </div>
+            </InnerContainer>
           </div>
         )}
 
