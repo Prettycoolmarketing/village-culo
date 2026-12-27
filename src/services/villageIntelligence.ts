@@ -238,11 +238,19 @@ function extractTopicsScored(text: string, seedTopics: string[] = []): { primary
     const score = scoreKeywords(text, keywords)
     if (score > 0) scored.push({ topic, score })
   }
-  // Seed topics from input boost score
+  // Seed topics (tags already stuck on the content at creation time) only
+  // boost a topic the text itself already scored on — they can't single-
+  // handedly promote a topic to "primary" with zero textual evidence.
+  // Confirmed real: stories tagged "community" at creation surfaced it as a
+  // primary topic in Village Intelligence even when the article never
+  // touched community at all, because an unmatched seed used to be added
+  // straight at score 2 (one keyword hit away from the primary threshold).
+  // An unmatched seed still shows as a weak secondary tag, not a confident
+  // primary one.
   for (const t of seedTopics) {
     const existing = scored.find(s => lo(s.topic) === lo(t))
     if (existing) existing.score += 3
-    else scored.push({ topic: t, score: 2 })
+    else scored.push({ topic: t, score: 1 })
   }
   scored.sort((a, b) => b.score - a.score)
   const primary   = scored.filter(s => s.score >= 3).slice(0, 5).map(s => s.topic)
@@ -265,7 +273,12 @@ function extractLocationsAll(text: string, seedLocations: string[] = []): {
   all: string[]; countries: string[]; cities: string[]; regions: string[]
 } {
   const found = ALL_LOCATIONS.filter(loc => has(text, loc))
-  const seeded = seedLocations.filter(l => !found.includes(l))
+  // A seeded location (the story's own stored location field, often just a
+  // founder-level default like "Australia") only counts here if it's
+  // actually named in the text — otherwise it was showing up regardless of
+  // whether the article ever mentioned it. See the matching fix in
+  // extractTopicsScored above for the same reasoning.
+  const seeded = seedLocations.filter(l => !found.includes(l) && has(text, l))
   const combined = [...new Set([...found, ...seeded])]
   return {
     all:      combined,
