@@ -6,7 +6,7 @@ import { updateFounder, getFounder, deleteFounder } from '../../services/founder
 import { getBusiness, deleteBusiness } from '../../services/businesses'
 import { relationshipService } from '../../services/relationships'
 import { importedContentService, buildDraftImport } from '../../services/importedContent'
-import { generateTranscriptArticle } from '../../services/blogWriter'
+import { generateTranscriptArticle, extractArticleFaqs } from '../../services/blogWriter'
 import { getStory, updateStory } from '../../services/stories'
 import { buildStoryFromImport, publishStoryCore, publishFounderArticles } from '../../services/publishStory'
 import { normalizeBlogSpacing } from '../../utils/blogFormatting'
@@ -373,6 +373,31 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
     }
   }
 
+  // "Reanalyse Q&A" — adds real, grounded FAQ pairs to an article that
+  // already exists (predates this feature, or was written without a saved
+  // transcript to re-run). Extracts from the article's own current text
+  // rather than requiring the original transcript.
+  const [faqBusy, setFaqBusy] = useState(false)
+  const [faqError, setFaqError] = useState<string | null>(null)
+  const [faqDone, setFaqDone] = useState(false)
+  async function handleReanalyseFaqs() {
+    if (!item.description?.trim()) { setFaqError('No article text to analyse yet.'); return }
+    setFaqBusy(true); setFaqError(null); setFaqDone(false)
+    const { result, error: faqErr } = await extractArticleFaqs({ founderName: founder.name, articleText: item.description })
+    if (faqErr) { setFaqBusy(false); setFaqError(faqErr); return }
+    if (result?.status !== 'ready' || !result.faqs?.length) {
+      setFaqBusy(false)
+      setFaqError(result?.note || 'Could not find genuine Q&A in this article.')
+      return
+    }
+    const upsertResult = await importedContentService.upsert({ ...item, faqs: result.faqs })
+    setFaqBusy(false)
+    if (!upsertResult.success) { setFaqError(upsertResult.error ?? 'Found Q&A, but could not save it. Please try again.'); return }
+    setFaqDone(true)
+    onChanged()
+    setTimeout(() => setFaqDone(false), 2500)
+  }
+
   // Deliberately no auto-trigger here — same lesson as BioDraftBlock above:
   // opening this row/modal must never write into the real title/description
   // on its own. "Write Culo article from research" below is the only way
@@ -636,6 +661,24 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
               Rewrite this article
             </button>
           )}
+        </div>
+      )}
+
+      {/* Extracts real Q&A from this article's own text — works for any
+          article with a real body, not just ones written via the transcript
+          box, since it reads from the current article text rather than
+          requiring a saved transcript. */}
+      {item.description && (
+        <div className="px-4 pb-3 flex items-center gap-3">
+          <button
+            onClick={() => void handleReanalyseFaqs()}
+            disabled={faqBusy}
+            className="text-xs font-semibold text-white bg-[#5E6B4A] hover:bg-[#4c5a3a] disabled:opacity-60 px-3 py-1.5 rounded-lg transition-colors"
+          >
+            {faqBusy ? 'Analysing…' : `Reanalyse Q&A${item.faqs?.length ? ` (${item.faqs.length})` : ''}`}
+          </button>
+          {faqDone && <span className="text-xs font-semibold text-[#5E6B4A]">Added ✓</span>}
+          {faqError && <span className="text-xs font-semibold text-red-600">{faqError}</span>}
         </div>
       )}
     </div>

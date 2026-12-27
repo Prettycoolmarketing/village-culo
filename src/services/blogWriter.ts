@@ -1458,6 +1458,24 @@ export async function generateTranscriptArticle(input: {
   return { result }
 }
 
+// "Reanalyse Q&A" — extracts real, grounded FAQ pairs from an already-
+// written article's own text, for pieces that predate this feature or
+// whose original transcript was never saved. Same edge function, faqs-only
+// mode (no full article regeneration).
+export async function extractArticleFaqs(input: {
+  founderName: string
+  articleText: string
+}): Promise<{ result?: Pick<GeneratedTranscriptArticle, 'status' | 'note' | 'faqs'>; error?: string }> {
+  if (!isSupabaseConfigured || !supabase) return { error: 'Not available in this environment' }
+  const { data, error } = await supabase.functions.invoke<{ result?: GeneratedTranscriptArticle; error?: string }>(
+    'generate-transcript-article', { body: { mode: 'faqs', founderName: input.founderName, articleText: input.articleText } },
+  )
+  if (error) return { error: await functionErrorMessage(error, 'AI request failed.') }
+  if (data?.error) return { error: data.error }
+  if (!data?.result) return { error: 'AI returned nothing usable' }
+  return { result: data.result }
+}
+
 export async function generateAudienceTopics(input: {
   founderName: string
   businessName: string

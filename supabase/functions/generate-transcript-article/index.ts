@@ -57,10 +57,16 @@ const CORS_HEADERS = {
 
 interface RequestBody {
   founderName: string
-  transcriptText: string
+  transcriptText?: string
   sourceUrl?: string
   platform?: string
   businessName?: string
+  // When set, skip full article generation entirely and only extract FAQs,
+  // grounded in articleText (the already-published article body) rather
+  // than a transcript — the "Reanalyse Q&A" path for articles that predate
+  // this feature, or whose original transcript was never saved.
+  mode?: 'article' | 'faqs'
+  articleText?: string
 }
 
 interface GeneratedTranscriptArticle {
@@ -85,7 +91,7 @@ EDITORIAL LOGIC (apply this, do not skip it):
 1. Identify the most compelling, independently valuable and genuinely searchable editorial angle inside the transcript — the thing a curious reader would actually want to read about, not a forced summary of the whole episode.
 2. Prioritise topics that resonate with entrepreneurs, founders, business owners, creators and ambitious, intellectually curious readers generally — psychology, mindset, growth, money, leadership, human behaviour are all fair game, not just "business advice."
 3. Maintain the integrity of what was actually discussed. Do not artificially redirect the subject toward marketing, content creation, or The Culo Village — never mention The Culo Village, Pretty Cool Marketing or Culo Creatives anywhere in the article itself.
-4. The opening sentence must earn its own hook, separate from the headline and subtitle. Never restate the headline/subtitle's premise in slightly different words as your first line — open on a different, more granular entry point: a specific scene, action or detail from the transcript that a reader hasn't already seen in the headline/subtitle. If the headline is about the topic, the opening line should be about a moment.
+4. The opening sentence of the narrative must earn its own hook, separate from the headline and subtitle. Never restate the headline/subtitle's premise in slightly different words as your first line — open on a different, more granular entry point: a specific scene, action or detail from the transcript that a reader hasn't already seen in the headline/subtitle. If the headline is about the topic, the opening line should be about a moment. (If a practical-takeaways list opens the piece per rule 12, this requirement applies to the first line of the narrative that follows it, not the list itself.)
 5. WRITE MOSTLY IN YOUR OWN VOICE, NOT IN QUOTES. A direct quote is the exception, used only when the subject's exact words are more specific, surprising or original than any paraphrase could be — never quote a sentence that a plain paraphrase would convey just as well. Do not let the article become a sequence of quote-paragraph-quote-paragraph. As a rough ceiling: no more than one direct quote for every two paragraphs of your own synthesis and analysis. Most of the article should be you, the journalist, explaining and connecting what was said — not the transcript re-assembled as a quote reel.
 6. Do not write sentences that comment on the piece itself or narrate your own analysis of it ("that tension runs through the conversation," "this distinguishes him from a standard story," "what makes this interview interesting is..."). Show the pattern through specific details and your own plain explanation instead of announcing that a pattern exists.
 7. Keep paragraphs short — 2 to 4 sentences each. Vary sentence length. Break up any section that would otherwise run long into multiple shorter paragraphs, so the piece reads as open and easy to scan, not as dense blocks of text.
@@ -93,7 +99,7 @@ EDITORIAL LOGIC (apply this, do not skip it):
 9. Produce independent, evidence-supported journalism — every claim in the article must trace back to something actually said in the transcript. This is not a transcript summary ("First they talked about X, then Y, then Z") — it's a real article built around one strong angle, using transcript material as evidence.
 10. Use Australian/British English spelling throughout (realise, organise, colour, favour, etc.) — never American spelling.
 11. Length: 350-750 words, with a real structure (a concrete opening, development of the angle with specifics from the transcript, a closing thought) — not padded, not a bare outline.
-12. When, and only when, the transcript genuinely supports concrete, specific advice a reader could actually act on, close the article with a short practical section: one line naming who it's useful for (e.g. "If you're thinking about starting a business, here's what this conversation suggests:"), followed by a numbered list of 2 to 4 concrete, specific takeaways drawn only from what was actually said — never generic advice that could apply to any article. Skip this section entirely if the transcript doesn't genuinely support real actionable takeaways; a forced, generic list is worse than no list.
+12. When, and only when, the transcript genuinely supports concrete, specific advice a reader could actually act on, OPEN the article with a short practical section, before the narrative: one line naming who it's useful for (e.g. "If you're thinking about starting a business, here's what this conversation suggests:"), followed by a numbered list of 2 to 4 concrete, specific takeaways drawn only from what was actually said — never generic advice that could apply to any article. Then continue into the full narrative article below it. Skip this section entirely if the transcript doesn't genuinely support real actionable takeaways; a forced, generic list is worse than no list.
 13. CAPTURE THE ACTUAL HUMAN DYNAMIC, not just the content of what was said. If the transcript shows pushback, disagreement, someone speaking with unusual confidence or certainty, hesitation, defensiveness, humour, visible emotion, or the interviewer challenging an answer, reflect that specifically in your own narration (e.g. "he didn't hesitate," "she pushed back on the premise of the question," "his tone shifted when asked about..."). Ground this only in what the transcript's actual words and phrasing support — do not invent an emotional state the text gives no real evidence for, but do not flatten a genuinely tense, confident or emotional exchange into neutral reported fact either. This tone is often the most interesting and human part of the piece.
 14. Where the transcript genuinely supports it, extract 2 to 4 real question-and-answer pairs that capture a specific, searchable question a reader might ask and the actual answer given in the transcript — phrase the question the way a real reader would search or ask it, and the answer drawing only from what was actually said (paraphrased clearly, not a raw quote dump). Skip this entirely, or include fewer, if the transcript doesn't genuinely support distinct, specific Q&A pairs — never invent a question just to fill a quota.
 
@@ -112,6 +118,24 @@ Return ONLY a JSON object, no other text, in exactly this shape:
   "faqs": "only when ready and genuinely supported — an array of 0-4 objects, each { \"question\": \"...\", \"answer\": \"...\" }, omit the field entirely or use an empty array if none are genuinely supported"
 }`
 
+// Used only for mode: 'faqs' — re-analysing an already-written article to
+// add real Q&A to it, grounded in the article's own text rather than a
+// transcript (which may never have been saved for older pieces).
+const FAQS_SYSTEM_PROMPT = `You are analysing a published article from The Culo Village to extract real, specific Q&A pairs for an FAQ section.
+
+YOUR ONLY SOURCE OF TRUTH IS THE ARTICLE TEXT SUPPLIED. Never invent a fact, name, number or claim that isn't actually in the article.
+
+Extract 2 to 4 genuine question-and-answer pairs that capture a specific, searchable question a reader might ask and the actual answer given in the article — phrase the question the way a real reader would search or ask it, and the answer drawing only from what the article actually says (paraphrased clearly, not copied verbatim). Skip this entirely, or include fewer than 4, if the article doesn't genuinely support distinct, specific Q&A pairs — never invent a question just to fill a quota.
+
+If the article gives you nothing substantial enough to extract any genuine Q&A from, return status "insufficient_source" with a short note explaining why.
+
+Return ONLY a JSON object, no other text, in exactly this shape:
+{
+  "status": "ready" or "insufficient_source",
+  "note": "only when insufficient_source — why there wasn't enough to work with",
+  "faqs": "only when ready — an array of 1-4 objects, each { \"question\": \"...\", \"answer\": \"...\" }"
+}`
+
 // Fixed, code-controlled line — never left to the model to write fresh each
 // time. Keeps the one commercial mention in every article consistent and
 // understated, rather than risking the AI drifting toward a sales pitch
@@ -123,18 +147,25 @@ serve(async (req) => {
 
   try {
     const body = await req.json() as RequestBody
-    if (!body?.transcriptText?.trim()) throw new Error('transcriptText is required')
+    const mode = body?.mode === 'faqs' ? 'faqs' : 'article'
+    if (mode === 'faqs' && !body?.articleText?.trim()) throw new Error('articleText is required for mode: faqs')
+    if (mode === 'article' && !body?.transcriptText?.trim()) throw new Error('transcriptText is required')
 
     const apiKey = Deno.env.get('ANTHROPIC_API_KEY')
     if (!apiKey) throw new Error('AI writing is not configured yet')
 
-    const userContent = [
-      `FOUNDER/SPEAKER NAME: ${body.founderName || '(not supplied)'}`,
-      body.businessName ? `KNOWN BUSINESS/SHOW: ${body.businessName}` : undefined,
-      body.platform ? `SOURCE PLATFORM: ${body.platform}` : undefined,
-      body.sourceUrl ? `SOURCE URL: ${body.sourceUrl}` : undefined,
-      `\nTRANSCRIPT (your only source of truth):\n${body.transcriptText}`,
-    ].filter(Boolean).join('\n')
+    const userContent = mode === 'faqs'
+      ? [
+          `FOUNDER/SPEAKER NAME: ${body.founderName || '(not supplied)'}`,
+          `\nARTICLE (your only source of truth):\n${body.articleText}`,
+        ].join('\n')
+      : [
+          `FOUNDER/SPEAKER NAME: ${body.founderName || '(not supplied)'}`,
+          body.businessName ? `KNOWN BUSINESS/SHOW: ${body.businessName}` : undefined,
+          body.platform ? `SOURCE PLATFORM: ${body.platform}` : undefined,
+          body.sourceUrl ? `SOURCE URL: ${body.sourceUrl}` : undefined,
+          `\nTRANSCRIPT (your only source of truth):\n${body.transcriptText}`,
+        ].filter(Boolean).join('\n')
 
     async function callAnthropic(): Promise<Response> {
       return fetch('https://api.anthropic.com/v1/messages', {
@@ -148,7 +179,7 @@ serve(async (req) => {
           model: 'claude-sonnet-5',
           max_tokens: 6000,
           thinking: { type: 'adaptive' },
-          system: SYSTEM_PROMPT,
+          system: mode === 'faqs' ? FAQS_SYSTEM_PROMPT : SYSTEM_PROMPT,
           messages: [{ role: 'user', content: userContent }],
         }),
       })
@@ -183,9 +214,11 @@ serve(async (req) => {
       }
     }
 
-    if (parsed.article) parsed.article = parsed.article.replace(/\s*—\s*/g, '\n\n')
-    if (parsed.headline) parsed.headline = parsed.headline.replace(/\s*—\s*/g, ': ')
-    if (parsed.status === 'ready' && parsed.article) parsed.article = `${parsed.article}${CTA}`
+    if (mode === 'article') {
+      if (parsed.article) parsed.article = parsed.article.replace(/\s*—\s*/g, '\n\n')
+      if (parsed.headline) parsed.headline = parsed.headline.replace(/\s*—\s*/g, ': ')
+      if (parsed.status === 'ready' && parsed.article) parsed.article = `${parsed.article}${CTA}`
+    }
 
     return new Response(JSON.stringify({ result: parsed }), {
       headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
