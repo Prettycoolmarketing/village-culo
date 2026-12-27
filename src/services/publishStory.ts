@@ -427,6 +427,7 @@ export function buildStoryFromImport(item: ImportedContent, founder: Founder): S
     createdAt: nowIso,
     updatedAt: nowIso,
     publishedAt: nowIso,
+    faqs: item.faqs?.length ? item.faqs : undefined,
   }
 
   // The full written description — whatever's in the Blog field, or a

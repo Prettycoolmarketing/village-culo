@@ -604,8 +604,8 @@ ${bookingUrl ? `<li><a href="${escapeHtml(bookingUrl)}">Book a 30-minute call</a
       // -> the founder who wrote it -> their LinkedIn (see founders section
       // below). Fetching the founder row too so that chain exists here.
       const author = await fetchRowById('founders', story.founderId, '&status=in.(published,featured)')
-      const jsonLd = {
-        '@context': 'https://schema.org',
+      const storyFaqs: { question: string; answer: string }[] = Array.isArray(story.faqs) ? story.faqs : []
+      const storyArticleJsonLd = {
         '@type': 'Article',
         headline: story.title,
         description: (story.summary || '').slice(0, 200),
@@ -630,6 +630,16 @@ ${bookingUrl ? `<li><a href="${escapeHtml(bookingUrl)}">Book a 30-minute call</a
           },
         } : {}),
       }
+      const jsonLd = storyFaqs.length > 0 ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          storyArticleJsonLd,
+          {
+            '@type': 'FAQPage',
+            mainEntity: storyFaqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+          },
+        ],
+      } : { '@context': 'https://schema.org', ...storyArticleJsonLd }
       const bodyHtml = `
 <article>
 <h1>${escapeHtml(story.title)}</h1>
@@ -638,6 +648,7 @@ ${story.subtitle ? `<p><em>${escapeHtml(story.subtitle)}</em></p>` : ''}
 ${story.summary ? `<p>${escapeHtml(story.summary)}</p>` : ''}
 ${story.reelUrl ? `<p><a href="${escapeHtml(story.reelUrl)}">Watch the video</a></p>` : ''}
 ${blogToHtml(story.blog)}
+${storyFaqs.length > 0 ? `<h2>Frequently asked</h2>\n${storyFaqs.map(f => `<p><strong>${escapeHtml(f.question)}</strong><br/>${escapeHtml(f.answer)}</p>`).join('\n')}` : ''}
 </article>`
       const html = renderDocument({
         title: story.title, description: padDescription(story.summary, story.blog), path: url.pathname,

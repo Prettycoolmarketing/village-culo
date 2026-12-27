@@ -274,7 +274,21 @@ export function StoryDetailPage() {
     ogImage:     story?.coverImage || founder?.avatar || '/assets/culo-brand-cover.png',
     jsonLd:      story && (story.status === 'published' || story.status === 'featured') ? {
       '@context':      'https://schema.org',
-      '@type':         'Article',
+      ...(story.faqs?.length ? {
+        '@graph': [
+          { '@type': 'Article', ...buildStoryArticleJsonLd() },
+          {
+            '@type': 'FAQPage',
+            mainEntity: story.faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+          },
+        ],
+      } : { '@type': 'Article', ...buildStoryArticleJsonLd() }),
+    } : undefined,
+  })
+
+  function buildStoryArticleJsonLd() {
+    if (!story) return {}
+    return {
       headline:        story.title,
       description:     story.summary?.slice(0, 200) ?? '',
       ...(founder ? {
@@ -336,8 +350,8 @@ export function StoryDetailPage() {
           embedUrl: effectiveReelUrl,
         },
       } : {}),
-    } : undefined,
-  })
+    }
+  }
 
   if (!story || (story.status !== 'published' && story.status !== 'featured')) return <StoryNotFound slug={slug ?? ''} />
 
@@ -799,6 +813,24 @@ export function StoryDetailPage() {
                       ))}
                     </div>
                   </div>
+                )}
+
+                {/* Real, source-grounded Q&A — carried over from
+                    ImportedContent.faqs when this story was built (see
+                    buildStoryFromImport). Placed right under the video,
+                    same spot a reader looks for it after watching. */}
+                {story.faqs && story.faqs.length > 0 && (
+                  <section aria-labelledby="story-faq-heading">
+                    <h2 id="story-faq-heading" className="font-heading text-2xl font-semibold text-charcoal mb-5">Frequently asked</h2>
+                    <div className="flex flex-col gap-5">
+                      {story.faqs.map((f, i) => (
+                        <div key={i}>
+                          <p className="font-body font-semibold text-charcoal mb-1">{f.question}</p>
+                          <p className="font-body text-muted leading-relaxed">{f.answer}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
                 )}
 
                 {story.carouselImages && story.carouselImages.length > 0 && (

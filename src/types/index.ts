@@ -898,6 +898,11 @@ export interface Story {
   // founder can add an earlier chapter after already publishing later ones.
   seriesId?: string
   episodeNumber?: number
+  // Real, source-grounded Q&A — carried over from ImportedContent.faqs when
+  // a piece is turned into a Story (see buildStoryFromImport), never
+  // invented here. Distinct from Founder.faqs (manually curated, founder-
+  // wide); these are specific to this one story's own source material.
+  faqs?: { question: string; answer: string }[]
 }
 
 // ─── Series ────────────────────────────────────────────────────────────────────

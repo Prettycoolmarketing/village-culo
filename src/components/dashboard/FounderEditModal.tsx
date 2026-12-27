@@ -538,7 +538,12 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
       return
     }
     if (publishedStory) {
-      await updateStory({ ...publishedStory, title: title.trim() || publishedStory.title, blog: nextDescription })
+      await updateStory({
+        ...publishedStory,
+        title: title.trim() || publishedStory.title,
+        blog: nextDescription,
+        faqs: cleanFaqs.length ? cleanFaqs : undefined,
+      })
     }
     setBusy(false)
     setSaved(true)
