@@ -156,7 +156,7 @@ export function FeaturedWidget({
                   <p className="font-body text-xs text-muted">{featuredFounder.location.name}</p>
                 </div>
               </div>
-              <p className="font-body text-sm text-muted leading-relaxed line-clamp-2 mb-3">
+              <p className="font-body text-sm text-muted leading-relaxed mb-3">
                 {featuredFounder.bio}
               </p>
               <Link
@@ -201,14 +201,10 @@ export function FeaturedWidget({
                 </Link>
               </h3>
               {ideaStory?.summary && (
-                <p className="font-body text-sm text-muted line-clamp-2 mb-3">
+                <p className="font-body text-sm text-muted line-clamp-2">
                   {ideaStory.summary}
                 </p>
               )}
-              <p className="font-body text-xs text-muted">
-                <strong className="text-charcoal">{featuredIdea.relatedStoryIds.length}</strong> stories &nbsp;·&nbsp;
-                <strong className="text-charcoal">{featuredIdea.relatedFounderIds.length}</strong> founders
-              </p>
             </article>
           )}
         </div>
@@ -233,7 +229,7 @@ export function FeaturedWidget({
                 <p className="font-body text-xs text-muted">{featuredBusiness.location.name} · {featuredBusiness.industry.name}</p>
               </div>
             </div>
-            <p className="font-body text-sm text-muted line-clamp-2 mb-3">{featuredBusiness.tagline}</p>
+            <p className="font-body text-sm text-muted mb-3">{featuredBusiness.tagline}</p>
             {featuredBusiness.offers[0] && (
               <a
                 href={normalizeUrl(featuredBusiness.offers[0].ctaUrl)}
