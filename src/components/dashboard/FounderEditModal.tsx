@@ -747,6 +747,18 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
 function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImported: () => void }) {
   const [url, setUrl] = useState('')
   const [transcript, setTranscript] = useState('')
+  // Confirmed real bug: this used to always send founder.name as the
+  // article's subject — the profile this box happens to be pasted under.
+  // That's only correct when the founder IS the person speaking. For
+  // interview-show content (e.g. School of Hard Knocks, where James/Jack/
+  // Josh are the HOSTS, not the guest), it silently told the writer the
+  // host was the subject, producing an article that attributed the guest's
+  // own facts and story to the host instead. Defaults empty — staff must
+  // say who the piece is actually about, with the current profile only as
+  // a convenience default for the (less common) case where it IS this
+  // founder's own interview.
+  const [subjectName, setSubjectName] = useState('')
+  const [subjectBusiness, setSubjectBusiness] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
@@ -766,15 +778,17 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
         staffCreated: true,
         // Activates the existing Business link/card on ArticlePage, and the
         // "More from this business" co-founder list added alongside this box —
-        // both already read item.businessId, not founder.businessId.
+        // both already read item.businessId, not founder.businessId. Kept as
+        // founder.businessId regardless of who the article's subject is —
+        // this still lives on the host/profile's own page either way.
         businessId: founder.businessId,
       }
       const { result, error: genError } = await generateTranscriptArticle({
-        founderName: founder.name,
+        founderName: subjectName.trim() || founder.name,
         transcriptText: sourceText,
         sourceUrl: url.trim(),
         platform: item.sourcePlatform,
-        businessName: founder.selfStatedBusinessName,
+        businessName: subjectBusiness.trim() || undefined,
       })
       if (genError) {
         await importedContentService.upsert(item)
@@ -800,6 +814,8 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
       }
       setUrl('')
       setTranscript('')
+      setSubjectName('')
+      setSubjectBusiness('')
       setOpen(false)
       onImported()
     } catch (err) {
@@ -835,6 +851,24 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
         placeholder="Paste the full transcript here…"
         rows={4}
         className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white resize-y"
+      />
+      {/* Required when this transcript is an interview {founder.name} is
+          hosting rather than their own — otherwise the writer defaults to
+          {founder.name} as the subject and attributes the guest's own
+          story to the host. */}
+      <input
+        type="text"
+        value={subjectName}
+        onChange={e => setSubjectName(e.target.value)}
+        placeholder={`Who is this article about? (leave blank for ${founder.name})`}
+        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
+      />
+      <input
+        type="text"
+        value={subjectBusiness}
+        onChange={e => setSubjectBusiness(e.target.value)}
+        placeholder="Their business/company, if named in the transcript (optional)"
+        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
       />
       {error && <p className="text-xs text-red-600">{error}</p>}
       <div className="flex items-center gap-2">
