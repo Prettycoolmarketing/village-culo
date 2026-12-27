@@ -373,29 +373,27 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
     }
   }
 
-  // "Reanalyse Q&A" — adds real, grounded FAQ pairs to an article that
-  // already exists (predates this feature, or was written without a saved
-  // transcript to re-run). Extracts from the article's own current text
-  // rather than requiring the original transcript.
+  // "Reanalyse Q&A" — extracts real, grounded FAQ pairs from this article's
+  // current text (works for pieces that predate this feature, or whose
+  // original transcript was never saved) and drops them straight into the
+  // edit panel below as an editable list, same pattern as Title/Blog body —
+  // reviewed and adjusted before Save actually persists anything, never
+  // auto-saved on analyse.
+  const [faqs, setFaqs] = useState(item.faqs ?? [])
   const [faqBusy, setFaqBusy] = useState(false)
   const [faqError, setFaqError] = useState<string | null>(null)
-  const [faqDone, setFaqDone] = useState(false)
   async function handleReanalyseFaqs() {
-    if (!item.description?.trim()) { setFaqError('No article text to analyse yet.'); return }
-    setFaqBusy(true); setFaqError(null); setFaqDone(false)
-    const { result, error: faqErr } = await extractArticleFaqs({ founderName: founder.name, articleText: item.description })
-    if (faqErr) { setFaqBusy(false); setFaqError(faqErr); return }
+    const sourceText = editing ? description : (item.description ?? '')
+    if (!sourceText.trim()) { setFaqError('No article text to analyse yet.'); return }
+    setFaqBusy(true); setFaqError(null)
+    const { result, error: faqErr } = await extractArticleFaqs({ founderName: founder.name, articleText: sourceText })
+    setFaqBusy(false)
+    if (faqErr) { setFaqError(faqErr); return }
     if (result?.status !== 'ready' || !result.faqs?.length) {
-      setFaqBusy(false)
       setFaqError(result?.note || 'Could not find genuine Q&A in this article.')
       return
     }
-    const upsertResult = await importedContentService.upsert({ ...item, faqs: result.faqs })
-    setFaqBusy(false)
-    if (!upsertResult.success) { setFaqError(upsertResult.error ?? 'Found Q&A, but could not save it. Please try again.'); return }
-    setFaqDone(true)
-    onChanged()
-    setTimeout(() => setFaqDone(false), 2500)
+    setFaqs(result.faqs)
   }
 
   // Deliberately no auto-trigger here — same lesson as BioDraftBlock above:
@@ -422,7 +420,8 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
     if (editing) return
     setTitle(item.title)
     setDescription(item.description ?? '')
-  }, [item.title, item.description, editing])
+    setFaqs(item.faqs ?? [])
+  }, [item.title, item.description, item.faqs, editing])
   // A piece that's already been turned into a real Story links to its own
   // permanent page; otherwise the only place to see it is where it came
   // from.
@@ -526,7 +525,13 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
     // error) looked exactly like a successful one. The edit was then lost
     // the moment anything re-read from the real record (a reload, a
     // background sync), reading as "I saved it and it reverted back."
-    const result = await importedContentService.upsert({ ...item, title: title.trim() || item.title, description: nextDescription })
+    const cleanFaqs = faqs.filter(f => f.question.trim() && f.answer.trim())
+    const result = await importedContentService.upsert({
+      ...item,
+      title: title.trim() || item.title,
+      description: nextDescription,
+      faqs: cleanFaqs.length ? cleanFaqs : undefined,
+    })
     if (!result.success) {
       setBusy(false)
       setArticleError(result.error ?? 'Could not save. Please try again.')
@@ -627,6 +632,58 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
               onChange={e => setDescription(e.target.value)}
             />
           </div>
+
+          {/* Real, transcript/article-grounded Q&A — reads from whatever's
+              currently in Blog body above, not the original transcript,
+              so it works on articles written before this feature existed
+              too. Shown and editable right here, same as Title/Blog body,
+              so staff see exactly what it found before Save persists it. */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className={LABEL_CLS}>Frequently asked (Q&A)</label>
+              <button
+                onClick={() => void handleReanalyseFaqs()}
+                disabled={faqBusy}
+                className="text-xs font-semibold text-white bg-[#5E6B4A] hover:bg-[#4c5a3a] disabled:opacity-60 px-3 py-1.5 rounded-lg transition-colors"
+              >
+                {faqBusy ? 'Analysing…' : 'Reanalyse Q&A'}
+              </button>
+            </div>
+            {faqError && <p className="text-xs text-red-600 mb-2">{faqError}</p>}
+            {faqs.length > 0 ? (
+              <div className="flex flex-col gap-3">
+                {faqs.map((f, i) => (
+                  <div key={i} className="border border-[#E8E4DD] rounded-lg p-3 bg-white flex flex-col gap-2">
+                    <div className="flex items-start gap-2">
+                      <input
+                        className={`${INPUT_CLS} flex-1`}
+                        value={f.question}
+                        onChange={e => setFaqs(prev => prev.map((p, pi) => pi === i ? { ...p, question: e.target.value } : p))}
+                        placeholder="Question"
+                      />
+                      <button
+                        onClick={() => setFaqs(prev => prev.filter((_, pi) => pi !== i))}
+                        className="text-xs font-semibold text-[#9CA3AF] hover:text-red-600 transition-colors px-1 shrink-0"
+                        aria-label="Remove this Q&A pair"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <textarea
+                      className={`${INPUT_CLS} resize-y leading-relaxed`}
+                      rows={2}
+                      value={f.answer}
+                      onChange={e => setFaqs(prev => prev.map((p, pi) => pi === i ? { ...p, answer: e.target.value } : p))}
+                      placeholder="Answer"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-[#9CA3AF]">No Q&A yet — click Reanalyse Q&A to extract real pairs from the article above.</p>
+            )}
+          </div>
+
           <div className="flex items-center gap-3">
             <button
               onClick={() => void handleSaveEdit()}
@@ -661,24 +718,6 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
               Rewrite this article
             </button>
           )}
-        </div>
-      )}
-
-      {/* Extracts real Q&A from this article's own text — works for any
-          article with a real body, not just ones written via the transcript
-          box, since it reads from the current article text rather than
-          requiring a saved transcript. */}
-      {item.description && (
-        <div className="px-4 pb-3 flex items-center gap-3">
-          <button
-            onClick={() => void handleReanalyseFaqs()}
-            disabled={faqBusy}
-            className="text-xs font-semibold text-white bg-[#5E6B4A] hover:bg-[#4c5a3a] disabled:opacity-60 px-3 py-1.5 rounded-lg transition-colors"
-          >
-            {faqBusy ? 'Analysing…' : `Reanalyse Q&A${item.faqs?.length ? ` (${item.faqs.length})` : ''}`}
-          </button>
-          {faqDone && <span className="text-xs font-semibold text-[#5E6B4A]">Added ✓</span>}
-          {faqError && <span className="text-xs font-semibold text-red-600">{faqError}</span>}
         </div>
       )}
     </div>
