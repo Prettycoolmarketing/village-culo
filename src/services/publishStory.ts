@@ -76,10 +76,18 @@ export async function publishStoryCore(story: Story, overrides: PublishOverrides
   // (their volume is a service deliverable tracked in Capo). Imported
   // pieces draw on the archive limit (raised by Archive Unlock); new
   // pieces draw on the free 10; either falls back to paid pack credits.
+  //
+  // Confirmed real: an unclaimed, Village-curated founder (no real userId —
+  // staff built and publish their entire profile, e.g. School of Hard
+  // Knocks guests) hit this exact limit mid-bulk-publish. This meter exists
+  // to price a paying self-serve founder's own archive, not CAPO's own
+  // curation work on a profile nobody has claimed yet — it has no "account"
+  // to be out of allowance on.
+  const isStaffCuratedUnclaimed = founder?.profileStatus === 'village-curated' && !founder.userId
   const kind: PublishKind = story.importedContentId ? 'imported' : 'self'
   const wasAlreadyPublic = ['published', 'featured'].includes(getStory(story.id)?.status ?? '')
   const isFirstPublish = story.status === 'published' && !wasAlreadyPublic
-  if (isFirstPublish && founder && !founder.pcmManaged && !canPublish(founder, kind)) {
+  if (isFirstPublish && founder && !founder.pcmManaged && !isStaffCuratedUnclaimed && !canPublish(founder, kind)) {
     return {
       success: false,
       limitKind: kind,
