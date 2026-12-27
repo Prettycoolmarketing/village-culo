@@ -45,5 +45,15 @@ if (isPcmHost) {
         </StrictMode>,
       )
     })
+  }).catch(err => {
+    // Confirmed real: this whole chain previously had no .catch — any
+    // uncaught throw during module init (e.g. a storage-access error deep
+    // in a dependency) silently left the page blank with no error anywhere,
+    // not even in a way a visitor's report could point back to. At minimum,
+    // surface it so a blank page is diagnosable instead of looking like
+    // "no data."
+    console.error('[main] App failed to load.', err)
+    const root = document.getElementById('root')
+    if (root) root.innerHTML = '<div style="padding:2rem;font-family:sans-serif;color:#2D2A26">Something went wrong loading the page. Please refresh — if it keeps happening, try a different browser or disabling strict privacy/cookie-blocking settings for this site.</div>'
   })
 }
