@@ -902,6 +902,39 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
   )
 }
 
+// Surfaces the public feed middleware.ts serves at /founders/:slug/rss.xml
+// (see that file) so staff can grab it straight from the Articles tab
+// instead of having to know the URL pattern — e.g. to paste into a LinkedIn
+// post or hand to a founder who wants to share their own feed.
+function RssFeedLink({ founder }: { founder: Founder }) {
+  const [copied, setCopied] = useState(false)
+  const feedUrl = `https://www.culovillage.com/founders/${founder.slug}/rss.xml`
+
+  async function handleCopy() {
+    await navigator.clipboard.writeText(feedUrl)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <div className="flex items-center gap-2 bg-white rounded-xl border border-[#E8E4DD] px-4 py-2.5">
+      <span className="text-xs font-semibold text-[#9CA3AF] shrink-0">RSS feed</span>
+      <input
+        readOnly
+        value={feedUrl}
+        onFocus={e => e.target.select()}
+        className="flex-1 min-w-0 text-xs text-[#6B7280] bg-transparent focus:outline-none"
+      />
+      <button
+        onClick={() => void handleCopy()}
+        className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#E8E4DD] text-[#B5552E] hover:border-[#B5552E]/50 transition-colors"
+      >
+        {copied ? 'Copied ✓' : 'Copy'}
+      </button>
+    </div>
+  )
+}
+
 function ArticlesTab({ founder, tick, bump }: { founder: Founder; tick: number; bump: () => void }) {
   void tick
   const items = importedContentService.getAll({ founderId: founder.id })
@@ -951,7 +984,8 @@ function ArticlesTab({ founder, tick, bump }: { founder: Founder; tick: number; 
           <p className="text-xs text-[#9CA3AF] mb-4">Nothing has been imported for {founder.name} yet.</p>
           {writeButton}
         </div>
-        <div className="text-left">
+        <div className="text-left space-y-3">
+          <RssFeedLink founder={founder} />
           <TranscriptImportBox founder={founder} onImported={bump} />
         </div>
       </div>
@@ -960,6 +994,7 @@ function ArticlesTab({ founder, tick, bump }: { founder: Founder; tick: number; 
 
   return (
     <div className="space-y-3">
+      <RssFeedLink founder={founder} />
       {writeButton && <div className="w-full [&>button]:w-full">{writeButton}</div>}
       <TranscriptImportBox founder={founder} onImported={bump} />
       <div className="bg-white rounded-xl border border-[#E8E4DD] overflow-hidden max-h-[50vh] overflow-y-auto">
