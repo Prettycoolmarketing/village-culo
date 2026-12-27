@@ -27,7 +27,7 @@ export const config = {
   matcher: [
     '/', '/speaker', '/stories', '/library', '/how-culo-works', '/stories/:slug', '/founders/:slug', '/businesses/:slug',
     '/ideas/:slug', '/series/:slug', '/editorial/:slug', '/library/:slug',
-    '/topics/:slug', '/articles/:id',
+    '/topics/:slug', '/articles/:id', '/founders/:slug/rss.xml',
   ],
 }
 
@@ -181,6 +181,60 @@ async function fetchStoriesForBusiness(businessId, limit = 20) {
   return rows.map(r => r.data).filter(Boolean)
 }
 
+// Backs the /founders/:slug/rss.xml feed below — same real founder_id
+// column and published/featured-only filter as fetchStoriesForBusiness.
+async function fetchStoriesForFounder(founderId, limit = 50) {
+  if (!founderId) return []
+  const url = `${SUPABASE_URL}/rest/v1/stories?select=data&founder_id=eq.${encodeURIComponent(founderId)}&status=in.(published,featured)&order=published_at.desc.nullslast&limit=${limit}`
+  const res = await fetch(url, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+  })
+  if (!res.ok) return []
+  const rows = await res.json()
+  return rows.map(r => r.data).filter(Boolean)
+}
+
+function escapeXml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+}
+
+// A founder's own feed of their already-published Village articles, so
+// anyone (a reader, another site, an RSS aggregator) can subscribe and get
+// notified as new ones go up — distinct from every /:slug/rss import
+// elsewhere in this app, which reads a feed *in*. This one is read *out*.
+function buildFounderRssXml(founder, stories) {
+  const feedUrl = `${SITE_ORIGIN}/founders/${founder.slug}/rss.xml`
+  const pageUrl = `${SITE_ORIGIN}/founders/${founder.slug}`
+  const items = stories.map(story => {
+    const link = `${SITE_ORIGIN}/stories/${story.slug}`
+    // RSS pubDate needs RFC 822 — publishedAt/createdAt are plain
+    // YYYY-MM-DD strings, which Date() parses as UTC midnight.
+    const dateSource = story.publishedAt || story.createdAt
+    const pubDate = dateSource ? new Date(dateSource).toUTCString() : undefined
+    return `  <item>
+    <title>${escapeXml(story.title)}</title>
+    <link>${escapeXml(link)}</link>
+    <guid isPermaLink="true">${escapeXml(link)}</guid>
+    ${pubDate ? `<pubDate>${pubDate}</pubDate>` : ''}
+    <description>${escapeXml(story.summary || '')}</description>
+  </item>`
+  }).join('\n')
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${escapeXml(founder.name)} — The Culo Village</title>
+  <link>${escapeXml(pageUrl)}</link>
+  <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
+  <description>${escapeXml(`Published stories from ${founder.name} on The Culo Village.`)}</description>
+  <language>en-au</language>
+${items}
+</channel>
+</rss>`
+}
+
 function renderDocument({ title, description, path, ogType, jsonLd, bodyHtml, image, noindex = false }) {
   const canonical = `${SITE_ORIGIN}${path}`
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME
@@ -316,10 +370,29 @@ function blogToHtml(text) {
 }
 
 export default async function middleware(request) {
+  const url = new URL(request.url)
+
+  // /founders/:slug/rss.xml — a real feed, meant for feed readers and
+  // aggregators (Feedly, NetNewsWire, a site's own "subscribe" button),
+  // not just crawlers — so this is handled before the BOT_UA gate below,
+  // which exists only to snapshot HTML pages for JS-blind bots.
+  const rssMatch = url.pathname.match(/^\/founders\/([^/]+)\/rss\.xml$/)
+  if (rssMatch) {
+    const founder = await fetchPublicRow('founders', rssMatch[1], '&status=in.(published,featured)')
+    if (!founder) return notFoundResponse(url.pathname)
+    const stories = await fetchStoriesForFounder(founder.id)
+    const xml = buildFounderRssXml(founder, stories)
+    return new Response(xml, {
+      headers: {
+        'content-type': 'application/rss+xml; charset=utf-8',
+        'cache-control': 'public, s-maxage=1800, stale-while-revalidate=3600',
+      },
+    })
+  }
+
   const ua = request.headers.get('user-agent') || ''
   if (!BOT_UA.test(ua)) return // humans (and unrecognised UAs) get the normal SPA
 
-  const url = new URL(request.url)
   const [, section, slug] = url.pathname.split('/')
 
   // prettycoolmarketing.com shares this project but is its own one-page site
