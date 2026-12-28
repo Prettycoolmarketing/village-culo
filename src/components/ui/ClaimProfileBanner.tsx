@@ -134,25 +134,40 @@ export function ClaimPitchBox({ founder }: { founder: Founder }) {
 // publish their own story. Without this, a claimed founder's page had no
 // conversion CTA for a new reader at all in this slot — only the
 // founder-only dashboard nudge, shown to everyone.
-export function JoinCuloPitchBox() {
+//
+// `founder` + `large` are optional, used only where this box needs to also
+// cover what ClaimPitchBox used to say on its own (e.g. StoryDetailPage) —
+// a page showing both boxes back to back read as two separate dark pitches
+// for the same thing. When `founder` is an unclaimed curated profile, a
+// second, light-blue "claim" button sits next to the publish one instead of
+// a whole separate box underneath.
+export function JoinCuloPitchBox({ founder, large }: { founder?: Founder; large?: boolean } = {}) {
+  const showClaim = founder && founder.profileStatus === 'village-curated' && !founder.userId
   return (
-    <div className="bg-charcoal rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center">
+    <div className={large ? 'bg-charcoal rounded-2xl px-6 py-14 sm:px-14 sm:py-20 text-center' : 'bg-charcoal rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center'}>
       <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
         Got a story worth telling?
       </p>
-      <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-5 leading-tight max-w-xl mx-auto">
+      <h2 className={large ? 'font-heading text-3xl sm:text-4xl font-bold text-white mb-5 leading-tight max-w-2xl mx-auto' : 'font-heading text-2xl sm:text-3xl font-bold text-white mb-5 leading-tight max-w-xl mx-auto'}>
         Publish it free in the Village
       </h2>
-      <p className="font-body text-base text-white/70 leading-relaxed mb-8 max-w-xl mx-auto">
+      <p className={large ? 'font-body text-lg text-white/70 leading-relaxed mb-8 max-w-2xl mx-auto' : 'font-body text-base text-white/70 leading-relaxed mb-8 max-w-xl mx-auto'}>
         Join The Culo Village and we'll turn what you've already made into articles that help people find you.
       </p>
-      <div className="flex justify-center">
+      <div className="flex flex-wrap justify-center gap-3">
         <Link
           to="/onboarding"
           className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
         >
           Publish your story free →
         </Link>
+        {showClaim && founder && (
+          <AreYouThisFounderCTA
+            founder={founder}
+            initialLabel="Claim your profile to publish instantly"
+            initialClassName="inline-flex items-center justify-center px-7 py-3.5 bg-[#3E6E92] text-white text-base font-semibold rounded-xl hover:bg-[#345c7a] transition-colors"
+          />
+        )}
       </div>
     </div>
   )

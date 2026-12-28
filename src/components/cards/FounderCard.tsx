@@ -213,8 +213,11 @@ export function FounderCard({ founder, business, variant = 'default', className 
           </div>
         </div>
 
-        {/* Bio */}
-        <p className="font-body text-sm text-muted leading-relaxed line-clamp-3 mb-3">
+        {/* Bio — shown in full here (unlike the "featured" variant above),
+            since this is the sidebar's "About the Founder" card on a story
+            page, not a dense grid of many cards at once where a 3-line
+            clamp earns its keep. */}
+        <p className="font-body text-sm text-muted leading-relaxed mb-3">
           {founder.bio}
         </p>
 
