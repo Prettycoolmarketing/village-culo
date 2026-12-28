@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Founder } from '../../types'
 import type { ImportedContent, ImportedContentStatus } from '../../types/importedContent'
 import { updateFounder, getFounder, deleteFounder, uniqueFounderSlug } from '../../services/founders'
+import { slugify } from '../../utils/slugify'
 import { getBusiness, deleteBusiness } from '../../services/businesses'
 import { relationshipService } from '../../services/relationships'
 import { importedContentService, buildDraftImport } from '../../services/importedContent'
@@ -1280,7 +1281,15 @@ const ProfileTab = forwardRef<ProfileTabHandle, { founder: Founder; onSaved: (f:
     // name they came in with (e.g. "livii") — if staff later correct the
     // real name before publishing, the slug must follow it, or the
     // founder ends up published at a URL that no longer matches their name.
-    const nextSlug = trimmedName !== founder.name ? uniqueFounderSlug(trimmedName, founder.id) : founder.slug
+    // Compares against the slugified name, not just "did the name field
+    // change this save" — a founder renamed in an earlier session (before
+    // this re-slug existed, or in any save where the slug still didn't get
+    // refreshed) keeps a stale slug forever otherwise, since every later
+    // save re-submits the same already-corrected name with nothing left to
+    // "change". This way, any save catches a slug that doesn't match the
+    // current name and fixes it, not only the one save where the name
+    // itself was edited.
+    const nextSlug = founder.slug.startsWith(slugify(trimmedName)) ? founder.slug : uniqueFounderSlug(trimmedName, founder.id)
     const next: Founder = {
       ...founder,
       name: trimmedName,
