@@ -67,21 +67,37 @@ function FeatureTogglePanel() {
     refresh()
   }
 
-  const founders  = getFounders()
-  const businesses = getBusinesses()
-  const stories   = getStories()
-  const imports   = importedContentService.getAll()
+  // No search box existed on this page at all — with 300+ stories and 150+
+  // founders listed flat with no filter, finding one specific item (e.g. a
+  // duplicate story to delete) meant scrolling through everything by eye.
+  const [query, setQuery] = useState('')
+  const q = query.trim().toLowerCase()
 
-  const featuredFounders   = founders.filter(f => f.featured)
-  const featuredBusinesses = businesses.filter(b => b.featured)
-  const featuredStories    = stories.filter(s => s.featured)
-  const featuredImports    = imports.filter(c => c.status === 'featured')
+  const allFounders  = getFounders()
+  const allBusinesses = getBusinesses()
+  const allStories   = getStories()
+  const allImports   = importedContentService.getAll()
+
+  const founders   = q ? allFounders.filter(f => f.name.toLowerCase().includes(q)) : allFounders
+  const businesses = q ? allBusinesses.filter(b => b.name.toLowerCase().includes(q)) : allBusinesses
+  const stories    = q ? allStories.filter(s => s.title.toLowerCase().includes(q) || s.slug.toLowerCase().includes(q)) : allStories
+  const imports    = q ? allImports.filter(c => (c.title ?? '').toLowerCase().includes(q)) : allImports
+
+  // Always the full, unfiltered list (not `founders`, which follows the
+  // search box) — reassigning a story's founder shouldn't depend on
+  // whatever's currently typed into the search field.
+  const sortedFounders = [...allFounders].sort((a, b) => a.name.localeCompare(b.name))
+
+  const featuredFounders   = allFounders.filter(f => f.featured)
+  const featuredBusinesses = allBusinesses.filter(b => b.featured)
+  const featuredStories    = allStories.filter(s => s.featured)
+  const featuredImports    = allImports.filter(c => c.status === 'featured')
 
   const SUBTABS: { key: ContentTab; label: string; featured: number; total: number }[] = [
-    { key: 'founders',   label: 'Founders',        featured: featuredFounders.length,   total: founders.length   },
-    { key: 'businesses', label: 'Businesses',       featured: featuredBusinesses.length, total: businesses.length },
-    { key: 'stories',    label: 'Stories',          featured: featuredStories.length,    total: stories.length    },
-    { key: 'imports',    label: 'Imported Content', featured: featuredImports.length,    total: imports.length    },
+    { key: 'founders',   label: 'Founders',        featured: featuredFounders.length,   total: allFounders.length   },
+    { key: 'businesses', label: 'Businesses',       featured: featuredBusinesses.length, total: allBusinesses.length },
+    { key: 'stories',    label: 'Stories',          featured: featuredStories.length,    total: allStories.length    },
+    { key: 'imports',    label: 'Imported Content', featured: featuredImports.length,    total: allImports.length    },
   ]
 
   return (
@@ -124,6 +140,14 @@ function FeatureTogglePanel() {
           {toggleError}
         </div>
       )}
+
+      <input
+        type="text"
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+        placeholder={`Search ${SUBTABS.find(t => t.key === tab)?.label.toLowerCase()} by name…`}
+        className="w-full max-w-md mb-4 px-3 py-2.5 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#B5552E]/30 focus:border-[#B5552E] transition-colors"
+      />
 
       {tab === 'founders' && (
         <div className="bg-white rounded-xl border border-[#E8E4DD] divide-y divide-[#F3EDE6]">
@@ -205,6 +229,19 @@ function FeatureTogglePanel() {
                 <p className="text-sm font-semibold text-[#2D2A26] truncate">{s.title}</p>
                 <p className="text-xs text-[#9CA3AF] truncate">{s.summary?.slice(0, 80) ?? s.slug}</p>
               </div>
+              {/* Reassign which Village member this article is credited to —
+                  e.g. a street-interview episode published under the host's
+                  profile that's really about a named guest. */}
+              <select
+                value={s.founderId}
+                onChange={e => void handleToggle(updateStory({ ...s, founderId: e.target.value }))}
+                className="text-xs border border-[#E8E4DD] rounded-lg px-2 py-1.5 bg-white text-[#2D2A26] max-w-[180px]"
+                aria-label={`Reassign founder for ${s.title}`}
+              >
+                {sortedFounders.map(f => (
+                  <option key={f.id} value={f.id}>{f.name}</option>
+                ))}
+              </select>
               <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase ${
                 s.status === 'featured' ? 'bg-[#D6A94D]/10 text-[#D6A94D]'
                 : s.status === 'published' ? 'bg-[#5E6B4A]/10 text-[#5E6B4A]'
