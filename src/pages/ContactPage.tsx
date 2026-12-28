@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { usePageMeta } from '../utils/usePageMeta'
+import { Link } from 'react-router-dom'
 import { InnerContainer } from '../components/layout/PageContainer'
 import { submitSupportRequest } from '../services/supportRequest'
 
@@ -29,6 +30,12 @@ export function ContactPage() {
                 Send us a message and we'll get back to you — usually within a business day.
               </p>
               <ContactForm />
+              <Link
+                to="/culocreatives"
+                className="mt-6 flex items-center justify-center gap-2 px-6 py-5 bg-primary text-white text-lg font-bold rounded-2xl border-2 border-primary hover:bg-[#9C4624] transition-colors text-center"
+              >
+                Culo Creatives in Canva — Coming soon
+              </Link>
             </div>
             <div className="relative">
               <img
