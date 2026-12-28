@@ -144,20 +144,22 @@ export function ClaimPitchBox({ founder }: { founder: Founder }) {
 export function JoinCuloPitchBox({ founder, large }: { founder?: Founder; large?: boolean } = {}) {
   const showClaim = founder && founder.profileStatus === 'village-curated' && !founder.userId
   return (
-    <div className={large ? 'bg-charcoal rounded-2xl px-6 py-14 sm:px-14 sm:py-20 text-center' : 'bg-charcoal rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center'}>
-      <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
+    <div className={large ? 'bg-charcoal rounded-2xl px-6 py-20 sm:px-16 sm:py-28 text-center' : 'bg-charcoal rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center'}>
+      <p className={large ? 'font-body text-sm font-semibold text-primary uppercase tracking-widest mb-5' : 'font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4'}>
         Got a story worth telling?
       </p>
-      <h2 className={large ? 'font-heading text-3xl sm:text-4xl font-bold text-white mb-5 leading-tight max-w-2xl mx-auto' : 'font-heading text-2xl sm:text-3xl font-bold text-white mb-5 leading-tight max-w-xl mx-auto'}>
+      <h2 className={large ? 'font-heading text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight max-w-3xl mx-auto' : 'font-heading text-2xl sm:text-3xl font-bold text-white mb-5 leading-tight max-w-xl mx-auto'}>
         Publish it free in the Village
       </h2>
-      <p className={large ? 'font-body text-lg text-white/70 leading-relaxed mb-8 max-w-2xl mx-auto' : 'font-body text-base text-white/70 leading-relaxed mb-8 max-w-xl mx-auto'}>
+      <p className={large ? 'font-body text-xl text-white/70 leading-relaxed mb-10 max-w-2xl mx-auto' : 'font-body text-base text-white/70 leading-relaxed mb-8 max-w-xl mx-auto'}>
         Join The Culo Village and we'll turn what you've already made into articles that help people find you.
       </p>
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className={large ? 'flex flex-wrap justify-center gap-4' : 'flex flex-wrap justify-center gap-3'}>
         <Link
           to="/onboarding"
-          className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+          className={large
+            ? 'inline-flex items-center justify-center px-9 py-5 bg-primary text-white text-lg font-semibold rounded-xl hover:bg-[#9C4624] transition-colors'
+            : 'inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors'}
         >
           Publish your story free →
         </Link>
@@ -165,7 +167,9 @@ export function JoinCuloPitchBox({ founder, large }: { founder?: Founder; large?
           <AreYouThisFounderCTA
             founder={founder}
             initialLabel="Claim your profile to publish instantly"
-            initialClassName="inline-flex items-center justify-center px-7 py-3.5 bg-[#3E6E92] text-white text-base font-semibold rounded-xl hover:bg-[#345c7a] transition-colors"
+            initialClassName={large
+              ? 'inline-flex items-center justify-center px-9 py-5 bg-[#3E6E92] text-white text-lg font-semibold rounded-xl hover:bg-[#345c7a] transition-colors'
+              : 'inline-flex items-center justify-center px-7 py-3.5 bg-[#3E6E92] text-white text-base font-semibold rounded-xl hover:bg-[#345c7a] transition-colors'}
           />
         )}
       </div>

@@ -875,24 +875,6 @@ export function StoryDetailPage() {
                   </div>
                 )}
 
-                {/* Real, source-grounded Q&A — carried over from
-                    ImportedContent.faqs when this story was built (see
-                    buildStoryFromImport). Placed right under the video,
-                    same spot a reader looks for it after watching. */}
-                {story.faqs && story.faqs.length > 0 && (
-                  <section aria-labelledby="story-faq-heading">
-                    <h2 id="story-faq-heading" className="font-heading text-2xl font-semibold text-charcoal mb-5">Frequently asked</h2>
-                    <div className="flex flex-col gap-5">
-                      {story.faqs.map((f, i) => (
-                        <div key={i}>
-                          <p className="font-body font-semibold text-charcoal mb-1">{f.question}</p>
-                          <p className="font-body text-muted leading-relaxed">{f.answer}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-                )}
-
                 {story.carouselImages && story.carouselImages.length > 0 && (
                   <div>
                     <h2 className="font-heading text-2xl font-semibold text-charcoal mb-5">Carousel</h2>
@@ -1210,6 +1192,25 @@ export function StoryDetailPage() {
       <div className="pb-12 md:pb-16 flex flex-col gap-12">
         <InnerContainer>
           <div className="flex flex-col gap-12">
+
+            {/* Real, source-grounded Q&A — carried over from
+                ImportedContent.faqs when this story was built (see
+                buildStoryFromImport). Full-width here, same as the
+                founder's own FAQ below, instead of squeezed into the
+                2/3-width content column above. */}
+            {story.faqs && story.faqs.length > 0 && (
+              <section aria-labelledby="story-qa-heading">
+                <h2 id="story-qa-heading" className="font-heading text-2xl font-semibold text-charcoal mb-6">Frequently asked</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+                  {story.faqs.map((f, i) => (
+                    <div key={i}>
+                      <p className="font-body font-semibold text-charcoal mb-1">{f.question}</p>
+                      <p className="font-body text-muted leading-relaxed">{f.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Explore the Village — cross-founder, topic-matched content,
                 not a real relationship to this specific founder, so it's
