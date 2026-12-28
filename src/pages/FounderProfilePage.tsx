@@ -26,7 +26,7 @@ import { BusinessCard } from '../components/cards/BusinessCard'
 import { Badge } from '../components/ui/Badge'
 import { Avatar } from '../components/ui/Avatar'
 import { InnerContainer } from '../components/layout/PageContainer'
-import { AreYouThisFounderCTA, ClaimPitchBox, ClaimProfileBanner, PublishPitchBox, JoinCuloPitchBox } from '../components/ui/ClaimProfileBanner'
+import { AreYouThisFounderCTA, ClaimPitchBox, ClaimProfileBanner, PublishPitchBox } from '../components/ui/ClaimProfileBanner'
 import { VillageStatsCard } from '../widgets/VillageStatsCard'
 import { ExitIntentClaimPopup } from '../components/ui/ExitIntentClaimPopup'
 import { TrackedRecommendationLink } from '../components/ui/TrackedRecommendationLink'
@@ -712,9 +712,7 @@ export function FounderProfilePage() {
                   unclaimed case above, there's nothing left to "claim")
                   used to get no box here at all — see PublishPitchBox. */}
               {!isUnclaimedCurated && founder.userId && (
-                isOwnProfile
-                  ? <PublishPitchBox totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
-                  : <JoinCuloPitchBox />
+                <PublishPitchBox founder={founder} isOwnProfile={isOwnProfile} totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
               )}
             </div>
           </InnerContainer>
@@ -728,9 +726,7 @@ export function FounderProfilePage() {
       {hasRealStories && founder.userId && (
         <div className="pt-14 md:pt-16">
           <InnerContainer>
-            {isOwnProfile
-              ? <PublishPitchBox totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
-              : <JoinCuloPitchBox />}
+            <PublishPitchBox founder={founder} isOwnProfile={isOwnProfile} totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
           </InnerContainer>
         </div>
       )}
@@ -1065,6 +1061,19 @@ export function FounderProfilePage() {
           the "From Around the Web" section instead (see ClaimPitchBox
           above), not stacked here too. */}
       <ClaimProfileBanner founder={founder} />
+
+      {/* Same archive pitch box as higher up the page, repeated here right
+          above the footer for a claimed founder — the page can run long
+          (Stories, sidebar sections, related businesses/founders) before a
+          reader reaches the one further up, so it's worth one more chance
+          at the very end too. */}
+      {!isUnclaimedCurated && founder.userId && (
+        <div className="pb-14 md:pb-16">
+          <InnerContainer>
+            <PublishPitchBox founder={founder} isOwnProfile={isOwnProfile} totalImported={totalImportedCount} publishedCount={archivePublishedCount} />
+          </InnerContainer>
+        </div>
+      )}
 
     </main>
   )

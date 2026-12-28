@@ -10,7 +10,7 @@ import { formatLocationLabel } from '../../utils/location'
 // whole bio, for the sidebar "About the Founder" card on a story page. Falls
 // back to the full bio when there's no sentence-ending period to cut at
 // (an unusually short or punctuation-free bio shouldn't be swallowed whole).
-function firstSentence(bio: string): string {
+export function firstSentence(bio: string): string {
   const match = bio.match(/^.*?[.!?](?=\s|$)/)
   return match ? match[0] : bio
 }

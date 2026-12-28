@@ -1,18 +1,17 @@
 import { Link } from 'react-router-dom'
 import { getStories } from '../services/stories'
 import { getFounders, getFounder } from '../services/founders'
-import { getBusinesses, getBusiness } from '../services/businesses'
-import { getIdeas } from '../services/ideas'
+import { getBusiness } from '../services/businesses'
 import { getEvents } from '../services/events'
 import { CoverImage } from '../components/ui/CoverImage'
 import { Badge } from '../components/ui/Badge'
 import { Avatar } from '../components/ui/Avatar'
-import { BizLogo } from '../components/ui/BizLogo'
 import { SectionHeading } from '../components/layout/PageContainer'
 import { contentTypeLabel, formatDate } from '../utils/slugify'
 import { normalizeUrl } from '../utils/url'
 import { dailyRotatingPick } from '../utils/rotation'
 import { hasRealAvatar, hasRealCoverImage } from '../utils/realMedia'
+import { firstSentence } from '../components/cards/FounderCard'
 
 interface FeaturedWidgetProps {
   heading?: string
@@ -40,19 +39,6 @@ export function FeaturedWidget({
     ?? dailyRotatingPick(getStories({ publicOnly: true }).filter(hasRealCoverImage))
   const featuredFounder = dailyRotatingPick(getFounders({ publicOnly: true, featured: true }).filter(hasRealAvatar))
     ?? dailyRotatingPick(getFounders({ publicOnly: true }).filter(hasRealAvatar))
-  const featuredBusiness = dailyRotatingPick(getBusinesses({ publicOnly: true, featured: true }))
-    ?? dailyRotatingPick(getBusinesses({ publicOnly: true }))
-  const featuredIdea = dailyRotatingPick(getIdeas({ publicOnly: true, featured: true }))
-    ?? dailyRotatingPick(getIdeas({ publicOnly: true }))
-  // An Idea's own `description` is the raw extracted lesson fragment (e.g.
-  // "I realised this with my clients also!") — real, but reads as a random
-  // orphaned line without the article it came from. This box's whole job is
-  // to be a blog-summary card linking to the real article, so it links to
-  // and summarises the actual connected Story instead of the idea's own
-  // (much thinner) detail page.
-  const ideaStory = featuredIdea?.relatedStoryIds[0]
-    ? getStories({ publicOnly: true }).find(s => s.id === featuredIdea.relatedStoryIds[0])
-    : undefined
   const featuredEvent = dailyRotatingPick(getEvents({ featured: true }))
     ?? dailyRotatingPick(getEvents({}))
 
@@ -157,7 +143,7 @@ export function FeaturedWidget({
                 </div>
               </div>
               <p className="font-body text-sm text-muted leading-relaxed mb-3">
-                {featuredFounder.bio}
+                {firstSentence(featuredFounder.bio)}
               </p>
               <Link
                 to="/onboarding"
@@ -188,61 +174,28 @@ export function FeaturedWidget({
             </article>
           )}
 
-          {/* Idea of the Day */}
-          {featuredIdea && (
-            <article
-              className="group bg-secondary/5 border border-secondary/15 rounded-2xl p-5 hover:bg-secondary/8 transition-colors duration-200"
-              aria-label={`Idea of the Day: ${featuredIdea.title}`}
-            >
-              <p className="font-body text-xs font-semibold text-secondary uppercase tracking-widest mb-3">Idea of the Day</p>
-              <h3 className="font-heading text-base font-semibold text-charcoal leading-snug mb-2">
-                <Link to={ideaStory ? `/stories/${ideaStory.slug}` : `/ideas/${featuredIdea.slug}`} className="hover:text-secondary transition-colors focus:outline-none focus-visible:underline">
-                  {featuredIdea.title}
-                </Link>
-              </h3>
-              {ideaStory?.summary && (
-                <p className="font-body text-sm text-muted line-clamp-2">
-                  {ideaStory.summary}
-                </p>
-              )}
-            </article>
-          )}
+          {/* Was "Idea of the Day" (an Idea's own title + a summary pulled
+              from its related story) — on mobile this took a full card's
+              worth of space for something that wasn't essential to see.
+              Replaced with a plain CTA pill, same spot. */}
+          <Link
+            to="/onboarding"
+            className="inline-flex items-center justify-center text-sm font-semibold px-5 py-3 rounded-xl bg-secondary/10 text-secondary hover:bg-secondary/15 transition-colors text-center"
+          >
+            Structure your posts free →
+          </Link>
         </div>
 
-        {/* ── Bottom row: Business + Event ─────────────────────────────────── */}
-        {featuredBusiness && (
-          <article
-            className="group bg-surface rounded-2xl p-5 shadow-card hover:shadow-md transition-all duration-200"
-            aria-label={`Featured business: ${featuredBusiness.name}`}
-          >
-            <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-3">Featured Business</p>
-            <div className="flex items-start gap-3 mb-3">
-              <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-white ring-2 ring-border flex items-center justify-center p-1">
-                <BizLogo logo={featuredBusiness.logo} name={featuredBusiness.name} />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-heading text-base font-semibold text-charcoal leading-tight">
-                  <Link to={`/businesses/${featuredBusiness.slug}`} className="hover:text-primary transition-colors focus:outline-none focus-visible:underline">
-                    {featuredBusiness.name}
-                  </Link>
-                </h3>
-                <p className="font-body text-xs text-muted">{featuredBusiness.location.name} · {featuredBusiness.industry.name}</p>
-              </div>
-            </div>
-            <p className="font-body text-sm text-muted mb-3">{featuredBusiness.tagline}</p>
-            {featuredBusiness.offers[0] && (
-              <a
-                href={normalizeUrl(featuredBusiness.offers[0].ctaUrl)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-primary hover:text-[#9C4624] transition-colors"
-                aria-label={`${featuredBusiness.offers[0].ctaLabel} — ${featuredBusiness.name}`}
-              >
-                {featuredBusiness.offers[0].ctaLabel} →
-              </a>
-            )}
-          </article>
-        )}
+        {/* ── Bottom row: Event ─────────────────────────────────────────────── */}
+        {/* Was "Featured Business" (logo, tagline, offer link) — same
+            mobile-space reasoning as the Idea pill above. Replaced with a
+            plain CTA pill, same spot. */}
+        <Link
+          to="/join"
+          className="inline-flex items-center justify-center text-sm font-semibold px-5 py-3 rounded-xl bg-primary/10 text-primary hover:bg-primary/15 transition-colors text-center"
+        >
+          Join the Village free →
+        </Link>
 
         {featuredEvent && (
           <article

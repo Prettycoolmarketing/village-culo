@@ -5,6 +5,7 @@ import { getBusinessBySlug, updateBusiness } from './businesses'
 import { importedContentService, buildDraftImport, detectPlatform, youtubeThumbnailUrl } from './importedContent'
 import { importedContentToInput, villageContentIntelligenceService } from './villageIntelligence'
 import { buildStoryFromImport, publishStoryCore } from './publishStory'
+import { fetchYoutubeTranscript, generateTranscriptArticle } from './blogWriter'
 import type { WriteResult } from '../lib/entityStore'
 import { locations } from '../data/locations'
 import { industries, UNSET_INDUSTRY } from '../data/industries'
@@ -1030,6 +1031,43 @@ export async function importVIF(pkg: VillageImportPackage, options: VIFImportOpt
             contentIndex,
           )
 
+          // Best-effort: for a YouTube entry with no existing match, try to
+          // fetch its real caption track and write a genuine third-person
+          // article from it — same writer the dashboard's manual "Paste a
+          // transcript" box uses, just automatic. A video with captions off,
+          // or any failure along the way, just falls through to the normal
+          // generated description below; this must never break the batch.
+          let youtubeArticle: {
+            title?: string; subtitle?: string; description?: string
+            topics?: string[]; faqs?: { question: string; answer: string }[]; transcriptText: string
+          } | undefined
+          if (options.fetchYoutubeTranscripts && !existingMatch && detectPlatform(c.url) === 'youtube') {
+            try {
+              const { transcript } = await fetchYoutubeTranscript(c.url)
+              if (transcript && transcript.length > 200) {
+                const { result } = await generateTranscriptArticle({
+                  founderName: displayName,
+                  transcriptText: transcript,
+                  sourceUrl: c.url,
+                  platform: 'youtube',
+                  businessName: f.businesses?.[0]?.name,
+                })
+                if (result?.status === 'ready' && result.article) {
+                  youtubeArticle = {
+                    title: result.headline,
+                    subtitle: result.subtitle,
+                    description: result.article,
+                    topics: [result.primaryTopic, ...(result.secondaryTopics ?? [])].filter((t): t is string => !!t),
+                    faqs: result.faqs,
+                    transcriptText: transcript,
+                  }
+                }
+              }
+            } catch {
+              // Swallow — see comment above, this is best-effort per video.
+            }
+          }
+
           const item: ImportedContent = {
             ...draft,
             // An existing match keeps its own title/description exactly as
@@ -1038,8 +1076,12 @@ export async function importVIF(pkg: VillageImportPackage, options: VIFImportOpt
             // Culo-written article synced in by the editorial engine) is
             // the real content now; re-importing the same spreadsheet link
             // must never silently revert it.
-            title:      existingMatch ? draft.title : itemTitle,
-            description: existingMatch ? draft.description : (c.description || generatedItemBody || draft.description),
+            title:      existingMatch ? draft.title : (youtubeArticle?.title || itemTitle),
+            subtitle:   existingMatch ? draft.subtitle : (youtubeArticle?.subtitle ?? draft.subtitle),
+            description: existingMatch ? draft.description : (youtubeArticle?.description || c.description || generatedItemBody || draft.description),
+            transcriptText:   youtubeArticle?.transcriptText ?? draft.transcriptText,
+            transcriptSource: youtubeArticle ? 'youtube' : draft.transcriptSource,
+            faqs: youtubeArticle?.faqs?.length ? youtubeArticle.faqs : draft.faqs,
             // Re-derived from the URL every import, not just on first
             // insert — an existing row saved before a URL-shape fix (or
             // from before this ran at all) otherwise carries its missing
@@ -1050,7 +1092,7 @@ export async function importVIF(pkg: VillageImportPackage, options: VIFImportOpt
             businessId: contentBizId ?? (primaryBusinessId || undefined),
             status:     contentStatus,
             visibility: contentStatus === 'published' || contentStatus === 'featured' ? 'public' : 'private',
-            topics:     c.topics ?? [],
+            topics:     youtubeArticle?.topics?.length ? youtubeArticle.topics : (c.topics ?? []),
             locations:  c.locations ?? [],
             publishedAt: c.publishedAt,
             staffCreated: true,

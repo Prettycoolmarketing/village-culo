@@ -50,6 +50,49 @@ export function AreYouThisFounderCTA({ founder, initialLabel, initialClassName }
   )
 }
 
+// Same ask-first pattern as AreYouThisFounderCTA, for a CLAIMED founder's
+// public archive pitch box (PublishPitchBox) shown to a visitor who isn't
+// logged in as that founder — "Go to your dashboard" only means anything
+// if you actually are them, so a stranger gets asked first instead of
+// just being shown a dashboard link that isn't theirs.
+function AreYouThisOwnerCTA({ founder, initialLabel, initialClassName }: {
+  founder: Founder
+  initialLabel: string
+  initialClassName: string
+}) {
+  const [asked, setAsked] = useState(false)
+
+  if (!asked) {
+    return (
+      <button onClick={() => setAsked(true)} className={initialClassName}>
+        {initialLabel}
+      </button>
+    )
+  }
+
+  return (
+    <div className="bg-surface border border-border rounded-2xl p-5 max-w-md mx-auto">
+      <p className="font-body text-sm font-semibold text-charcoal mb-3">
+        Are you {founder.name}?
+      </p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link
+          to="/dashboard/import-content"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+        >
+          Yes, go to your dashboard
+        </Link>
+        <Link
+          to="/join"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3E6E92] text-white text-sm font-semibold rounded-xl hover:bg-[#345c7a] transition-colors"
+        >
+          No, join free
+        </Link>
+      </div>
+    </div>
+  )
+}
+
 // Shown on both a curated founder's own profile page (just above the
 // evidence strip) and on their auto-published articles (same spot, right
 // above the site footer) — a visitor reading the story is exactly the
@@ -185,36 +228,53 @@ export function JoinCuloPitchBox({ founder, large }: { founder?: Founder; large?
 // Terminology genuinely shifts once they've published at least one piece
 // (per direct product direction) — "keep going", not "get started", and
 // the free-quota line only makes sense before it's been used up.
-export function PublishPitchBox({ totalImported, publishedCount }: {
+export function PublishPitchBox({ founder, isOwnProfile, totalImported, publishedCount }: {
+  founder: Founder
+  isOwnProfile: boolean
   totalImported: number
   publishedCount: number
 }) {
   const remaining = Math.max(0, totalImported - publishedCount)
-  if (remaining === 0) return null
+  // The owner's own view is about what's left in THEIR queue — nothing
+  // left means nothing to nudge them about. The public-facing version
+  // (any other visitor) is a recruitment pitch built around what this
+  // founder has already uploaded, not their remaining queue, so it still
+  // has something worth showing even once they're fully published.
+  if (isOwnProfile && remaining === 0) return null
   const hasPublished = publishedCount > 0
 
   return (
     <div className="bg-charcoal rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center">
       <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-4">
-        {hasPublished ? 'Your archive' : 'Ready when you are'}
+        {isOwnProfile ? (hasPublished ? 'Your archive' : 'Ready when you are') : 'Ready when you are'}
       </p>
       <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-5 leading-tight max-w-xl mx-auto">
-        {hasPublished ? 'Keep publishing your archive' : 'Structure your content into web articles'}
+        {isOwnProfile && hasPublished ? 'Keep publishing your archive' : 'Structure your content into web articles'}
       </h2>
       <p className="font-body text-base text-white/70 leading-relaxed mb-8 max-w-xl mx-auto">
-        {hasPublished
-          ? `${remaining} more imported piece${remaining === 1 ? '' : 's'} ready to go — ${
-              publishedCount < FREE_ARCHIVE_PUBLISH ? 'still free' : 'optional upgrade to unlock the rest'
-            }.`
-          : `${remaining} imported piece${remaining === 1 ? '' : 's'} ready to go. Your first ${FREE_ARCHIVE_PUBLISH} articles are on us!`}
+        {!isOwnProfile
+          ? `${founder.name} has uploaded ${totalImported} piece${totalImported === 1 ? '' : 's'}. Your first ${FREE_ARCHIVE_PUBLISH} articles are on us!`
+          : hasPublished
+            ? `${remaining} more imported piece${remaining === 1 ? '' : 's'} ready to go — ${
+                publishedCount < FREE_ARCHIVE_PUBLISH ? 'still free' : 'optional upgrade to unlock the rest'
+              }.`
+            : `${remaining} imported piece${remaining === 1 ? '' : 's'} ready to go. Your first ${FREE_ARCHIVE_PUBLISH} articles are on us!`}
       </p>
       <div className="flex justify-center">
-        <Link
-          to="/dashboard/import-content"
-          className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
-        >
-          Go to your dashboard →
-        </Link>
+        {isOwnProfile ? (
+          <Link
+            to="/dashboard/import-content"
+            className="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+          >
+            Go to your dashboard →
+          </Link>
+        ) : (
+          <AreYouThisOwnerCTA
+            founder={founder}
+            initialLabel="Is this your archive?"
+            initialClassName="inline-flex items-center justify-center px-7 py-3.5 bg-primary text-white text-base font-semibold rounded-xl hover:bg-[#9C4624] transition-colors"
+          />
+        )}
       </div>
     </div>
   )

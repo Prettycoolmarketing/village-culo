@@ -713,6 +713,12 @@ export function DashboardBulkImportPage() {
             checked={options.autoPublishAsStories}
             onChange={v => setOptions(o => ({ ...o, autoPublishAsStories: v }))}
           />
+          <OptionToggle
+            label="Fetch YouTube transcripts and write real articles"
+            description="For each YouTube link in this batch, best-effort fetch the video's own captions and write a genuine article from it — same writer behind the dashboard's manual 'Paste a transcript' box, just automatic. A video with no captions just falls back to the normal generated description. Slower (one AI call per video) and off by default so the results get reviewed before anything goes live."
+            checked={options.fetchYoutubeTranscripts}
+            onChange={v => setOptions(o => ({ ...o, fetchYoutubeTranscripts: v }))}
+          />
           <div className="bg-white rounded-xl border border-[#E8E4DD] p-4 space-y-3">
             <p className="text-xs font-bold text-[#2D2A26]">Duplicate handling</p>
             <OptionToggle

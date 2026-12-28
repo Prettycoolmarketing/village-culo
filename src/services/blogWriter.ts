@@ -1458,6 +1458,21 @@ export async function generateTranscriptArticle(input: {
   return { result }
 }
 
+// Best-effort fetch of a YouTube video's own caption track — see
+// fetch-youtube-transcript for how (and why it can legitimately come back
+// empty: no captions, a page-structure change, etc). Used by the bulk VIF
+// import's "fetch YouTube transcripts" option to get real source material
+// for generateTranscriptArticle without staff pasting each one in by hand.
+export async function fetchYoutubeTranscript(url: string): Promise<{ transcript?: string; reason?: string; error?: string }> {
+  if (!isSupabaseConfigured || !supabase) return { error: 'Not available in this environment' }
+  const { data, error } = await supabase.functions.invoke<{ transcript: string | null; reason?: string }>(
+    'fetch-youtube-transcript', { body: { url } },
+  )
+  if (error) return { error: await functionErrorMessage(error, 'Transcript fetch failed.') }
+  if (!data) return { error: 'Transcript fetch returned nothing' }
+  return { transcript: data.transcript ?? undefined, reason: data.reason }
+}
+
 // "Reanalyse Q&A" — extracts real, grounded FAQ pairs from an already-
 // written article's own text, for pieces that predate this feature or
 // whose original transcript was never saved. Same edge function, faqs-only

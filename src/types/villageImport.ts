@@ -156,6 +156,17 @@ export interface VIFImportOptions {
   // title-and-URL with nothing else stays an ImportedContent-only embed
   // rather than becoming a thin, empty-looking article page.
   autoPublishAsStories: boolean
+  // For any YouTube content entry, best-effort fetch the video's own
+  // caption track and write a real third-person article from it via
+  // generate-transcript-article — the same writer behind the dashboard's
+  // manual "Paste a transcript" box, just automatic per-video instead of
+  // staff pasting it in one at a time. Silently falls back to the normal
+  // generated description when a video has no captions available; never
+  // blocks the rest of the batch. Off by default — it's a real AI call per
+  // video and the result should get a look before it's treated as the
+  // genuine article (see autoPublishAsStories for the separate decision
+  // about whether that then goes live automatically).
+  fetchYoutubeTranscripts: boolean
 }
 
 export const DEFAULT_IMPORT_OPTIONS: VIFImportOptions = {
@@ -179,6 +190,7 @@ export const DEFAULT_IMPORT_OPTIONS: VIFImportOptions = {
   overwriteDuplicates: false,
   skipDuplicates: true,
   autoPublishAsStories: true,
+  fetchYoutubeTranscripts: false,
 }
 
 // ─── Import result ────────────────────────────────────────────────────────────
