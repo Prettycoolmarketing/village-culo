@@ -118,8 +118,8 @@ export function FounderCard({ founder, business, variant = 'default', className 
           </div>
 
           {/* Bio */}
-          <p className="font-body text-sm text-muted leading-relaxed line-clamp-3 mb-3">
-            {founder.bio}
+          <p className="font-body text-sm text-muted leading-relaxed mb-3">
+            {firstSentence(founder.bio)}
           </p>
 
           {/* Meta row */}

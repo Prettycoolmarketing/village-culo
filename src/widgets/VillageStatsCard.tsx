@@ -20,13 +20,14 @@ function villageStats() {
   ]
 }
 
-export function VillageStatsCard({ className = '' }: { className?: string }) {
+export function VillageStatsCard({ className = '', size = 'md' }: { className?: string; size?: 'md' | 'lg' }) {
+  const isLg = size === 'lg'
   return (
     <aside
-      className={`flex flex-col gap-6 bg-surface/80 backdrop-blur-sm rounded-2xl p-6 border border-border shadow-md min-w-[180px] ${className}`}
+      className={`flex flex-col ${isLg ? 'gap-8 p-8 min-w-[220px]' : 'gap-6 p-6 min-w-[180px]'} bg-surface/80 backdrop-blur-sm rounded-2xl border border-border shadow-md ${className}`}
       aria-label="Village at a glance"
     >
-      <p className="font-body text-xs font-semibold text-muted uppercase tracking-widest">
+      <p className={`font-body font-semibold text-muted uppercase tracking-widest ${isLg ? 'text-sm' : 'text-xs'}`}>
         Village
       </p>
       {villageStats().map(stat => (
@@ -36,10 +37,10 @@ export function VillageStatsCard({ className = '' }: { className?: string }) {
           className="group flex flex-col"
           aria-label={`${stat.count} ${stat.label} in the Village`}
         >
-          <span className="font-heading text-3xl font-bold text-charcoal group-hover:text-primary transition-colors">
+          <span className={`font-heading font-bold text-charcoal group-hover:text-primary transition-colors ${isLg ? 'text-5xl' : 'text-3xl'}`}>
             {stat.count}
           </span>
-          <span className="font-body text-xs text-muted group-hover:text-primary transition-colors">
+          <span className={`font-body text-muted group-hover:text-primary transition-colors ${isLg ? 'text-sm' : 'text-xs'}`}>
             {stat.label}
           </span>
         </Link>

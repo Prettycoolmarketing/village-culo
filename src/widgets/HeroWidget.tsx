@@ -74,7 +74,8 @@ export function HeroWidget({ className = '' }: HeroWidgetProps) {
           </p>
 
           <p className="font-body text-lg md:text-xl text-muted leading-relaxed max-w-xl mb-6">
-            Join now and you'll be first in line to try our editing app for social media formatted posts, Culo Creatives in Canva launches!
+            Join now and you'll be first in line to try our editing app exclusively in Canva, Culo Creatives creates
+            social media posts with hooks and captions from your own words and raw footage.
           </p>
 
           <Link
@@ -173,7 +174,7 @@ export function HeroWidget({ className = '' }: HeroWidgetProps) {
         </div>
 
         {/* ── Floating stat strip — right side on large screens ─────────────── */}
-        <VillageStatsCard className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2" />
+        <VillageStatsCard size="lg" className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2" />
       </div>
 
       {/* ── Bottom fade into next section ────────────────────────────────────── */}

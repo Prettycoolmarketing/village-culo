@@ -4,6 +4,7 @@ import { usePageMeta } from '../utils/usePageMeta'
 import { StoryGrid }         from '../widgets/StoryGrid'
 import { FilterBar }         from '../components/ui/FilterBar'
 import { InnerContainer }    from '../components/layout/PageContainer'
+import { VillageStatsCard }  from '../widgets/VillageStatsCard'
 import { locations }         from '../data/locations'
 import { industries }        from '../data/industries'
 import { topics }            from '../data/topics'
@@ -89,6 +90,7 @@ export function StoriesPage() {
         aria-labelledby="stories-heading"
       >
         <InnerContainer>
+          <div className="lg:flex lg:gap-10 lg:items-center">
           <div className="max-w-2xl">
             <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-3">
               CULO Village
@@ -104,6 +106,8 @@ export function StoriesPage() {
               the Village is a permanent digital asset — connected to a founder, a business, a
               location and a set of ideas that continue creating value long after they're published.
             </p>
+          </div>
+          <VillageStatsCard className="hidden lg:flex flex-shrink-0" />
           </div>
         </InnerContainer>
       </section>
