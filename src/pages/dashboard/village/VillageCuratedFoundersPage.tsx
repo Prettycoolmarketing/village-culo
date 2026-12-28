@@ -242,7 +242,7 @@ export function VillageCuratedFoundersPage() {
   // two tables its own content depends on before it lets itself render
   // real data, instead of trusting whatever the global sync happened to
   // have landed already.
-  const [dataReady, setDataReady] = useState(false)
+  const [dataReady, setDataReady] = useState(() => getFounders().length > 0)
   // pullVisibleRows now reports success/failure instead of silently
   // leaving a stale cache in place on error (see entityStore.ts) — surface
   // that here rather than rendering the list as if it's current when it
@@ -251,7 +251,14 @@ export function VillageCuratedFoundersPage() {
   const [sessionExpired, setSessionExpired] = useState(false)
   const [syncAttempt, setSyncAttempt] = useState(0)
   useEffect(() => {
-    setDataReady(false)
+    // Only blank the whole page for a genuine cold load (nothing cached
+    // yet). Confirmed real: every mount — including a remount from
+    // something as ordinary as React re-evaluating this lazy route after
+    // a publish/curate action elsewhere — re-ran this unconditionally,
+    // replacing the entire founders list with "Loading founders…" even
+    // though the cache already had a perfectly good copy to keep showing
+    // while the resync happened quietly underneath it.
+    if (getFounders().length === 0) setDataReady(false)
     setSessionExpired(false)
     void (async () => {
       // Confirmed real: a long-idle tab's access token can go stale without
