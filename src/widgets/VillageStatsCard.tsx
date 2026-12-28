@@ -37,7 +37,7 @@ export function VillageStatsCard({ className = '', size = 'md' }: { className?: 
           className="group flex flex-col"
           aria-label={`${stat.count} ${stat.label} in the Village`}
         >
-          <span className={`font-heading font-bold text-charcoal group-hover:text-primary transition-colors ${isLg ? 'text-5xl' : 'text-3xl'}`}>
+          <span className={`font-heading font-bold text-charcoal group-hover:text-primary transition-colors ${isLg ? 'text-5xl mb-1.5' : 'text-3xl mb-1'}`}>
             {stat.count}
           </span>
           <span className={`font-body text-muted group-hover:text-primary transition-colors ${isLg ? 'text-sm' : 'text-xs'}`}>
