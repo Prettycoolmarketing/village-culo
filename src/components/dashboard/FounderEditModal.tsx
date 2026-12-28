@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, forwardRef, useImperativeHandle } from 're
 import { Link } from 'react-router-dom'
 import type { Founder } from '../../types'
 import type { ImportedContent, ImportedContentStatus } from '../../types/importedContent'
-import { updateFounder, getFounder, deleteFounder } from '../../services/founders'
+import { updateFounder, getFounder, deleteFounder, uniqueFounderSlug } from '../../services/founders'
 import { getBusiness, deleteBusiness } from '../../services/businesses'
 import { relationshipService } from '../../services/relationships'
 import { importedContentService, buildDraftImport } from '../../services/importedContent'
@@ -1275,9 +1275,16 @@ const ProfileTab = forwardRef<ProfileTabHandle, { founder: Founder; onSaved: (f:
     // an unrelated field (location, a social link) must not lock research
     // out of ever writing a bio for this founder.
     const bioManuallySet = founder.bioManuallySet || trimmedBio !== founder.bio
+    const trimmedName = name.trim() || founder.name
+    // A curated founder's slug is seeded once from whatever placeholder
+    // name they came in with (e.g. "livii") — if staff later correct the
+    // real name before publishing, the slug must follow it, or the
+    // founder ends up published at a URL that no longer matches their name.
+    const nextSlug = trimmedName !== founder.name ? uniqueFounderSlug(trimmedName, founder.id) : founder.slug
     const next: Founder = {
       ...founder,
-      name: name.trim() || founder.name,
+      name: trimmedName,
+      slug: nextSlug,
       bio: trimmedBio,
       bioManuallySet,
       location, industry,
