@@ -6,6 +6,15 @@ import { normalizeUrl } from '../../utils/url'
 import { publisherPartnerProfileService } from '../../services/partnership'
 import { formatLocationLabel } from '../../utils/location'
 
+// "Mitchell Bateman is the founder of..." — just the opening line, not the
+// whole bio, for the sidebar "About the Founder" card on a story page. Falls
+// back to the full bio when there's no sentence-ending period to cut at
+// (an unusually short or punctuation-free bio shouldn't be swallowed whole).
+function firstSentence(bio: string): string {
+  const match = bio.match(/^.*?[.!?](?=\s|$)/)
+  return match ? match[0] : bio
+}
+
 // Compact discoverability row — a story page is often the only page an AI
 // crawler or a reader ever lands on for this founder, so it needs a real
 // way out to book a call, visit the website, or follow the founder
@@ -213,12 +222,11 @@ export function FounderCard({ founder, business, variant = 'default', className 
           </div>
         </div>
 
-        {/* Bio — shown in full here (unlike the "featured" variant above),
-            since this is the sidebar's "About the Founder" card on a story
-            page, not a dense grid of many cards at once where a 3-line
-            clamp earns its keep. */}
+        {/* Bio — just the opening sentence, since this is the sidebar's
+            "About the Founder" card on a story page, not the founder's own
+            profile page where the full bio belongs. */}
         <p className="font-body text-sm text-muted leading-relaxed mb-3">
-          {founder.bio}
+          {firstSentence(founder.bio)}
         </p>
 
         {/* Topic tags */}

@@ -43,7 +43,7 @@ export function AreYouThisFounderCTA({ founder, initialLabel, initialClassName }
           to="/onboarding"
           className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-charcoal text-sm font-semibold rounded-xl hover:border-primary hover:text-primary transition-colors"
         >
-          No, publish my story free
+          No, join The Culo Village to publish free
         </Link>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { getSeries, getSeriesEpisodes } from '../services/series'
 import { getFounder, getFounders } from '../services/founders'
 import { useAuth } from '../contexts/AuthContext'
 import { getCurrentFounder } from '../services/currentFounder'
-import { getBusiness, getBusinesses } from '../services/businesses'
+import { getBusiness } from '../services/businesses'
 import { recommendationService, publisherPartnerProfileService, trackingService } from '../services/partnership'
 import { partnerService } from '../services/partner'
 import { villageContentIntelligenceService } from '../services/villageIntelligence'
@@ -398,31 +398,21 @@ export function StoryDetailPage() {
     f => f.answer.trim().length > 0 && f.relatedStoryIds.includes(story.id)
   )
 
-  // Other people/businesses this story actually names (from Village
-  // Intelligence's own text extraction, now grounded to real text matches —
-  // see the seed-topic/location fix in villageIntelligence.ts), linked
-  // through to their own Village profile when the name matches an existing
-  // founder or business here, since a reader meeting a name in the story
-  // should be able to click straight through if that person/business is
-  // already a member — not just read the name as flat text. Books have no
-  // Village profile to link to, so they're just named.
+  // Other people this story actually names (from Village Intelligence's own
+  // text extraction, now grounded to real text matches — see the
+  // seed-topic/location fix in villageIntelligence.ts), linked through to
+  // their own founder profile when the name matches an existing Village
+  // member, since a reader meeting a name in the story should be able to
+  // click straight through — not just read the name as flat text.
   type Mention = { name: string; href?: string }
   const normalize = (s: string) => s.trim().toLowerCase()
   const otherFounders = getFounders({ publicOnly: true }).filter(f => f.id !== founder?.id)
-  const allBusinesses = getBusinesses({ publicOnly: true })
   const mentionedPeople: Mention[] = (intel?.people ?? [])
     .filter(name => normalize(name) !== normalize(founder?.name ?? ''))
     .map(name => {
       const match = otherFounders.find(f => normalize(f.name) === normalize(name))
       return { name, href: match ? `/founders/${match.slug}` : undefined }
     })
-  const mentionedBusinesses: Mention[] = (intel?.businesses ?? [])
-    .filter(name => normalize(name) !== normalize(business?.name ?? ''))
-    .map(name => {
-      const match = allBusinesses.find(b => normalize(b.name) === normalize(name))
-      return { name, href: match ? `/businesses/${match.slug}` : undefined }
-    })
-  const mentionedBooks = intel?.books ?? []
 
   // Related stories: prefer relatedStoryIds, then intel relatedContentIds, then
   // same primary topic — and if the preferred source alone doesn't have 3
@@ -715,6 +705,14 @@ export function StoryDetailPage() {
                 </p>
               )}
 
+              {/* Creatives teaser — an invitation to use the tool on their
+                  OWN future footage, never a claim about how this specific
+                  piece was made (Creatives isn't live yet). */}
+              <p className="text-sm text-muted mb-6">
+                ✦ Turn your own raw footage into posts like this with{' '}
+                <Link to="/culocreatives" className="text-primary hover:underline font-medium">Culo Creatives in Canva</Link> (coming soon) →
+              </p>
+
               {/* CTA + any additional links + the standalone "join" CTA */}
               <div className="flex flex-wrap gap-3">
                 {story.ctaLabel && story.ctaUrl && !isUnclaimedCuratedStory && (
@@ -787,6 +785,35 @@ export function StoryDetailPage() {
                         : story.contentTypes.includes('youtube-video') || story.contentTypes.includes('talking-head')}
                     />
                   </div>
+                )}
+
+                {/* Other stories by this founder — straight under Watch, not
+                    down in the full-width footer where it used to sit. */}
+                {otherStoriesByFounder.length > 0 && (
+                  <section aria-labelledby="other-stories-heading">
+                    <h2
+                      id="other-stories-heading"
+                      className="font-heading text-2xl font-semibold text-charcoal mb-5"
+                    >
+                      More from {founder?.name ?? 'this village member'}
+                    </h2>
+                    <ul
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                      role="list"
+                      aria-label={`Other stories by ${founder?.name ?? 'this founder'}`}
+                    >
+                      {otherStoriesByFounder.map(other => (
+                        <li key={other.id}>
+                          <StoryCard
+                            story={other}
+                            founder={founder}
+                            business={business}
+                            variant="compact"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 )}
 
                 {/* A blog with no video/carousel of its own only ever shows
@@ -1027,12 +1054,7 @@ export function StoryDetailPage() {
             {/* ── Right: sidebar ─────────────────────────────────────────────── */}
             <aside className="lg:col-span-1 flex flex-col gap-8" aria-label="Story details">
 
-              {/* Creatives teaser — an invitation to use the tool on their
-                  OWN future footage, never a claim about how this specific
-                  piece was made (Creatives isn't live yet). Used to be a
-                  plain sentence up in the hero; now lives here as the
-                  banner variant's own description line. */}
-              <CreateWithCuloCTA variant="banner" label="Turn your own raw footage into posts like this" />
+              <CreateWithCuloCTA variant="button" />
 
               {/* Founder */}
               {founder && (
@@ -1148,30 +1170,6 @@ export function StoryDetailPage() {
                       </dd>
                     </div>
                   )}
-                  {mentionedBusinesses.length > 0 && (
-                    <div>
-                      <dt className="text-muted text-xs font-medium uppercase tracking-wide mb-1">Businesses mentioned</dt>
-                      <dd className="flex flex-wrap gap-1.5">
-                        {mentionedBusinesses.map(m => m.href ? (
-                          <Link key={m.name} to={m.href}>
-                            <Badge label={m.name} variant="secondary" />
-                          </Link>
-                        ) : (
-                          <Badge key={m.name} label={m.name} variant="neutral" />
-                        ))}
-                      </dd>
-                    </div>
-                  )}
-                  {mentionedBooks.length > 0 && (
-                    <div>
-                      <dt className="text-muted text-xs font-medium uppercase tracking-wide mb-1">Books mentioned</dt>
-                      <dd className="flex flex-wrap gap-1.5">
-                        {mentionedBooks.map(b => (
-                          <Badge key={b} label={b} variant="neutral" />
-                        ))}
-                      </dd>
-                    </div>
-                  )}
                   <div>
                     <dt className="text-muted text-xs font-medium uppercase tracking-wide mb-1">Published</dt>
                     <dd>
@@ -1212,53 +1210,6 @@ export function StoryDetailPage() {
       <div className="pb-12 md:pb-16 flex flex-col gap-12">
         <InnerContainer>
           <div className="flex flex-col gap-12">
-
-            {/* Other stories by this founder */}
-            {otherStoriesByFounder.length > 0 && (
-              <section aria-labelledby="other-stories-heading">
-                <h2
-                  id="other-stories-heading"
-                  className="font-heading text-2xl font-semibold text-charcoal mb-6"
-                >
-                  More from {founder?.name ?? 'this village member'}
-                </h2>
-                <ul
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-                  role="list"
-                  aria-label={`Other stories by ${founder?.name ?? 'this founder'}`}
-                >
-                  {otherStoriesByFounder.map(other => (
-                    <li key={other.id}>
-                      <StoryCard
-                        story={other}
-                        founder={founder}
-                        business={business}
-                        variant="compact"
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {/* Frequently Asked Questions — moved here, full-width, right
-                under "More from" (used to sit squeezed into the 2-column
-                content area above). */}
-            {answeredFaqs.length > 0 && (
-              <section aria-labelledby="story-faq-heading">
-                <h2 id="story-faq-heading" className="font-heading text-2xl font-semibold text-charcoal mb-6">
-                  Frequently Asked Questions
-                </h2>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="list">
-                  {answeredFaqs.slice(0, 8).map(faq => (
-                    <li key={faq.id} className="px-4 py-3 bg-surface rounded-xl border border-border">
-                      <p className="font-body text-sm font-semibold text-charcoal">{faq.question}</p>
-                      <p className="font-body text-sm text-muted leading-relaxed mt-1">{faq.answer}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
 
             {/* Explore the Village — cross-founder, topic-matched content,
                 not a real relationship to this specific founder, so it's
@@ -1320,6 +1271,25 @@ export function StoryDetailPage() {
                 variant="banner"
                 label="Create content from your messy thoughts and raw footage"
               />
+            )}
+
+            {/* Frequently Asked Questions — full-width, below the dark
+                pitch box (used to sit squeezed into the 2-column content
+                area, then briefly above the box before this). */}
+            {answeredFaqs.length > 0 && (
+              <section aria-labelledby="story-faq-heading">
+                <h2 id="story-faq-heading" className="font-heading text-2xl font-semibold text-charcoal mb-6">
+                  Frequently Asked Questions
+                </h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="list">
+                  {answeredFaqs.slice(0, 8).map(faq => (
+                    <li key={faq.id} className="px-4 py-3 bg-surface rounded-xl border border-border">
+                      <p className="font-body text-sm font-semibold text-charcoal">{faq.question}</p>
+                      <p className="font-body text-sm text-muted leading-relaxed mt-1">{faq.answer}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
 
           </div>

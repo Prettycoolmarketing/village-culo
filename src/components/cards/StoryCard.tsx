@@ -174,25 +174,30 @@ export function StoryCard({
 
   // ─── Compact variant — for sidebars, related content ───────────────────────
   if (variant === 'compact') {
+    // No real thumbnail of its own (just the generic Culo brand cover, or no
+    // cover at all) — shows as plain text with no image rather than the same
+    // generic badge-like logo repeated on every card with nothing to show.
+    const hasRealCover = !!story.coverImage && !story.coverImage.includes('/placeholders/') && story.coverImage !== '/assets/culo-brand-cover.png'
     return (
       <article
         className={`group flex gap-3 bg-surface rounded-xl p-3 shadow-card hover:shadow-md transition-all duration-200 ${className}`}
         aria-label={`Story: ${story.title}`}
       >
-        <Link
-          to={storyUrl}
-          className={`flex-shrink-0 rounded-lg overflow-hidden ${isLandscapeCover ? 'w-28 h-16' : 'w-20 h-20'}`}
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          <CoverImage
-            fallbackSrc="/placeholders/village-story.svg"
-            src={story.coverImage}
-            alt=""
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
-          />
-        </Link>
+        {hasRealCover && (
+          <Link
+            to={storyUrl}
+            className={`flex-shrink-0 rounded-lg overflow-hidden ${isLandscapeCover ? 'w-28 h-16' : 'w-20 h-20'}`}
+            tabIndex={-1}
+            aria-hidden="true"
+          >
+            <CoverImage
+              src={story.coverImage}
+              alt=""
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </Link>
+        )}
         <div className="flex flex-col justify-between min-w-0 flex-1">
           <div>
             {story.contentTypes.length > 0 && (
