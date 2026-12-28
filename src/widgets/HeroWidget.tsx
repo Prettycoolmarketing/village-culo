@@ -174,7 +174,7 @@ export function HeroWidget({ className = '' }: HeroWidgetProps) {
         </div>
 
         {/* ── Floating stat strip — right side on large screens ─────────────── */}
-        <VillageStatsCard size="lg" className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2" />
+        <VillageStatsCard size="lg" className="hidden lg:flex absolute right-8 top-[34%] -translate-y-1/2" />
       </div>
 
       {/* ── Bottom fade into next section ────────────────────────────────────── */}
