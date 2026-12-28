@@ -563,10 +563,8 @@ export function StoryDetailPage() {
                 </p>
               )}
 
-              {/* Meta row + discovery CTAs — on one line on larger screens,
-                  CTAs aligned to the same row as the publishing date. */}
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-body text-muted">
+              {/* Meta row */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-body text-muted mb-6">
                 {founder && isUnclaimedCuratedStory ? (
                   <Link
                     to={`/founders/${founder.slug}`}
@@ -632,22 +630,21 @@ export function StoryDetailPage() {
 
               {/* Discovery CTAs — connect with the founder, or get your own
                   work published here. */}
-              <div className="flex flex-wrap gap-3 flex-shrink-0">
+              <div className="flex flex-wrap gap-3 mb-6">
                 {founder && (
                   <Link
                     to={`/founders/${founder.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-base font-semibold text-charcoal hover:border-primary hover:text-primary transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-sm font-semibold text-charcoal hover:border-primary hover:text-primary transition-colors"
                   >
                     Connect with {founder.name.split(' ')[0]} →
                   </Link>
                 )}
                 <Link
                   to="/join"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-white text-base font-semibold hover:bg-[#9C4624] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors"
                 >
                   Feature in The Culo Village →
                 </Link>
-              </div>
               </div>
 
               {/* Topic badges */}
@@ -1178,7 +1175,7 @@ export function StoryDetailPage() {
             {story.faqs && story.faqs.length > 0 && (
               <section aria-labelledby="story-qa-heading">
                 <h2 id="story-qa-heading" className="font-heading text-2xl font-semibold text-charcoal mb-6">Frequently asked</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+                <div className="flex flex-col gap-6">
                   {story.faqs.map((f, i) => (
                     <div key={i}>
                       <p className="font-body font-semibold text-charcoal mb-1">{f.question}</p>
