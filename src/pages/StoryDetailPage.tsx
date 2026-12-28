@@ -12,7 +12,7 @@ import { recommendationService, publisherPartnerProfileService, trackingService 
 import { partnerService } from '../services/partner'
 import { villageContentIntelligenceService } from '../services/villageIntelligence'
 import { getFeaturedIn } from '../services/relationships'
-import { importedContentService, PLATFORM_LABELS, detectPlatform } from '../services/importedContent'
+import { importedContentService, detectPlatform } from '../services/importedContent'
 import { FeaturedInSection } from '../components/ui/FeaturedInSection'
 import { ReelContent } from '../components/ui/ReelContent'
 import { applyInlineLinks, type AffiliateLink } from '../utils/affiliateLinks'
@@ -563,8 +563,10 @@ export function StoryDetailPage() {
                 </p>
               )}
 
-              {/* Meta row */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-body text-muted mb-6">
+              {/* Meta row + discovery CTAs — on one line on larger screens,
+                  CTAs aligned to the same row as the publishing date. */}
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-body text-muted">
                 {founder && isUnclaimedCuratedStory ? (
                   <Link
                     to={`/founders/${founder.slug}`}
@@ -630,21 +632,22 @@ export function StoryDetailPage() {
 
               {/* Discovery CTAs — connect with the founder, or get your own
                   work published here. */}
-              <div className="flex flex-wrap gap-3 mb-6">
+              <div className="flex flex-wrap gap-3 flex-shrink-0">
                 {founder && (
                   <Link
                     to={`/founders/${founder.slug}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-sm font-semibold text-charcoal hover:border-primary hover:text-primary transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-base font-semibold text-charcoal hover:border-primary hover:text-primary transition-colors"
                   >
                     Connect with {founder.name.split(' ')[0]} →
                   </Link>
                 )}
                 <Link
                   to="/join"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#9C4624] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-white text-base font-semibold hover:bg-[#9C4624] transition-colors"
                 >
                   Feature in The Culo Village →
                 </Link>
+              </div>
               </div>
 
               {/* Topic badges */}
@@ -655,31 +658,6 @@ export function StoryDetailPage() {
                   </Link>
                 ))}
               </div>
-
-              {/* Original source attribution. For an unclaimed curated
-                  founder, "Originally published on X by [them]" reads as
-                  the founder actively cross-posting their own writing,
-                  which isn't true until they've claimed the profile — so
-                  that phrasing (and the author credit) stays hidden for
-                  those, but the source link itself always shows: this
-                  article cites real facts from that source, and the
-                  reader should always be able to trace them back to it,
-                  claimed or not. Per direct product direction
-                  (2026-11-17). */}
-              {sourceImport && (
-                <p className="text-sm text-muted mb-6">
-                  {isUnclaimedCuratedStory ? 'Source: ' : 'Originally published on '}
-                  <a
-                    href={normalizeUrl(sourceImport.originalUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline font-medium"
-                  >
-                    {PLATFORM_LABELS[sourceImport.sourcePlatform] ?? sourceImport.sourcePlatform}
-                  </a>
-                  {!isUnclaimedCuratedStory && sourceImport.originalAuthor ? ` by ${sourceImport.originalAuthor}` : ''}.
-                </p>
-              )}
 
               {/* Repeated, consistent context across every article — same
                   few words every time, deliberately, so a reader (or an AI
@@ -692,11 +670,10 @@ export function StoryDetailPage() {
                   unlike a meta tag. */}
               {isUnclaimedCuratedStory ? (
                 <p className="text-sm text-muted mb-6">
-                  This story is part of{' '}
+                  CULO researched this founder's content to preserve human intelligence. Join{' '}
                   <Link to="/how-culo-works" className="text-primary hover:underline font-medium">The Culo Village</Link>
-                  {' '}— we research and publish founders' stories as free web articles to help their work get found,
-                  on Google and by the AI tools people search with now. If this is you, claim it free and we'll
-                  keep publishing yours too.
+                  {' '}— import your previous posts and we'll restructure them into web articles to improve your
+                  digital footprint.
                 </p>
               ) : (
                 <p className="text-sm text-muted mb-6">
