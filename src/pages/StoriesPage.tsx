@@ -103,9 +103,8 @@ export function StoriesPage() {
               Stories
             </h1>
             <p className="font-body text-lg text-muted leading-relaxed mb-6">
-              Real founder experiences transformed into blogs, reels and carousels. Every story in
-              the Village is a permanent digital asset — connected to a founder, a business, a
-              location and a set of ideas that continue creating value long after they're published.
+              Founder's posts transformed from social media platforms into articles linking back to
+              their orginal source for a better digital footprint.
             </p>
             <JoinCuloPitchBox />
           </div>
