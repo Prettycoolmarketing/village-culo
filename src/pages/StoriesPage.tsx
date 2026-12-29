@@ -104,7 +104,7 @@ export function StoriesPage() {
             </h1>
             <p className="font-body text-lg text-muted leading-relaxed mb-6">
               Founder's posts transformed from social media platforms into articles linking back to
-              their orginal source for a better digital footprint.
+              their original source for a better digital footprint.
             </p>
             <JoinCuloPitchBox />
           </div>
