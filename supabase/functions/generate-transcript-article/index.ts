@@ -149,7 +149,7 @@ Return ONLY a JSON object, no other text, in exactly this shape:
 // time. Keeps the one commercial mention in every article consistent and
 // understated, rather than risking the AI drifting toward a sales pitch
 // mid-article (exactly what EDITORIAL LOGIC #3 forbids inside the body).
-const CTA = `\n\nHave a story like this? Join The Culo Village and publish it free — with Culo Creatives (coming soon) making it even easier.`
+const CTA = `\n\nWant your story published? Join The Culo Village and structure your posts into web articles free, with Culo Creatives in Canva (coming soon) to make editing raw footage from your own insights easier!`
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS_HEADERS })
