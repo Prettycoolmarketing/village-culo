@@ -1124,6 +1124,17 @@ export async function importVIF(pkg: VillageImportPackage, options: VIFImportOpt
           // read as a genuine article — see MIN_AUTO_PUBLISH_DESCRIPTION_LENGTH.
           if (
             options.autoPublishAsStories &&
+            // Confirmed real, live: re-running the same import batch (a
+            // retry after a partial failure, or staff just running it
+            // again) found this exact content row via existingContentByUrl
+            // above, already carrying a relatedStoryId from the first run —
+            // but nothing here checked for that before calling
+            // buildStoryFromImport + publishStoryCore again, so every
+            // re-run minted a brand new Story with a fresh id, landing as
+            // a "-2" duplicate of the one already published (Amelia and
+            // Olivia Ferney's duplicate stories, and the double-published
+            // Huberman supplements piece, all this exact bug).
+            !item.relatedStoryId &&
             (contentStatus === 'published' || contentStatus === 'featured') &&
             (item.description?.trim().length ?? 0) >= MIN_AUTO_PUBLISH_DESCRIPTION_LENGTH
           ) {
