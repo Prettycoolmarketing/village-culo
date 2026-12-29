@@ -5,6 +5,7 @@ import { StoryGrid }         from '../widgets/StoryGrid'
 import { FilterBar }         from '../components/ui/FilterBar'
 import { InnerContainer }    from '../components/layout/PageContainer'
 import { VillageStatsCard }  from '../widgets/VillageStatsCard'
+import { JoinCuloPitchBox }  from '../components/ui/ClaimProfileBanner'
 import { locations }         from '../data/locations'
 import { industries }        from '../data/industries'
 import { topics }            from '../data/topics'
@@ -90,7 +91,7 @@ export function StoriesPage() {
         aria-labelledby="stories-heading"
       >
         <InnerContainer>
-          <div className="lg:flex lg:gap-10 lg:items-center">
+          <div className="lg:flex lg:gap-10 lg:justify-between lg:items-center">
           <div className="max-w-2xl">
             <p className="font-body text-xs font-semibold text-primary uppercase tracking-widest mb-3">
               CULO Village
@@ -101,11 +102,12 @@ export function StoriesPage() {
             >
               Stories
             </h1>
-            <p className="font-body text-lg text-muted leading-relaxed">
+            <p className="font-body text-lg text-muted leading-relaxed mb-6">
               Real founder experiences transformed into blogs, reels and carousels. Every story in
               the Village is a permanent digital asset — connected to a founder, a business, a
               location and a set of ideas that continue creating value long after they're published.
             </p>
+            <JoinCuloPitchBox />
           </div>
           <VillageStatsCard className="hidden lg:flex flex-shrink-0" />
           </div>

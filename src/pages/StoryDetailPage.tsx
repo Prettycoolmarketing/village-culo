@@ -12,7 +12,7 @@ import { recommendationService, publisherPartnerProfileService, trackingService 
 import { partnerService } from '../services/partner'
 import { villageContentIntelligenceService } from '../services/villageIntelligence'
 import { getFeaturedIn } from '../services/relationships'
-import { importedContentService, detectPlatform } from '../services/importedContent'
+import { importedContentService, detectPlatform, generateEmbedUrl } from '../services/importedContent'
 import { FeaturedInSection } from '../components/ui/FeaturedInSection'
 import { ReelContent } from '../components/ui/ReelContent'
 import { applyInlineLinks, type AffiliateLink } from '../utils/affiliateLinks'
@@ -30,7 +30,7 @@ import { InnerContainer }   from '../components/layout/PageContainer'
 import { ClaimProfileBanner, JoinCuloPitchBox } from '../components/ui/ClaimProfileBanner'
 import { contentTypeLabel, formatDate } from '../utils/slugify'
 import type { ContentType, Story } from '../types'
-import { normalizeUrl, isDirectAudioUrl } from '../utils/url'
+import { normalizeUrl, isDirectAudioUrl, isDirectVideoUrl } from '../utils/url'
 import { formatLocationLabel } from '../utils/location'
 
 const DISCLOSURE_TYPE_LABELS: Record<string, string> = {
@@ -333,6 +333,18 @@ export function StoryDetailPage() {
       // isn't on a watch page" for every one of them. This is the fix:
       // declares the embed as the page's actual video, same pattern
       // Google's own docs use for an Article/VideoObject combo.
+      //
+      // Still flagged "Video isn't on a watch page" afterwards and kept
+      // climbing (76 affected pages and rising) — confirmed real, live:
+      // embedUrl was set to story.reelUrl exactly as stored, which for a
+      // YouTube/Vimeo/TikTok link is the plain watch/share URL
+      // (youtube.com/watch?v=...), not an actual embeddable player URL.
+      // schema.org requires embedUrl to be a URL a player can be loaded
+      // from — the same youtube.com/embed/<id> conversion ReelContent
+      // already does to build its own <iframe>, just never reused here. A
+      // directly uploaded file (Supabase storage mp4) has no "embed"
+      // concept at all; schema.org's answer for that case is contentUrl,
+      // the actual playable file, not embedUrl.
       ...(effectiveReelUrl ? {
         video: {
           '@type': 'VideoObject',
@@ -347,7 +359,9 @@ export function StoryDetailPage() {
           // parse of a bare date plus toISOString() gives a full, valid,
           // explicitly-timezoned value with no new data needed.
           uploadDate: new Date(story.createdAt).toISOString(),
-          embedUrl: effectiveReelUrl,
+          ...(isDirectVideoUrl(effectiveReelUrl)
+            ? { contentUrl: effectiveReelUrl }
+            : { embedUrl: generateEmbedUrl(effectiveReelUrl, detectPlatform(effectiveReelUrl)) ?? effectiveReelUrl }),
         },
       } : {}),
     }
