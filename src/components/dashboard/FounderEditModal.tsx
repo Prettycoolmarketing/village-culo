@@ -748,20 +748,14 @@ function ArticleRow({ item, founder, onChanged, editorialItem, onEditorialChange
 function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImported: () => void }) {
   const [url, setUrl] = useState('')
   const [transcript, setTranscript] = useState('')
-  // Confirmed real bug: this used to always send founder.name as the
-  // article's subject — the profile this box happens to be pasted under.
-  // That's only correct when the founder IS the person speaking. For
-  // interview-show content (e.g. School of Hard Knocks, where James/Jack/
-  // Josh are the HOSTS, not the guest), it silently told the writer the
-  // host was the subject, producing an article that attributed the guest's
-  // own facts and story to the host instead (confirmed real: a veteran-fund
-  // founder's whole story got attributed to James Dumoulin). Defaults to
-  // "not this founder's own interview" — staff must say explicitly, and an
-  // unnamed guest stays unnamed (passed as undefined, not silently swapped
-  // for the host) rather than defaulting to someone it demonstrably isn't.
-  const [isOwnInterview, setIsOwnInterview] = useState(false)
-  const [subjectName, setSubjectName] = useState('')
-  const [subjectBusiness, setSubjectBusiness] = useState('')
+  // A curated founder profile is now built per person featured, not per
+  // show/host — so the account this box is pasted under is always the
+  // article's real subject. These two fields are context only, for the
+  // other voice in the transcript (the podcast host asking the questions),
+  // so the AI can recognise and exclude them instead of risking crediting
+  // the founder's own story to whoever happens to also be talking.
+  const [hostName, setHostName] = useState('')
+  const [hostBusiness, setHostBusiness] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
@@ -787,11 +781,13 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
         businessId: founder.businessId,
       }
       const { result, error: genError } = await generateTranscriptArticle({
-        founderName: isOwnInterview ? founder.name : subjectName.trim(),
+        founderName: founder.name,
         transcriptText: sourceText,
         sourceUrl: url.trim(),
         platform: item.sourcePlatform,
-        businessName: isOwnInterview ? founder.selfStatedBusinessName : (subjectBusiness.trim() || undefined),
+        businessName: founder.selfStatedBusinessName,
+        hostName: hostName.trim() || undefined,
+        hostBusiness: hostBusiness.trim() || undefined,
       })
       if (genError) {
         await importedContentService.upsert(item)
@@ -817,9 +813,8 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
       }
       setUrl('')
       setTranscript('')
-      setIsOwnInterview(false)
-      setSubjectName('')
-      setSubjectBusiness('')
+      setHostName('')
+      setHostBusiness('')
       setOpen(false)
       onImported()
     } catch (err) {
@@ -856,32 +851,20 @@ function TranscriptImportBox({ founder, onImported }: { founder: Founder; onImpo
         rows={4}
         className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white resize-y"
       />
-      <label className="flex items-center gap-2 text-xs text-[#6B7280] select-none">
-        <input
-          type="checkbox"
-          checked={isOwnInterview}
-          onChange={e => setIsOwnInterview(e.target.checked)}
-        />
-        This transcript is {founder.name}'s own interview/story (not {founder.name} hosting someone else)
-      </label>
-      {!isOwnInterview && (
-        <>
-          <input
-            type="text"
-            value={subjectName}
-            onChange={e => setSubjectName(e.target.value)}
-            placeholder="Who is this article about? (leave blank if not named in the transcript)"
-            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
-          />
-          <input
-            type="text"
-            value={subjectBusiness}
-            onChange={e => setSubjectBusiness(e.target.value)}
-            placeholder="Their business/company, if named in the transcript (optional)"
-            className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
-          />
-        </>
-      )}
+      <input
+        type="text"
+        value={hostName}
+        onChange={e => setHostName(e.target.value)}
+        placeholder="Podcast host name (optional, if someone else is interviewing them)"
+        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
+      />
+      <input
+        type="text"
+        value={hostBusiness}
+        onChange={e => setHostBusiness(e.target.value)}
+        placeholder="Their business/account name (optional)"
+        className="w-full px-3 py-2 rounded-lg border border-[#E8E4DD] text-sm text-[#2D2A26] focus:outline-none focus:border-[#B5552E] bg-white"
+      />
       {error && <p className="text-xs text-red-600">{error}</p>}
       <div className="flex items-center gap-2">
         <button

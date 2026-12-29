@@ -1446,6 +1446,11 @@ export async function generateTranscriptArticle(input: {
   sourceUrl?: string
   platform?: string
   businessName?: string
+  // Context only, never the article's subject — lets the AI recognise and
+  // exclude a podcast host who also speaks in the transcript, instead of
+  // mistaking them for who the article is actually about (always founderName).
+  hostName?: string
+  hostBusiness?: string
 }): Promise<{ result?: GeneratedTranscriptArticle; error?: string }> {
   if (!isSupabaseConfigured || !supabase) return { error: 'Not available in this environment' }
   const { data, error } = await supabase.functions.invoke<{ result?: GeneratedTranscriptArticle; error?: string }>(

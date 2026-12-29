@@ -61,6 +61,11 @@ interface RequestBody {
   sourceUrl?: string
   platform?: string
   businessName?: string
+  // Context only, never the article's subject — tells the model who the
+  // podcast host is so it can recognise and exclude them from being
+  // written about, rather than mistaking them for founderName.
+  hostName?: string
+  hostBusiness?: string
   // When set, skip full article generation entirely and only extract FAQs,
   // grounded in articleText (the already-published article body) rather
   // than a transcript — the "Reanalyse Q&A" path for articles that predate
@@ -166,6 +171,8 @@ serve(async (req) => {
       : [
           `FOUNDER/SPEAKER NAME: ${body.founderName || '(not supplied)'}`,
           body.businessName ? `KNOWN BUSINESS/SHOW: ${body.businessName}` : undefined,
+          body.hostName ? `PODCAST HOST (NOT the subject of this article — ${body.hostName} is only asking the questions; write about ${body.founderName || 'the founder/speaker named above'} instead): ${body.hostName}` : undefined,
+          body.hostBusiness ? `HOST'S BUSINESS/SHOW (also not the subject): ${body.hostBusiness}` : undefined,
           body.platform ? `SOURCE PLATFORM: ${body.platform}` : undefined,
           body.sourceUrl ? `SOURCE URL: ${body.sourceUrl}` : undefined,
           `\nTRANSCRIPT (your only source of truth):\n${body.transcriptText}`,
