@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { usePageTitle } from '../utils/usePageTitle'
+import { usePageMeta } from '../utils/usePageMeta'
 import { getExpertiseBySlug } from '../data/expertise'
 import { getServices } from '../services/serviceOfferings'
 import { getResourcesForExpertise } from '../data/resources'
@@ -47,7 +47,19 @@ function ExpertiseNotFound({ slug }: { slug: string }) {
 export function ExpertiseDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const expertise = getExpertiseBySlug(slug ?? '')
-  usePageTitle(expertise ? [expertise.name, 'Expertise'] : 'Expertise')
+  // Confirmed real via Search Console: every /expertise/:slug page only
+  // ever called usePageTitle, never usePageMeta — so none of them declared
+  // their own canonical link or meta description, letting whatever the
+  // previously visited page had left in <head> carry over uncorrected (an
+  // SPA never resets it on its own). Google read that as several distinct
+  // expertise pages all pointing at the same stale canonical, exactly the
+  // "duplicate without user-selected canonical" signal flagged for these
+  // URLs. Each expertise entry already has its own real description in
+  // data/expertise.ts — just never used here before.
+  usePageMeta({
+    title:       expertise ? `${expertise.name} | Expertise` : 'Expertise not found',
+    description: expertise?.description.slice(0, 160),
+  })
 
   if (!expertise) return <ExpertiseNotFound slug={slug ?? ''} />
 
