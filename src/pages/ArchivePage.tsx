@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { usePageTitle } from '../utils/usePageTitle'
+import { usePageMeta } from '../utils/usePageMeta'
 import { useSearchParams, Link } from 'react-router-dom'
 import { searchVillage, totalResults } from '../utils/search'
 import type { SearchResults }          from '../utils/search'
@@ -431,7 +431,6 @@ function TypeResults({ activeTab, results, query }: TypeResultsProps) {
 // ─── Archive Page ─────────────────────────────────────────────────────────────────
 
 export function ArchivePage() {
-  usePageTitle('Archive')
   const [searchParams, setSearchParams] = useSearchParams()
 
   const query     = searchParams.get('q')   ?? ''
@@ -439,6 +438,17 @@ export function ArchivePage() {
 
   const results = searchVillage(query)
   const total   = totalResults(results)
+  // Confirmed real via Search Console: a search with zero results renders
+  // a normal 200 page with an EmptyState saying "No results for X" — no
+  // different, from a crawler's point of view, to a real 404 except for
+  // the status code. That's the textbook definition of a soft 404.
+  // noindex only kicks in once a query is actually typed and comes back
+  // empty — a bare /archive with no query, or one with real results,
+  // stays fully indexable.
+  usePageMeta({
+    title: query ? `"${query}" | Archive` : 'Archive',
+    noindex: !!query && total === 0,
+  })
 
   const setQuery = useCallback((q: string) => {
     setSearchParams(prev => {
