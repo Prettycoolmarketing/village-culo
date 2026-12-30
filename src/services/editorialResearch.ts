@@ -148,6 +148,7 @@ export async function runFounderResearch(founderId: string): Promise<ResearchRes
       youtube: founder.youtube || verified?.youtube,
       tiktok: founder.tiktok || verified?.tiktok,
       podcast: founder.podcast || verified?.podcast,
+      website: founder.website || verified?.website,
     }
 
     await updateFounder({

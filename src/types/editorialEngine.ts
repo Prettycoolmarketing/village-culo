@@ -85,6 +85,7 @@ export interface EvidenceLedger {
     youtube?: string
     tiktok?: string
     podcast?: string
+    website?: string
     // A real, published public contact email (business site's contact/about
     // page, a verified bio) — CAPO-internal only (stays inside
     // evidenceLedger, never copied onto the founder record itself, which
