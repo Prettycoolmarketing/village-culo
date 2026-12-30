@@ -130,12 +130,17 @@ serve(async req => {
       .select('id, data, updated_at')
       .eq('data->>founderId', founderId)
       .in('status', ['published', 'featured'])
-      .order('updated_at', { ascending: false })
       .limit(100)
     if (storiesErr) throw new Error(storiesErr.message)
 
     const items = ((stories as StoryRow[] | null) ?? [])
       .filter(s => s.data.slug && s.data.title)
+      // publishedAt (when it actually went live) beats updated_at (which
+      // bumps on any edit, including a typo fix to a years-old story) —
+      // sorting by the DB column used to push a just-edited old story to
+      // the top of the feed as if it were new.
+      .sort((a, b) => (b.data.publishedAt ?? b.data.createdAt ?? b.updated_at)
+        .localeCompare(a.data.publishedAt ?? a.data.createdAt ?? a.updated_at))
       .map(s => itemEntry(s.data, s.id, s.updated_at))
 
     const feedUrl = `${SITE_URL}/founders/${slug}/rss.xml`
@@ -156,7 +161,15 @@ serve(async req => {
       '</rss>',
     ].join('\n')
 
-    return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } })
+    return new Response(xml, {
+      headers: {
+        'Content-Type': 'application/rss+xml; charset=utf-8',
+        'Access-Control-Allow-Origin': '*',
+        // Short cache — Content360 polling gets a fresh-enough feed without
+        // hammering the database on every single poll.
+        'Cache-Control': 'public, max-age=300',
+      },
+    })
   } catch (err) {
     return new Response(`RSS generation failed: ${err instanceof Error ? err.message : 'unknown error'}`, { status: 500 })
   }
