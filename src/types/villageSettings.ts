@@ -14,12 +14,12 @@ export interface VillageSettings {
 
 export const DEFAULT_VILLAGE_SETTINGS: VillageSettings = {
   villageName: 'CULO Village',
-  villageDescription: 'A curated directory of Australian founder stories, businesses, and content.',
+  villageDescription: 'A curated archive of founder stories, businesses and ideas — verified, sourced, and growing.',
   defaultClaimText: 'This profile was curated by CULO Village using publicly available information and links to the creator\'s original work.',
   defaultEthicsText: 'Village never claims ownership of founder content. All source links are preserved. Profiles show a visible claim banner until claimed by the founder.',
   defaultCTA: 'Create with CULO — transform your stories into carousels, reels and blogs.',
-  seoDefaultTitle: 'CULO Village — Australian Founder Stories',
-  seoDefaultDescription: 'Discover Australian founders, businesses and their stories. Curated knowledge from real people building real things.',
+  seoDefaultTitle: 'The Culo Village — Founder Stories, Verified at the Source',
+  seoDefaultDescription: 'A growing archive of founder stories, businesses and ideas — every piece linked back to its original source. Discover the people building real things.',
   ogDefaultImage: '/placeholders/village-cover.svg',
   footerText: '© CULO Village. Built with CULO.',
   createWithCuloDefaultText: 'Ready to turn your story into content? Create with CULO.',
