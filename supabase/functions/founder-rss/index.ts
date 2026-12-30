@@ -21,7 +21,7 @@ const SITE_URL              = Deno.env.get('SITE_URL') ?? 'https://village-culo.
 const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE)
 
 interface FounderRow { id: string; data: { slug?: string; name?: string; bio?: string } }
-interface StoryRow { data: { slug?: string; title?: string; summary?: string; publishedAt?: string; createdAt?: string; reelUrl?: string; coverImage?: string }; updated_at: string }
+interface StoryRow { id: string; data: { slug?: string; title?: string; summary?: string; publishedAt?: string; createdAt?: string; reelUrl?: string; coverImage?: string }; updated_at: string }
 
 function escapeXml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
@@ -85,7 +85,7 @@ function imageMimeType(url: string): string {
   return 'image/jpeg'
 }
 
-function itemEntry(story: StoryRow['data'], lastmod: string): string {
+function itemEntry(story: StoryRow['data'], storyId: string, lastmod: string): string {
   const link = `${SITE_URL}/stories/${story.slug}`
   const pubDate = new Date(story.publishedAt ?? story.createdAt ?? lastmod).toUTCString()
   const thumbnail = thumbnailFor(story)
@@ -93,7 +93,11 @@ function itemEntry(story: StoryRow['data'], lastmod: string): string {
     '  <item>',
     `    <title>${escapeXml(titleWithSeparator(story.title ?? ''))}</title>`,
     `    <link>${link}</link>`,
-    `    <guid isPermaLink="true">${link}</guid>`,
+    // Stable across a slug change (e.g. a founder renamed and the story's
+    // URL changed with it) — guid used to be the slug-based link itself,
+    // so every one of a founder's stories looked "new" to Content360's
+    // dedup the moment their slug changed.
+    `    <guid isPermaLink="false">story-${storyId}</guid>`,
     `    <pubDate>${pubDate}</pubDate>`,
     story.summary ? `    <description>${escapeXml(story.summary)}</description>` : '',
     thumbnail ? `    <enclosure url="${escapeXml(thumbnail)}" type="${imageMimeType(thumbnail)}" />` : '',
@@ -123,7 +127,7 @@ serve(async req => {
 
     const { data: stories, error: storiesErr } = await supabase
       .from('stories')
-      .select('data, updated_at')
+      .select('id, data, updated_at')
       .eq('data->>founderId', founderId)
       .in('status', ['published', 'featured'])
       .order('updated_at', { ascending: false })
@@ -132,7 +136,7 @@ serve(async req => {
 
     const items = ((stories as StoryRow[] | null) ?? [])
       .filter(s => s.data.slug && s.data.title)
-      .map(s => itemEntry(s.data, s.updated_at))
+      .map(s => itemEntry(s.data, s.id, s.updated_at))
 
     const feedUrl = `${SITE_URL}/founders/${slug}/rss.xml`
     const siteLink = `${SITE_URL}/founders/${slug}`
