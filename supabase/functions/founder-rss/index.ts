@@ -21,10 +21,38 @@ const SITE_URL              = Deno.env.get('SITE_URL') ?? 'https://village-culo.
 const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE)
 
 interface FounderRow { id: string; data: { slug?: string; name?: string; bio?: string } }
-interface StoryRow { data: { slug?: string; title?: string; summary?: string; publishedAt?: string; createdAt?: string }; updated_at: string }
+interface StoryRow { data: { slug?: string; title?: string; summary?: string; publishedAt?: string; createdAt?: string; reelUrl?: string; coverImage?: string }; updated_at: string }
 
 function escapeXml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+}
+
+// Same id-extraction rules as src/services/importedContent.ts's
+// youtubeThumbnailUrl — duplicated here because edge functions can't
+// import from src/ (separate Deno runtime, no bundler).
+function youtubeThumbnailUrl(url: string): string | undefined {
+  try {
+    const u = new URL(url)
+    const host = u.hostname.replace(/^www\./, '')
+    let videoId: string | null = null
+    if (host === 'youtu.be') {
+      videoId = u.pathname.slice(1).split('?')[0] || null
+    } else if (host === 'youtube.com') {
+      const shortsMatch = u.pathname.match(/^\/shorts\/([\w-]+)/)
+      videoId = shortsMatch ? shortsMatch[1]! : u.searchParams.get('v')
+    }
+    return videoId ? `https://i.ytimg.com/vi/${videoId}/sddefault.jpg` : undefined
+  } catch {
+    return undefined
+  }
+}
+
+// YouTube thumbnail when the story's video is a YouTube link, otherwise the
+// story's own cover image — so every item still gets an image, not just
+// YouTube-sourced ones.
+function thumbnailFor(story: StoryRow['data']): string | undefined {
+  const ytThumb = story.reelUrl ? youtubeThumbnailUrl(story.reelUrl) : undefined
+  return ytThumb ?? story.coverImage
 }
 
 // Content360 (the RSS -> LinkedIn auto-poster founders connect from their
@@ -39,9 +67,18 @@ function titleWithSeparator(title: string): string {
   return /[:?!.]$/.test(trimmed) ? `${trimmed} ` : `${trimmed}: `
 }
 
+function imageMimeType(url: string): string {
+  const ext = url.split('?')[0]!.split('.').pop()?.toLowerCase()
+  if (ext === 'png') return 'image/png'
+  if (ext === 'svg') return 'image/svg+xml'
+  if (ext === 'webp') return 'image/webp'
+  return 'image/jpeg'
+}
+
 function itemEntry(story: StoryRow['data'], lastmod: string): string {
   const link = `${SITE_URL}/stories/${story.slug}`
   const pubDate = new Date(story.publishedAt ?? story.createdAt ?? lastmod).toUTCString()
+  const thumbnail = thumbnailFor(story)
   return [
     '  <item>',
     `    <title>${escapeXml(titleWithSeparator(story.title ?? ''))}</title>`,
@@ -49,6 +86,8 @@ function itemEntry(story: StoryRow['data'], lastmod: string): string {
     `    <guid isPermaLink="true">${link}</guid>`,
     `    <pubDate>${pubDate}</pubDate>`,
     story.summary ? `    <description>${escapeXml(story.summary)}</description>` : '',
+    thumbnail ? `    <enclosure url="${escapeXml(thumbnail)}" type="${imageMimeType(thumbnail)}" />` : '',
+    thumbnail ? `    <media:thumbnail url="${escapeXml(thumbnail)}" />` : '',
     '  </item>',
   ].filter(Boolean).join('\n')
 }
@@ -92,7 +131,7 @@ serve(async req => {
 
     const xml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
-      '<rss version="2.0">',
+      '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">',
       '<channel>',
       `  <title>${escapeXml(title)}</title>`,
       `  <link>${siteLink}</link>`,
