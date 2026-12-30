@@ -389,7 +389,12 @@ export function buildStoryFromImport(item: ImportedContent, founder: Founder): S
 
   const id = `pub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
   const slug = uniqueSlug(slugify(item.title))
-  const nowIso = new Date().toISOString().split('T')[0]!
+  // Full timestamp, not date-only — every story published the same calendar
+  // day used to collapse to the exact same midnight publishedAt, which the
+  // RSS feed's pubDate reads directly. A scheduling/auto-post tool (e.g.
+  // Content360) that only fires on items newer than its last-seen pubDate
+  // then silently never saw same-day stories as new.
+  const nowIso = new Date().toISOString()
 
   const story: Story = {
     id,

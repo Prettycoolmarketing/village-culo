@@ -2043,7 +2043,9 @@ export function DashboardPublishPage() {
                       : action === 'archive' ? 'archived'  as const
                       : 'draft'              as const
     const ctaUrl      = draft.ctaUrl || draft.documentUrl || draft.contentUrl || ''
-    const nowIso       = new Date().toISOString().split('T')[0]
+    // Full timestamp, not date-only — see publishStory.ts's buildStoryFromImport
+    // for why (RSS pubDate/Content360 auto-post precision).
+    const nowIso       = new Date().toISOString()
 
     const story: Story = {
       id,
