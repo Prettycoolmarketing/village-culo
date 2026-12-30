@@ -49,10 +49,20 @@ function youtubeThumbnailUrl(url: string): string | undefined {
 
 // YouTube thumbnail when the story's video is a YouTube link, otherwise the
 // story's own cover image — so every item still gets an image, not just
-// YouTube-sourced ones.
+// YouTube-sourced ones. coverImage is frequently stored as a site-relative
+// path (e.g. '/placeholders/village-cover.svg'), but RSS <enclosure>/
+// <media:thumbnail> urls must be absolute per spec — a relative one here
+// broke Content360's feed parsing entirely (it stopped picking up new
+// items, not just the thumbnail), so absolutize it the same way `link` is.
 function thumbnailFor(story: StoryRow['data']): string | undefined {
   const ytThumb = story.reelUrl ? youtubeThumbnailUrl(story.reelUrl) : undefined
-  return ytThumb ?? story.coverImage
+  if (ytThumb) return ytThumb
+  if (!story.coverImage) return undefined
+  try {
+    return new URL(story.coverImage).href
+  } catch {
+    return `${SITE_URL}${story.coverImage.startsWith('/') ? '' : '/'}${story.coverImage}`
+  }
 }
 
 // Content360 (the RSS -> LinkedIn auto-poster founders connect from their
