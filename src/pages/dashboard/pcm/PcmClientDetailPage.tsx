@@ -8,6 +8,7 @@ import { PCM_SUPPORT_EMAIL } from '../../../config/pcmPaymentLinks'
 import { getFounder, getFounderBySlug, updateFounder } from '../../../services/founders'
 import { getStories } from '../../../services/stories'
 import { sendTransactionalEmail } from '../../../services/transactionalEmail'
+import { FounderEditModal } from '../../../components/dashboard/FounderEditModal'
 
 const font = { fontFamily: "'DM Sans', sans-serif" }
 
@@ -29,6 +30,10 @@ export function PcmClientDetailPage() {
   const [notesSaved, setNotesSaved] = useState(false)
   const [founderRef, setFounderRef] = useState(client?.founderId ?? '')
   const [linkError, setLinkError] = useState<string | null>(null)
+  // Lets staff manage this client's profile and articles from the same
+  // place as their pipeline/notes, reusing the exact modal Founders
+  // Management already uses — no separate "client editor" to maintain.
+  const [managingProfile, setManagingProfile] = useState(false)
 
   function reload() { setClient(getPcmClient(clientId)) }
 
@@ -163,9 +168,17 @@ export function PcmClientDetailPage() {
                   <div className="h-full bg-[#5E6B4A]" style={{ width: `${Math.min(100, (done / target) * 100)}%` }} />
                 </div>
               </div>
-              <button onClick={() => void unlinkFounder()} className="text-xs text-[#B85C3A] hover:underline font-medium">
-                Unlink founder
-              </button>
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => setManagingProfile(true)}
+                  className="text-sm font-semibold px-4 py-2 rounded-xl bg-[#2D2A26] text-white hover:bg-[#1a1815] transition-colors"
+                >
+                  Manage profile & articles
+                </button>
+                <button onClick={() => void unlinkFounder()} className="text-xs text-[#B85C3A] hover:underline font-medium">
+                  Unlink founder
+                </button>
+              </div>
             </>
           )
         })() : (
@@ -300,6 +313,18 @@ export function PcmClientDetailPage() {
         <span>Onboarding: client emails their material to {PCM_SUPPORT_EMAIL}</span>
         <button onClick={remove} className="text-[#B85C3A] hover:underline font-medium">Remove client</button>
       </div>
+
+      {managingProfile && client.founderId && (() => {
+        const founder = getFounder(client.founderId)
+        if (!founder) return null
+        return (
+          <FounderEditModal
+            founder={founder}
+            onClose={() => setManagingProfile(false)}
+            onChanged={reload}
+          />
+        )
+      })()}
     </div>
   )
 }
