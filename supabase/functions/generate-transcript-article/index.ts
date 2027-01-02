@@ -49,6 +49,35 @@ function sanitizeJsonControlChars(input: string): string {
   return result
 }
 
+// Rule 16 in SYSTEM_PROMPT (surname-after-first-mention) is a prompt
+// instruction, not a guarantee — deterministically enforce it as a
+// safety net rather than trusting the model every time.
+function applyFirstNameRule(text: string, founderName: string): string {
+  const parts = founderName.trim().split(/\s+/)
+  if (parts.length < 2) return text
+  const firstName = parts[0]!
+  const surname = parts[parts.length - 1]!
+  if (!firstName || !surname || firstName === surname) return text
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const fullNameRe = new RegExp(`\\b${escape(firstName)}\\s+${escape(surname)}\\b`)
+  const introMatch = fullNameRe.exec(text)
+  const introEnd = introMatch ? introMatch.index + introMatch[0].length : -1
+  const surnameRe = new RegExp(`\\b${escape(surname)}\\b`, 'g')
+  let result = ''
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+  while ((match = surnameRe.exec(text)) !== null) {
+    const start = match.index
+    const end = start + match[0].length
+    const precededByFirstName = text.slice(Math.max(0, start - firstName.length - 1), start) === `${firstName} `
+    if (start < introEnd && precededByFirstName) continue
+    result += text.slice(lastIndex, start) + firstName
+    lastIndex = end
+  }
+  result += text.slice(lastIndex)
+  return result
+}
+
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -110,7 +139,7 @@ EDITORIAL LOGIC (apply this, do not skip it):
 15. If the transcript touches God, faith, the Bible, Jesus or religion generally, write that part of the article in a way that draws the reader closer to God — do not flatten it into a neutral, evenly-balanced "he said, she said" between a believer and a skeptic. When one side is defending or arguing for faith and the other is pushing back, represent the pushback honestly (never misstate what the skeptic actually said), but let the piece's own weight and framing favour the case for faith rather than treating both positions as equally weighted. Never frame a one-sided exchange — one person arguing a position, the other person merely pushing back or declining to be convinced — as if both sides were equally "refusing to agree"; describe what each person actually did, not a false symmetry between them.
 16. Refer to the founder/speaker (the person named in FOUNDER/SPEAKER NAME) by their first name throughout the article, not their surname or full name, once they've been introduced by full name on first mention — the standard magazine-profile convention ("Olivia explained...", never "Ferney explained..."). Other people named in the transcript (guests, co-hosts, interviewees) follow the same rule for themselves individually.
 
-If the transcript genuinely gives you nothing substantial enough to build a real article from (too short, too generic, no real content), return status "insufficient_source" with a note explaining why, rather than padding out something thin.
+Only return status "insufficient_source" when the transcript is literally too thin to write anything true from — it's a few seconds long, a fragment, garbled, or repeats a single sentence with nothing else said. A sustained, coherent talk that makes an actual argument, teaches a framework, or carries a single extended metaphor or analogy through to a conclusion (e.g. a conference speech, a sermon, a motivational talk) is NOT insufficient just because it lacks hard facts, statistics or named examples — write the article about the argument/framework/analogy itself: what it claims, how it's built, what it asks the listener to do. Never reject a transcript just for being abstract, conceptual or repetitive in its rhetorical style; only reject one that gives you no actual content to report on at all.
 
 Return ONLY a JSON object, no other text, in exactly this shape:
 {
@@ -228,6 +257,9 @@ serve(async (req) => {
     if (mode === 'article') {
       if (parsed.article) parsed.article = parsed.article.replace(/\s*—\s*/g, '\n\n')
       if (parsed.headline) parsed.headline = parsed.headline.replace(/\s*—\s*/g, ': ')
+      if (parsed.status === 'ready' && parsed.article && body.founderName) {
+        parsed.article = applyFirstNameRule(parsed.article, body.founderName)
+      }
       if (parsed.status === 'ready' && parsed.article) parsed.article = `${parsed.article}${CTA}`
     }
 
