@@ -105,13 +105,29 @@ async function toAuthUser(
   // session's own metadata) rather than hang indefinitely — kept
   // separate from the actual query promise (profileFetch) so a slow-but-
   // real response can still be used once it lands, see below.
+  // Confirmed real, live: a transient failure here (a 5xx/network blip from
+  // Supabase's own infra, not a hang) used to be treated exactly like "no
+  // profile row exists" after a single attempt — maybeSingle() returns
+  // `{ data: null, error }` rather than throwing for most of these, so the
+  // error was silently discarded and CAPO staff got permanently downgraded
+  // to 'founder' (Access Denied / bounced out of staff pages) until a lucky
+  // manual refresh happened to land a working request. Since the single
+  // attempt resolves almost immediately rather than hanging, the "late
+  // correction" race below never gets anything new to correct with either
+  // — it's racing the same already-settled promise. Retry a few times with
+  // a short backoff before genuinely giving up, so a passing blip
+  // self-heals instead of downgrading a real staff account.
   const profileFetch: Promise<Profile | null> = (async () => {
-    try {
-      const { data } = await supabase.from('profiles').select('role, founder_id, suspended').eq('id', supaUser.id).maybeSingle()
-      return data as Profile | null
-    } catch {
-      return null
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const { data, error } = await supabase.from('profiles').select('role, founder_id, suspended').eq('id', supaUser.id).maybeSingle()
+        if (!error) return data as Profile | null
+      } catch {
+        // fall through to retry
+      }
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)))
     }
+    return null
   })()
 
   const profile = await Promise.race([
