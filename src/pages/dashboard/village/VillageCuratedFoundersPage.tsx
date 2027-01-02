@@ -467,7 +467,20 @@ export function VillageCuratedFoundersPage() {
 
   const industries = useMemo(() => [...new Set(founders.map(f => f.industry.name))].sort(), [founders])
 
-  const curatedDraftFounders = useMemo(() => founders.filter(f => f.status === 'draft'), [founders])
+  // The queue used to also catch a published founder that still genuinely
+  // needs staff attention (research failed or still running, an article
+  // stuck at review/pending/reject) — narrowing this to draft-only status
+  // silently dropped every one of those from view the moment they
+  // published, even though the exact same "needs review" concept is still
+  // used a few lines down just to *sort* this tab. Confirmed real: Lucy
+  // Blakiston's flagged research sat invisible here despite already being
+  // published. Widened back to draft OR a genuine pending signal.
+  const curatedDraftFounders = useMemo(() => founders.filter(f => {
+    if (f.status === 'draft') return true
+    if (f.status !== 'published' && f.status !== 'featured') return false
+    if (f.researchStatus === 'failed' || f.researchStatus === 'researching') return true
+    return editorialItemsAll.some(i => i.founder_id === f.id && (i.editorial_status === 'review' || i.editorial_status === 'pending' || i.editorial_status === 'reject'))
+  }), [founders, editorialItemsAll])
   // Was `f.status !== 'draft'`, which let archived (soft-deleted) founders leak back in here —
   // an archived founder with unaudited editorial items showed a "Written" badge inside what
   // looked like the Published list. Published now means actually published/featured content.
