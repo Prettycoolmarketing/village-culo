@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useParams, Link }  from 'react-router-dom'
+import { syncPublishedContent } from '../lib/publicSync'
 import { usePageMeta } from '../utils/usePageMeta'
 import { deriveSeoTitle, deriveSeoDescription } from '../utils/seo'
 import { getStories, getStoryBySlug, getStory } from '../services/stories'
@@ -185,6 +186,17 @@ export function StoryDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const story = getStoryBySlug(slug ?? '')
 
+  // getStoryBySlug is a plain synchronous cache read — on a fresh full page
+  // load (a direct link, a refresh, opened in a new tab) that cache can
+  // still be empty/stale from this browser's last visit, so a story that
+  // genuinely exists briefly reads as missing before App.tsx's one-time
+  // syncPublishedContent() lands and re-renders the tree (see its own
+  // comment). That showed up as a real "Story not found" flash before the
+  // article actually loaded. Wait for that same sync promise here too, so
+  // a still-loading cache shows a loading state instead of a false 404.
+  const [synced, setSynced] = useState(false)
+  useEffect(() => { void syncPublishedContent().then(() => setSynced(true)) }, [])
+
   // Pre-guard lookups — hooks must be called unconditionally before any early return
   const { user } = useAuth()
   const currentFounder = getCurrentFounder(user)
@@ -367,6 +379,7 @@ export function StoryDetailPage() {
     }
   }
 
+  if (!story && !synced) return null
   if (!story || (story.status !== 'published' && story.status !== 'featured')) return <StoryNotFound slug={slug ?? ''} />
 
   const business = getBusiness(story.businessId)
