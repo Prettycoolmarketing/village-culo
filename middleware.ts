@@ -250,6 +250,7 @@ function renderDocument({ title, description, path, ogType, jsonLd, bodyHtml, im
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${escapeHtml(fullTitle)}</title>
 <meta name="description" content="${escapeHtml((description || '').slice(0, 160))}" />
+<meta name="msvalidate.01" content="91AEBDFD5368927A4F1C85A914E323A1" />
 ${noindex ? '<meta name="robots" content="noindex, follow" />\n' : ''}<link rel="canonical" href="${escapeHtml(canonical)}" />
 <meta property="og:type" content="${ogType}" />
 <meta property="og:title" content="${escapeHtml(title || SITE_NAME)}" />
