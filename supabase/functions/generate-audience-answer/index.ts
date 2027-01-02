@@ -14,6 +14,7 @@
 // Deploy: supabase functions deploy generate-audience-answer --no-verify-jwt
 
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
+import { requireAuth, unauthorizedResponse } from '../_shared/requireAuth.ts'
 
 // Same fix as generate-blog/generate-search-answer — Claude's JSON mode can
 // produce real newline characters inside a string value, which is valid
@@ -153,6 +154,10 @@ Respond with ONLY a JSON object, no markdown fences, no commentary:
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS_HEADERS })
+
+  // Deployed with --no-verify-jwt; this is the function's own gate against
+  // anonymous abuse of a paid AI call. Same fix as generate-blog.
+  if (!(await requireAuth(req))) return unauthorizedResponse(CORS_HEADERS)
 
   try {
     const body = await req.json() as RequestBody

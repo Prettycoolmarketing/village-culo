@@ -14,6 +14,7 @@
 // Deploy: supabase functions deploy extract-profile --no-verify-jwt
 
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
+import { requireAuth, unauthorizedResponse } from '../_shared/requireAuth.ts'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -39,6 +40,10 @@ Write in the founder's own voice as it comes through in the brief. Keep it hones
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS_HEADERS })
+
+  // Deployed with --no-verify-jwt; this is the function's own gate against
+  // anonymous abuse of a paid AI call. Same fix as generate-blog.
+  if (!(await requireAuth(req))) return unauthorizedResponse(CORS_HEADERS)
   try {
     const apiKey = Deno.env.get('ANTHROPIC_API_KEY')
     if (!apiKey) throw new Error('AI is not configured yet')

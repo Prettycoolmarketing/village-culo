@@ -23,6 +23,7 @@
 // Deploy: supabase functions deploy generate-transcript-article --no-verify-jwt
 
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
+import { requireAuth, unauthorizedResponse } from '../_shared/requireAuth.ts'
 
 // Same fix as generate-search-answer/generate-blog: Claude's JSON mode
 // reliably emits real newlines inside string values, which JSON.parse
@@ -182,6 +183,10 @@ const CTA = `\n\nWant your story published? Join The Culo Village and structure 
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS_HEADERS })
+
+  // Deployed with --no-verify-jwt; this is the function's own gate against
+  // anonymous abuse of a paid AI call. Same fix as generate-blog.
+  if (!(await requireAuth(req))) return unauthorizedResponse(CORS_HEADERS)
 
   try {
     const body = await req.json() as RequestBody
