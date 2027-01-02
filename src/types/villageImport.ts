@@ -162,10 +162,11 @@ export interface VIFImportOptions {
   // manual "Paste a transcript" box, just automatic per-video instead of
   // staff pasting it in one at a time. Silently falls back to the normal
   // generated description when a video has no captions available; never
-  // blocks the rest of the batch. Off by default — it's a real AI call per
-  // video and the result should get a look before it's treated as the
-  // genuine article (see autoPublishAsStories for the separate decision
-  // about whether that then goes live automatically).
+  // blocks the rest of the batch. On by default — a bulk-imported YouTube
+  // item with no real article is functionally useless (just a bio/description
+  // stub), and nothing goes live automatically anyway since publishContent
+  // stays off by default (see autoPublishAsStories for that separate
+  // decision) — so it's safe to default to actually attempting the write.
   fetchYoutubeTranscripts: boolean
 }
 
@@ -190,7 +191,7 @@ export const DEFAULT_IMPORT_OPTIONS: VIFImportOptions = {
   overwriteDuplicates: false,
   skipDuplicates: true,
   autoPublishAsStories: true,
-  fetchYoutubeTranscripts: false,
+  fetchYoutubeTranscripts: true,
 }
 
 // ─── Import result ────────────────────────────────────────────────────────────
